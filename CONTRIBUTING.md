@@ -5,7 +5,8 @@ new module plus its tests: a backend, a method, a scorer, a segmenter or an inte
 Issues labelled [`good first issue`](https://github.com/okrzanowska/whycite/labels/good%20first%20issue)
 say which files to touch and when the work is done.
 
-By taking part you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+By taking part you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md). Security problems are
+reported privately, not as issues: see [SECURITY.md](SECURITY.md).
 
 ## Setup
 
