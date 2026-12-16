@@ -52,8 +52,39 @@ def test_one_call_per_pair_with_the_template() -> None:
     backend = LogprobBackend()
     run(backend, [Sentence(0, DATE, 0, 30)])
     assert backend.calls == [
-        DEFAULT_JUDGE_TEMPLATE.format(source=s.text, sentence=DATE) for s in SOURCES
+        DEFAULT_JUDGE_TEMPLATE.format(source=s.text, sentence=DATE, context="") for s in SOURCES
     ]
+
+
+def test_default_prompt_without_context_is_unchanged() -> None:
+    """Regression: the prompt chosen in the experiment, so existing caches still hit."""
+    prompt = DEFAULT_JUDGE_TEMPLATE.format(source="S", sentence="C", context="")
+    assert prompt == (
+        "Read the source and the claim.\n\nSource: S\nClaim: C\n\n"
+        "Does the source state this claim? Reply yes or no."
+    )
+
+
+def test_context_shows_the_previous_sentences() -> None:
+    backend = LogprobBackend()
+    sentences = [Sentence(0, "A.", 0, 2), Sentence(1, "B.", 3, 5), Sentence(2, "C.", 6, 8)]
+    JudgeMethod(context_sentences=1).attribute(
+        query="q",
+        sources=SOURCES[:1],
+        answer="A. B. C.",
+        sentences=sentences,
+        backend=backend,
+        scorer=None,  # type: ignore[arg-type]
+    )
+    first, second, third = backend.calls
+    assert "continues an answer" not in first
+    assert 'said: "A." Judge only' in second
+    assert 'said: "B." Judge only' in third  # only one previous sentence
+
+
+def test_negative_context_is_rejected() -> None:
+    with pytest.raises(ValueError, match="context_sentences"):
+        JudgeMethod(context_sentences=-1)
 
 
 @pytest.mark.parametrize(

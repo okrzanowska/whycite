@@ -33,13 +33,24 @@ from whycite.scorers.base import Scorer
 # question, or asked whether the statement is "true according to the source",
 # made the model answer "no" to almost everything. This one gave 0.74 and 0.99
 # for true pairs and at most 0.05 for unrelated pairs and a made-up sentence.
+# `{context}` is empty unless `context_sentences` > 0; then it is a line with
+# the previous answer sentences. Empty, the prompt is exactly the one tested
+# above.
 DEFAULT_JUDGE_TEMPLATE = """\
 Read the source and the claim.
 
 Source: {source}
 Claim: {sentence}
-
+{context}
 Does the source state this claim? Reply yes or no."""
+
+# The best of three wordings tried with llama3.2 (3B). Still, no wording beat
+# judging sentences on their own: with context the model often judged the
+# context too and said "no" to true follow-up sentences (0.99 -> 0.14 with a
+# plain "Earlier in the answer:" line), and a claim starting with "It" did not
+# improve (0.40 -> 0.42). Hence the default `context_sentences=0`; larger
+# models may do better, which is untested.
+CONTEXT_LINE = '(The claim continues an answer that said: "{previous}" Judge only the claim.)\n'
 
 
 def yes_probability(generation: Generation) -> float | None:
@@ -82,19 +93,37 @@ def yes_probability(generation: Generation) -> float | None:
 class JudgeMethod:
     """Ask the LLM, for every sentence and source, whether the source states the sentence.
 
-    It needs one short LLM call per (sentence, source) pair. Each sentence is
-    judged on its own, so sentences that rely on earlier ones ("It was
-    published in 1834.") may be judged as unsupported.
+    It needs one short LLM call per (sentence, source) pair. By default each
+    sentence is judged on its own, so sentences that rely on earlier ones
+    ("It was published in 1834.") may be judged as unsupported; see
+    `context_sentences`.
     """
 
-    def __init__(self, template: str = DEFAULT_JUDGE_TEMPLATE) -> None:
+    def __init__(
+        self, template: str = DEFAULT_JUDGE_TEMPLATE, *, context_sentences: int = 0
+    ) -> None:
         """Create the method.
 
         Args:
-            template: Prompt with ``{source}`` and ``{sentence}`` placeholders
-                that asks for a yes/no answer.
+            template: Prompt with ``{source}``, ``{sentence}`` and optionally
+                ``{context}`` placeholders that asks for a yes/no answer.
+            context_sentences: How many previous answer sentences to show as
+                context. 0 (default) judges every sentence on its own, which
+                worked best with a 3B model; try 1 or 2 with larger models.
+
+        Raises:
+            ValueError: If `context_sentences` is negative.
         """
+        if context_sentences < 0:
+            raise ValueError(f"context_sentences must be >= 0, got {context_sentences}")
         self.template = template
+        self.context_sentences = context_sentences
+
+    def _context(self, sentences: Sequence[Sentence], index: int) -> str:
+        """Return the context line for sentence `index`, or "" if there is none."""
+        start = max(0, index - self.context_sentences)
+        previous = " ".join(s.text for s in sentences[start:index])
+        return CONTEXT_LINE.format(previous=previous) if previous else ""
 
     def attribute(
         self,
@@ -114,10 +143,13 @@ class JudgeMethod:
         """
         unclear = 0
         scores = []
-        for sentence in sentences:
+        for index, sentence in enumerate(sentences):
+            context = self._context(sentences, index)
             row = []
             for source in sources:
-                prompt = self.template.format(source=source.text, sentence=sentence.text)
+                prompt = self.template.format(
+                    source=source.text, sentence=sentence.text, context=context
+                )
                 probability = yes_probability(backend.generate(prompt))
                 if probability is None:
                     unclear += 1
