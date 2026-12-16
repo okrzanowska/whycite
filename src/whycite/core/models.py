@@ -43,6 +43,21 @@ class Sentence:
 
 
 @dataclass(frozen=True, slots=True)
+class Generation:
+    """One LLM response returned by a backend.
+
+    Attributes:
+        text: The generated text.
+        token_logprobs: Log-probability of each generated token, if the backend
+            exposes them. ``None`` means the backend does not provide logprobs
+            (for example Anthropic models), so logprob-based scorers cannot be used.
+    """
+
+    text: str
+    token_logprobs: tuple[float, ...] | None = None
+
+
+@dataclass(frozen=True, slots=True)
 class AttributionResult:
     """Attribution scores of every source for every answer sentence.
 
