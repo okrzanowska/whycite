@@ -1,0 +1,67 @@
+# Publish to PyPI with Trusted Publishing (no API token stored anywhere).
+#
+# Runs only when a version tag such as v0.1.0 is pushed. Three jobs, following
+# https://github.com/pypa/gh-action-pypi-publish and
+# https://docs.pypi.org/trusted-publishers/security-model/ :
+#   check   - the same lint, type and test steps as CI
+#   build   - builds sdist and wheel, verifies the tag matches the version
+#   publish - only downloads the built files and uploads them; it is the only
+#             job with `id-token: write` and runs in the protected `pypi`
+#             environment (add required reviewers in the repository settings)
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy
+      - run: uv run pytest
+
+  build:
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+      - name: Check that the tag matches the version in pyproject.toml
+        run: |
+          version=$(python3 -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match version $version in pyproject.toml"
+            exit 1
+          fi
+      - run: uv build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/whycite
+    permissions:
+      id-token: write # mandatory for Trusted Publishing
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+      # Pinned to a release tag, as the action's README recommends.
+      # Attestations (Sigstore signatures) are created by default.
+      - uses: pypa/gh-action-pypi-publish@v1.14.3

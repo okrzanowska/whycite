@@ -29,6 +29,11 @@ Issues = "https://github.com/okrzanowska/whycite/issues"
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
+# Only these files go into the source distribution, so local files that are
+# not in the repository can never be published by accident.
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE", "CHANGELOG.md"]
+
 [tool.ruff]
 line-length = 100
 target-version = "py311"

@@ -7,7 +7,7 @@
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 ![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)
 
-![whycite HTML report: two answer sentences highlighted green with their sources, a made-up sentence underlined in red](docs/assets/report.png)
+![whycite HTML report: two answer sentences highlighted green with their sources, a made-up sentence underlined in red](https://raw.githubusercontent.com/okrzanowska/whycite/main/docs/assets/report.png)
 
 *A real run with `llama3.2` (3B) on Ollama: the first two sentences come from sources [1] and [2], the third was made up and no source supports it.*
 
