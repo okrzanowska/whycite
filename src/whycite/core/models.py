@@ -1,7 +1,10 @@
 """Core data models shared by backends, methods, scorers and visualizations."""
 
+import importlib
+import os
 from collections.abc import Mapping
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any
 
 
@@ -178,3 +181,49 @@ class AttributionResult:
             ],
             "scores": [list(row) for row in self.scores],
         }
+
+    def to_html(
+        self, path: str | os.PathLike[str] | None = None, *, threshold: float | None = None
+    ) -> str:
+        """Return the result as a self-contained HTML page, optionally saving it.
+
+        Args:
+            path: If given, the page is also written to this file (UTF-8).
+            threshold: If given, sentences below it are marked as unsupported.
+
+        Returns:
+            The HTML document.
+        """
+        from whycite.viz.html import render_document
+
+        document = render_document(self, threshold=threshold)
+        if path is not None:
+            Path(path).write_text(document, encoding="utf-8")
+        return document
+
+    def show(self, threshold: float | None = None) -> None:
+        """Display the result in a Jupyter notebook.
+
+        Args:
+            threshold: If given, sentences below it are marked as unsupported.
+
+        Raises:
+            ImportError: If IPython is not installed (outside Jupyter); use
+                `to_html()` instead.
+        """
+        from whycite.viz.html import render_fragment
+
+        try:
+            display = importlib.import_module("IPython.display")
+        except ImportError as error:
+            raise ImportError(
+                "show() needs IPython, which Jupyter provides. "
+                "Outside a notebook use result.to_html('report.html')."
+            ) from error
+        display.display(display.HTML(render_fragment(self, threshold=threshold)))
+
+    def _repr_html_(self) -> str:
+        """Let Jupyter render the result automatically when it is the cell's last value."""
+        from whycite.viz.html import render_fragment
+
+        return render_fragment(self)
