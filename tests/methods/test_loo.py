@@ -86,14 +86,31 @@ def test_irrelevant_source_scores_zero_with_a_length_sensitive_scorer() -> None:
     assert scores[1][1] > scores[1][0]
 
 
-def test_one_llm_call_per_source_each_without_that_source() -> None:
+def test_one_baseline_call_then_one_call_per_source() -> None:
     backend = FakeBackend(fake_llm)
     run(backend)
 
-    assert len(backend.calls) == len(SOURCES)
-    for prompt, removed in zip(backend.calls, SOURCES, strict=True):
+    baseline, *perturbed = backend.calls
+    assert baseline == build_prompt(QUERY, SOURCES)
+    assert len(perturbed) == len(SOURCES)
+    for prompt, removed in zip(perturbed, SOURCES, strict=True):
         assert removed.text not in prompt
         assert prompt == build_prompt(QUERY, [s for s in SOURCES if s is not removed])
+
+
+def test_hallucinated_sentence_scores_zero_for_every_source() -> None:
+    """Regression: a sentence no source supports must not look influenced by all of them."""
+    moon = "Moon rocks taste like cheese."
+    scores = LeaveOneOutMethod().attribute(
+        query=QUERY,
+        sources=SOURCES,
+        answer=f"{DATE} {moon}",
+        sentences=[SENTENCES[0], Sentence(index=1, text=moon, start=31, end=60)],
+        backend=FakeBackend(fake_llm),  # never says anything about the moon
+        scorer=JaccardScorer(),
+    )
+    assert scores[1] == [0.0, 0.0, 0.0]
+    assert scores[0][0] > 0.0
 
 
 def test_duplicated_sources_hide_each_other() -> None:

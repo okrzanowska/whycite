@@ -21,20 +21,24 @@ from whycite.scorers.base import Scorer
 class LeaveOneOutMethod:
     """Remove one source at a time, regenerate the answer, and measure the change.
 
-    For every source j the answer is generated again without j. The influence of
-    j on answer sentence i is::
+    The answer is generated once with all sources (the baseline) and once
+    without each source j. The influence of j on answer sentence i is::
 
-        compare(sentence_i, original_answer) - compare(sentence_i, answer_without_j)
+        compare(sentence_i, answer_with_all) - compare(sentence_i, answer_without_j)
 
     If the content of sentence i disappears when j is removed, j mattered for i.
-    The first term is a baseline: a sentence is never fully similar to a whole
-    multi-sentence answer, so without it every source would get a positive score
-    even when removing it changes nothing. With a single sentence that spans the
-    whole answer this is classic answer-level leave-one-out.
+    The baseline is the backend's own answer with all sources, not the given
+    answer: a sentence that no source supports (a hallucination) then looks the
+    same with and without every source and gets a score near 0, instead of
+    looking influenced by all of them because regenerations never repeat it.
+    Subtracting the baseline also cancels the fact that one sentence is never
+    fully similar to a whole multi-sentence answer. With a single sentence that
+    spans the whole answer this is classic answer-level leave-one-out.
 
-    It needs one LLM call per source and no logprobs, so it works with any
-    backend, including APIs that hide logprobs. It can underestimate sources
-    that repeat each other: removing one of two copies changes nothing.
+    It needs one LLM call per source plus one for the baseline, and no logprobs,
+    so it works with any backend, including APIs that hide logprobs. It can
+    underestimate sources that repeat each other: removing one of two copies
+    changes nothing.
     """
 
     def __init__(self, template: str = DEFAULT_TEMPLATE) -> None:
@@ -59,8 +63,10 @@ class LeaveOneOutMethod:
     ) -> list[list[float]]:
         """Return the leave-one-out influence of every source on every sentence.
 
-        `answer` itself is not regenerated; it serves as the baseline that each
-        perturbed answer is compared against.
+        `answer` is only used through `sentences`. The scores describe how the
+        given `backend` depends on the sources, so use the backend that
+        produced the answer. If the answer was generated with the same prompt,
+        wrap the backend in `CachedBackend` and the baseline call is free.
 
         Returns:
             A sentences x sources matrix. With a scorer that returns similarity
@@ -73,8 +79,8 @@ class LeaveOneOutMethod:
         if not sentences:
             return scores
         sentence_generations = [Generation(text=sentence.text) for sentence in sentences]
-        original = Generation(text=answer)
-        baselines = [scorer.compare(sentence, original) for sentence in sentence_generations]
+        with_all = backend.generate(build_prompt(query, sources, self.template))
+        baselines = [scorer.compare(sentence, with_all) for sentence in sentence_generations]
         for j in range(len(sources)):
             remaining = [source for k, source in enumerate(sources) if k != j]
             perturbed = backend.generate(build_prompt(query, remaining, self.template))

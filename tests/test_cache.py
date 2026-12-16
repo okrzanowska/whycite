@@ -103,4 +103,4 @@ def test_second_loo_run_makes_no_llm_calls() -> None:
     ]
 
     assert runs[0] == runs[1]
-    assert len(fake.calls) == len(sources)
+    assert len(fake.calls) == len(sources) + 1  # baseline + one per source, first run only
