@@ -57,8 +57,9 @@ strict = true
 files = ["src", "tests"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
-addopts = "--cov=whycite --cov-report=term-missing"
+testpaths = ["tests", "src"]
+# --doctest-modules runs the examples in docstrings, so documentation stays correct.
+addopts = "--doctest-modules --cov=whycite --cov-report=term-missing"
 
 [dependency-groups]
 dev = [
