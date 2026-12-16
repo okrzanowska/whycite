@@ -1,0 +1,24 @@
+name: Bug report
+description: Something does not work as documented.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Minimal example
+      description: The smallest code that shows the problem. Please remove API keys.
+      render: python
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: whycite, Python and backend (e.g. Ollama 0.40, model llama3.2).
+    validations:
+      required: true
