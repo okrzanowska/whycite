@@ -1,18 +1,17 @@
 """Backend for a local Ollama server, using only the standard library.
 
 The core of whycite has no dependencies, so this backend talks to the Ollama
-REST API with `urllib` instead of an HTTP client library.
+REST API with `urllib` (see `whycite._http`) instead of an HTTP client library.
 
 API reference: https://docs.ollama.com/api/generate
 """
 
 import json
-import urllib.error
 import urllib.parse
-import urllib.request
 from collections.abc import Callable
 from typing import Any
 
+from whycite._http import post_json
 from whycite.backends.base import BackendError, registry
 from whycite.core.models import Generation
 
@@ -27,42 +26,19 @@ class OllamaError(BackendError):
 
 
 def _post_json(url: str, payload: dict[str, Any], timeout: float) -> dict[str, Any]:
-    """POST a JSON payload and return the decoded JSON object.
-
-    Args:
-        url: Full endpoint URL.
-        payload: Request body.
-        timeout: Timeout in seconds for connecting and reading.
-
-    Returns:
-        The decoded response body.
+    """POST a JSON payload to Ollama and return the decoded JSON object.
 
     Raises:
         OllamaError: On HTTP errors, connection errors or a non-object response.
     """
-    request = urllib.request.Request(
+    return post_json(
         url,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-        method="POST",
+        payload,
+        timeout,
+        service="Ollama",
+        error=OllamaError,
+        unreachable_hint="Is `ollama serve` running?",
     )
-    try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:
-            body = json.load(response)
-    # HTTPError is a subclass of URLError, so it must be caught first.
-    except urllib.error.HTTPError as error:
-        detail = error.read().decode("utf-8", errors="replace")
-        raise OllamaError(f"Ollama returned HTTP {error.code}: {detail}") from error
-    except urllib.error.URLError as error:
-        raise OllamaError(
-            f"Cannot reach Ollama at {url}: {error.reason}. Is `ollama serve` running?"
-        ) from error
-    except json.JSONDecodeError as error:
-        raise OllamaError(f"Ollama returned invalid JSON: {error}") from error
-
-    if not isinstance(body, dict):
-        raise OllamaError(f"Expected a JSON object from Ollama, got {type(body).__name__}")
-    return body
 
 
 class OllamaBackend:
