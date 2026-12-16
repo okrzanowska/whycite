@@ -9,6 +9,6 @@ requests, discussions or any other project space.
 ## Reporting
 
 If you experience or witness unacceptable behaviour, contact the maintainer at
-**TODO: contact address**. Reports are handled confidentially. The maintainer may remove comments,
+**whycite.natural689@passinbox.com**. Reports are handled confidentially. The maintainer may remove comments,
 close discussions or ban participants who break this code of conduct, following the enforcement
 guidelines of the Contributor Covenant.
