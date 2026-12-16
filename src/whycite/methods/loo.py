@@ -9,6 +9,7 @@ References:
     Attributing Long Context LLMs", USENIX Security 2025, arXiv:2506.04202.
 """
 
+import warnings
 from collections.abc import Sequence
 
 from whycite.backends.base import Backend
@@ -16,6 +17,12 @@ from whycite.core.models import Generation, Sentence, Source
 from whycite.core.prompt import DEFAULT_TEMPLATE, build_prompt
 from whycite.methods.base import registry
 from whycite.scorers.base import Scorer
+
+DEFAULT_MIN_AGREEMENT = 0.8
+
+
+class UnreliableAttributionWarning(UserWarning):
+    """The backend does not give the attributed answer itself, so LOO scores may mislead."""
 
 
 class LeaveOneOutMethod:
@@ -41,15 +48,28 @@ class LeaveOneOutMethod:
     changes nothing.
     """
 
-    def __init__(self, template: str = DEFAULT_TEMPLATE) -> None:
+    def __init__(
+        self,
+        template: str = DEFAULT_TEMPLATE,
+        *,
+        min_agreement: float | None = DEFAULT_MIN_AGREEMENT,
+    ) -> None:
         """Create the method.
 
         Args:
             template: Prompt template with ``{sources}`` and ``{query}``
                 placeholders. Use the same prompt that produced the original
                 answer, otherwise differences in wording count as influence.
+            min_agreement: Warn with `UnreliableAttributionWarning` when the
+                scorer rates the attributed answer and the backend's own answer
+                with all sources as less similar than this. The default 0.8 was
+                picked for ``embedding_similarity`` with ``nomic-embed-text``:
+                in a small test answers that matched scored 0.89-0.97 and an
+                answer the model refused to give scored 0.69. Other scorers
+                have other scales. ``None`` turns the check off.
         """
         self.template = template
+        self.min_agreement = min_agreement
 
     def attribute(
         self,
@@ -80,6 +100,18 @@ class LeaveOneOutMethod:
             return scores
         sentence_generations = [Generation(text=sentence.text) for sentence in sentences]
         with_all = backend.generate(build_prompt(query, sources, self.template))
+        if self.min_agreement is not None:
+            agreement = scorer.compare(Generation(text=answer), with_all)
+            if agreement < self.min_agreement:
+                warnings.warn(
+                    f"The backend's own answer with all sources differs from the attributed "
+                    f"answer (agreement {agreement:.2f} < {self.min_agreement}), so it would "
+                    "not give this answer itself. Leave-one-out then shows true sentences as "
+                    "unsupported. Attribute with the model and prompt that produced the "
+                    "answer, or pass min_agreement=None to silence this.",
+                    UnreliableAttributionWarning,
+                    stacklevel=2,
+                )
         baselines = [scorer.compare(sentence, with_all) for sentence in sentence_generations]
         for j in range(len(sources)):
             remaining = [source for k, source in enumerate(sources) if k != j]

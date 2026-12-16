@@ -4,11 +4,16 @@ from collections.abc import Sequence
 
 from whycite.core.models import Source
 
+# Chosen in a small experiment with llama3.2 (3B) on four questions: an earlier
+# wording, "Answer the question using only the sources below.", made the model
+# refuse ("the sources do not provide information") even when they did. With
+# this wording it answered every question and leave-one-out ranked the right
+# source first for every true sentence.
 DEFAULT_TEMPLATE = """\
-Answer the question using only the sources below.
-
 Sources:
 {sources}
+
+Based on the sources above, answer the question in one to three sentences.
 
 Question: {query}
 Answer:"""
@@ -31,10 +36,10 @@ def build_prompt(query: str, sources: Sequence[Source], template: str = DEFAULT_
 
     Example:
         >>> print(build_prompt("Why?", [Source(id="a", text="Because.")]))
-        Answer the question using only the sources below.
-        <BLANKLINE>
         Sources:
         [a] Because.
+        <BLANKLINE>
+        Based on the sources above, answer the question in one to three sentences.
         <BLANKLINE>
         Question: Why?
         Answer:

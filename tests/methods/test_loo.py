@@ -5,7 +5,7 @@ import pytest
 from whycite import Generation, Sentence, Source
 from whycite.backends import FakeBackend
 from whycite.core.prompt import build_prompt
-from whycite.methods import LeaveOneOutMethod, Method, registry
+from whycite.methods import LeaveOneOutMethod, Method, UnreliableAttributionWarning, registry
 
 QUERY = "When was the eclipse and how long was it?"
 SOURCES = [
@@ -101,7 +101,8 @@ def test_one_baseline_call_then_one_call_per_source() -> None:
 def test_hallucinated_sentence_scores_zero_for_every_source() -> None:
     """Regression: a sentence no source supports must not look influenced by all of them."""
     moon = "Moon rocks taste like cheese."
-    scores = LeaveOneOutMethod().attribute(
+    # Jaccard is strict, so the made-up sentence alone lowers agreement below 0.8.
+    scores = LeaveOneOutMethod(min_agreement=None).attribute(
         query=QUERY,
         sources=SOURCES,
         answer=f"{DATE} {moon}",
@@ -150,3 +151,20 @@ def test_no_sentences_makes_no_llm_calls() -> None:
 def test_registered_as_loo() -> None:
     method: Method = registry.create("loo")
     assert isinstance(method, LeaveOneOutMethod)
+
+
+def test_warns_when_backend_would_not_give_the_answer() -> None:
+    refusing = FakeBackend(default="The sources do not say.")
+    # Only "the" is shared with the given answer.
+    with pytest.warns(UnreliableAttributionWarning, match=r"agreement 0\.10 < 0\.8"):
+        run(refusing)
+
+
+@pytest.mark.filterwarnings("error::UserWarning")
+def test_no_warning_when_backend_gives_the_answer() -> None:
+    run(FakeBackend(fake_llm))
+
+
+@pytest.mark.filterwarnings("error::UserWarning")
+def test_min_agreement_none_turns_the_check_off() -> None:
+    run(FakeBackend(default="The sources do not say."), LeaveOneOutMethod(min_agreement=None))
