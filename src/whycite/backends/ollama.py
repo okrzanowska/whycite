@@ -84,7 +84,7 @@ class OllamaBackend:
         base_url: str = DEFAULT_BASE_URL,
         temperature: float = 0.0,
         seed: int = 0,
-        logprobs: bool = False,
+        logprobs: bool = True,
         timeout: float = 120.0,
         post_json: PostJSON | None = None,
     ) -> None:
@@ -95,7 +95,9 @@ class OllamaBackend:
             base_url: Address of the Ollama server.
             temperature: Sampling temperature; 0 makes output as stable as possible.
             seed: Random seed sent to Ollama for reproducible output.
-            logprobs: Whether to request token log-probabilities.
+            logprobs: Whether to request token log-probabilities. On by default
+                because the ``judge`` method needs them for graded scores; the
+                cost is a slightly larger response.
             timeout: Seconds to wait for a response. The first call can be slow
                 because Ollama loads the model into memory.
             post_json: Function that sends the HTTP request. Tests pass a fake
@@ -155,10 +157,11 @@ class OllamaBackend:
         if not isinstance(text, str):
             raise OllamaError("Ollama reply has no 'response' text")
 
-        token_logprobs = None
+        token_logprobs = tokens = None
         if self.logprobs and body.get("logprobs"):
             token_logprobs = tuple(float(token["logprob"]) for token in body["logprobs"])
-        return Generation(text=text, token_logprobs=token_logprobs)
+            tokens = tuple(str(token.get("token", "")) for token in body["logprobs"])
+        return Generation(text=text, token_logprobs=token_logprobs, tokens=tokens)
 
 
 registry.register("ollama", OllamaBackend)

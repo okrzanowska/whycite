@@ -16,7 +16,7 @@ class LogprobBackend:
 
     def generate(self, prompt: str) -> Generation:
         self.calls += 1
-        return Generation(text=prompt.upper(), token_logprobs=(-0.5, -1.25))
+        return Generation(text=prompt.upper(), token_logprobs=(-0.5, -1.25), tokens=("HEL", "LO"))
 
 
 def test_memory_cache_calls_backend_once_per_prompt() -> None:
@@ -42,7 +42,7 @@ def test_disk_cache_survives_a_new_instance(tmp_path: Path) -> None:
         restored = backend.generate("hello")
         assert backend.hits == 1
 
-    assert restored == original == Generation("HELLO", (-0.5, -1.25))
+    assert restored == original == Generation("HELLO", (-0.5, -1.25), ("HEL", "LO"))
     assert (first.calls, second.calls) == (1, 0)
 
 
@@ -52,6 +52,19 @@ def test_disk_cache_keeps_missing_logprobs_as_none(tmp_path: Path) -> None:
         backend.generate("p")
     with CachedBackend(FakeBackend(default="other"), path=path, namespace="ns") as backend:
         assert backend.generate("p") == Generation("x", None)
+
+
+def test_disk_cache_reads_rows_written_before_tokens_were_stored(tmp_path: Path) -> None:
+    path = tmp_path / "llm.sqlite"
+    with CachedBackend(FakeBackend(default="x"), path=path, namespace="ns") as backend:
+        key = backend._key("p")
+        assert backend._db is not None
+        with backend._db:
+            backend._db.execute(
+                "INSERT INTO generations VALUES (?, ?)",
+                (key, '{"text": "old", "token_logprobs": [-0.5]}'),
+            )
+        assert backend.generate("p") == Generation("old", (-0.5,), None)
 
 
 def test_different_namespaces_do_not_share_responses(tmp_path: Path) -> None:

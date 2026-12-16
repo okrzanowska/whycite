@@ -105,20 +105,23 @@ class CachedBackend:
             return None
         data = json.loads(row[0])
         logprobs = data["token_logprobs"]
+        tokens = data.get("tokens")  # missing in files written before tokens were stored
         return Generation(
             text=data["text"],
             token_logprobs=tuple(logprobs) if logprobs is not None else None,
+            tokens=tuple(tokens) if tokens is not None else None,
         )
 
     def _store(self, key: str, generation: Generation) -> None:
         if self._db is None:
             self._memory[key] = generation
             return
-        logprobs = generation.token_logprobs
+        logprobs, tokens = generation.token_logprobs, generation.tokens
         value = json.dumps(
             {
                 "text": generation.text,
                 "token_logprobs": list(logprobs) if logprobs is not None else None,
+                "tokens": list(tokens) if tokens is not None else None,
             }
         )
         with self._db:  # commits the transaction, or rolls it back on error

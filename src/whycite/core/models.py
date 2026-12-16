@@ -54,10 +54,14 @@ class Generation:
         token_logprobs: Log-probability of each generated token, if the backend
             exposes them. ``None`` means the backend does not provide logprobs
             (for example Anthropic models), so logprob-based scorers cannot be used.
+        tokens: Text of each generated token, aligned with `token_logprobs`, if
+            the backend exposes it. Lets methods find the logprob of a specific
+            word, e.g. "yes" in a yes/no answer.
     """
 
     text: str
     token_logprobs: tuple[float, ...] | None = None
+    tokens: tuple[str, ...] | None = None
 
 
 @dataclass(frozen=True, slots=True)

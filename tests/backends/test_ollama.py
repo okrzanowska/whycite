@@ -42,6 +42,7 @@ def test_sends_deterministic_non_streaming_request() -> None:
                 "prompt": "Why is the sky blue?",
                 "stream": False,
                 "options": {"temperature": 0.0, "seed": 7},
+                "logprobs": True,  # on by default, the judge method needs them
             },
             5.0,
         )
@@ -64,6 +65,14 @@ def test_logprobs_are_requested_and_parsed() -> None:
 
     assert post.requests[0][1]["logprobs"] is True
     assert generation.token_logprobs == (-0.1, -0.5)
+    assert generation.tokens == ("Hi", " there")
+
+
+def test_logprobs_can_be_turned_off() -> None:
+    post = RecordingPost({"response": "ok", "logprobs": [{"token": "ok", "logprob": -0.1}]})
+    generation = OllamaBackend("m", logprobs=False, post_json=post).generate("p")
+    assert "logprobs" not in post.requests[0][1]
+    assert (generation.token_logprobs, generation.tokens) == (None, None)
 
 
 def test_logprobs_missing_from_reply_give_none() -> None:
