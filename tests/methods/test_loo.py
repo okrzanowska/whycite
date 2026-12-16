@@ -1,0 +1,111 @@
+import re
+
+import pytest
+
+from whycite import Generation, Sentence, Source
+from whycite.backends import FakeBackend
+from whycite.core.prompt import build_prompt
+from whycite.methods import LeaveOneOutMethod, Method, registry
+
+QUERY = "When was the eclipse and how long was it?"
+SOURCES = [
+    Source(id="date", text="A total solar eclipse happened in April 2024."),
+    Source(id="length", text="Totality lasted about four minutes."),
+    Source(id="cats", text="Cats sleep for most of the day."),
+]
+DATE = "The eclipse was in April 2024."
+LENGTH = "Totality lasted four minutes."
+ANSWER = f"{DATE} {LENGTH}"
+SENTENCES = [
+    Sentence(index=0, text=DATE, start=0, end=30),
+    Sentence(index=1, text=LENGTH, start=31, end=60),
+]
+
+
+def fake_llm(prompt: str) -> str:
+    """Says only what its sources support: the date needs "date", the length needs "length"."""
+    parts = []
+    if "April 2024" in prompt:
+        parts.append(DATE)
+    if "four minutes" in prompt:
+        parts.append(LENGTH)
+    return " ".join(parts) or "I don't know."
+
+
+class WordOverlapScorer:
+    """Share of the original's words that are still in the perturbed text."""
+
+    def compare(self, original: Generation, perturbed: Generation) -> float:
+        words = set(re.findall(r"\w+", original.text.lower()))
+        kept = set(re.findall(r"\w+", perturbed.text.lower()))
+        return len(words & kept) / len(words) if words else 1.0
+
+
+def run(backend: FakeBackend, method: Method | None = None) -> list[list[float]]:
+    return (method or LeaveOneOutMethod()).attribute(
+        query=QUERY,
+        sources=SOURCES,
+        answer=ANSWER,
+        sentences=SENTENCES,
+        backend=backend,
+        scorer=WordOverlapScorer(),
+    )
+
+
+def test_each_sentence_depends_only_on_its_source() -> None:
+    scores = run(FakeBackend(fake_llm))
+
+    date_row, length_row = scores
+    assert date_row[0] == pytest.approx(1.0)  # without "date", the date sentence is gone
+    assert date_row[1] == 0.0  # removing "length" keeps the date sentence
+    assert date_row[2] == 0.0  # removing "cats" changes nothing
+    assert length_row == pytest.approx([0.0, 1.0, 0.0])  # depends only on "length"
+
+
+def test_one_llm_call_per_source_each_without_that_source() -> None:
+    backend = FakeBackend(fake_llm)
+    run(backend)
+
+    assert len(backend.calls) == len(SOURCES)
+    for prompt, removed in zip(backend.calls, SOURCES, strict=True):
+        assert removed.text not in prompt
+        assert prompt == build_prompt(QUERY, [s for s in SOURCES if s is not removed])
+
+
+def test_duplicated_sources_hide_each_other() -> None:
+    """Known LOO limitation, documented in the class docstring."""
+    sources = [SOURCES[0], Source(id="copy", text=SOURCES[0].text)]
+    scores = LeaveOneOutMethod().attribute(
+        query=QUERY,
+        sources=sources,
+        answer=DATE,
+        sentences=[SENTENCES[0]],
+        backend=FakeBackend(fake_llm),
+        scorer=WordOverlapScorer(),
+    )
+    assert scores == [[0.0, 0.0]]
+
+
+def test_custom_template_is_used() -> None:
+    backend = FakeBackend(fake_llm)
+    run(backend, LeaveOneOutMethod(template="Q: {query}\n{sources}"))
+    assert all(prompt.startswith(f"Q: {QUERY}\n") for prompt in backend.calls)
+
+
+def test_no_sentences_makes_no_llm_calls() -> None:
+    backend = FakeBackend(fake_llm)
+    scores = LeaveOneOutMethod().attribute(
+        query=QUERY,
+        sources=SOURCES,
+        answer="",
+        sentences=[],
+        backend=backend,
+        scorer=WordOverlapScorer(),
+    )
+    assert scores == []
+    assert backend.calls == []
+
+
+def test_registered_as_loo() -> None:
+    method: Method = registry.create("loo")
+    assert isinstance(method, LeaveOneOutMethod)
