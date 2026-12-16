@@ -115,6 +115,18 @@ class OllamaBackend:
         self.timeout = timeout
         self._post_json = post_json if post_json is not None else _post_json
 
+    @property
+    def cache_key(self) -> str:
+        """Identify the model and every setting that changes the output, for `CachedBackend`."""
+        settings = {
+            "model": self.model,
+            "base_url": self.base_url,
+            "temperature": self.temperature,
+            "seed": self.seed,
+            "logprobs": self.logprobs,
+        }
+        return "ollama:" + json.dumps(settings, sort_keys=True)
+
     def generate(self, prompt: str) -> Generation:
         """Generate a response for the prompt with Ollama's `/api/generate` endpoint.
 
