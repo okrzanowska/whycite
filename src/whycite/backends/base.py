@@ -6,6 +6,10 @@ from whycite.core.models import Generation
 from whycite.registry import Registry
 
 
+class BackendError(RuntimeError):
+    """Raised when a backend cannot get a valid response from its LLM."""
+
+
 class Backend(Protocol):
     """Anything that can turn a prompt into an LLM response.
 
