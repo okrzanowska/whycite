@@ -92,6 +92,35 @@ def test_top_sources_keeps_source_order_on_ties() -> None:
     assert [source.id for source, _ in tied] == ["a", "b", "c"]
 
 
+def test_support_is_the_best_source_score() -> None:
+    result = make_result()
+    assert result.support(0) == 0.9
+    assert result.support(1) == 0.8
+
+
+def test_unsupported_returns_sentences_below_threshold() -> None:
+    result = make_result(scores=((0.9, 0.1, 0.0), (0.05, 0.02, 0.0)))
+    assert result.unsupported(threshold=0.1) == [SENTENCES[1]]
+    assert result.unsupported(threshold=0.95) == list(SENTENCES)
+    assert result.unsupported(threshold=0.0) == []
+
+
+def test_score_equal_to_threshold_counts_as_supported() -> None:
+    result = make_result(scores=((0.5, 0.0, 0.0), (0.5, 0.0, 0.0)))
+    assert result.unsupported(threshold=0.5) == []
+
+
+def test_negative_scores_work_with_negative_thresholds() -> None:
+    result = make_result(scores=((-0.2, -0.5, -0.9), (-0.01, -0.3, -0.4)))
+    assert result.unsupported(threshold=-0.1) == [SENTENCES[0]]
+
+
+def test_without_sources_every_sentence_is_unsupported() -> None:
+    result = make_result(sources=(), scores=((), ()))
+    assert result.support(0) == float("-inf")
+    assert result.unsupported(threshold=-1e9) == list(SENTENCES)
+
+
 def test_to_dict_is_json_serializable_and_complete() -> None:
     data = make_result().to_dict()
     assert json.loads(json.dumps(data)) == data

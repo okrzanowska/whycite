@@ -128,6 +128,36 @@ class AttributionResult:
         ranked = sorted(zip(self.sources, row, strict=True), key=lambda pair: -pair[1])
         return ranked[:k]
 
+    def support(self, sentence_index: int) -> float:
+        """Return how strongly the best source supports one sentence.
+
+        Args:
+            sentence_index: Index of the sentence in `sentences`.
+
+        Returns:
+            The highest score in the sentence's row, or ``-inf`` if there are no
+            sources, so that a sentence without sources is below any threshold.
+        """
+        return max(self.scores[sentence_index], default=float("-inf"))
+
+    def unsupported(self, threshold: float) -> list[Sentence]:
+        """Return answer sentences that no source supports: possible hallucinations.
+
+        A sentence is unsupported when its best source scores below `threshold`.
+        There is no default threshold on purpose: score scales differ between
+        methods (leave-one-out is near 0 for "no influence", while embedding
+        similarity depends on the embedding model). Inspect `support()` values
+        to choose one.
+
+        Args:
+            threshold: Minimum score of the best source for a sentence to count
+                as supported.
+
+        Returns:
+            The unsupported sentences, in answer order.
+        """
+        return [sentence for sentence in self.sentences if self.support(sentence.index) < threshold]
+
     def to_dict(self) -> dict[str, Any]:
         """Return a JSON-serializable representation of the result.
 
