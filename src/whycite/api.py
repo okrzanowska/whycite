@@ -86,10 +86,12 @@ def attribute(
         answer: The answer to attribute. If missing, it is generated with `llm`
             using the same prompt that leave-one-out uses.
         llm: Backend as ``"name:model"`` (e.g. ``"ollama:llama3.2"``) or an
-            object. Needed to generate the answer and for methods that
-            regenerate it, such as ``"loo"``.
-        method: ``"loo"`` (default, black-box influence) or ``"embedding"``
-            (cheap similarity baseline), or a `Method` object.
+            object. Needed to generate the answer and by the ``"loo"`` and
+            ``"judge"`` methods.
+        method: ``"loo"`` (default, black-box influence: does the model say it
+            because of the source?), ``"judge"`` (support: does the source
+            state it? best for finding hallucinations, P(yes) in [0, 1]) or
+            ``"embedding"`` (cheap similarity baseline), or a `Method` object.
         scorer: How leave-one-out compares answers; ``"embedding_similarity"``
             by default.
         embedder: Embedder as ``"name:model"`` (e.g.

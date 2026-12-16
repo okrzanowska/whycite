@@ -134,7 +134,9 @@ def test_missing_embedder_explains_what_to_pass() -> None:
 
 
 def test_unknown_method_lists_available_ones() -> None:
-    with pytest.raises(ValueError, match="Unknown method 'shapley'. Available: embedding, loo"):
+    with pytest.raises(
+        ValueError, match="Unknown method 'shapley'. Available: embedding, judge, loo"
+    ):
         attribute(QUERY, SOURCES, answer=DATE, method="shapley")
 
 
