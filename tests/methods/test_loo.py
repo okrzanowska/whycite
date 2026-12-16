@@ -41,6 +41,15 @@ class WordOverlapScorer:
         return len(words & kept) / len(words) if words else 1.0
 
 
+class JaccardScorer:
+    """Shared words over all words: a sentence is never fully similar to a longer answer."""
+
+    def compare(self, original: Generation, perturbed: Generation) -> float:
+        a = set(re.findall(r"\w+", original.text.lower()))
+        b = set(re.findall(r"\w+", perturbed.text.lower()))
+        return len(a & b) / len(a | b) if a | b else 1.0
+
+
 def run(backend: FakeBackend, method: Method | None = None) -> list[list[float]]:
     return (method or LeaveOneOutMethod()).attribute(
         query=QUERY,
@@ -60,6 +69,21 @@ def test_each_sentence_depends_only_on_its_source() -> None:
     assert date_row[1] == 0.0  # removing "length" keeps the date sentence
     assert date_row[2] == 0.0  # removing "cats" changes nothing
     assert length_row == pytest.approx([0.0, 1.0, 0.0])  # depends only on "length"
+
+
+def test_irrelevant_source_scores_zero_with_a_length_sensitive_scorer() -> None:
+    """Regression: the original answer is the baseline, so "nothing changed" means 0."""
+    scores = LeaveOneOutMethod().attribute(
+        query=QUERY,
+        sources=SOURCES,
+        answer=ANSWER,
+        sentences=SENTENCES,
+        backend=FakeBackend(fake_llm),
+        scorer=JaccardScorer(),
+    )
+    assert [row[2] for row in scores] == [0.0, 0.0]  # removing "cats" changes nothing
+    assert scores[0][0] > scores[0][1]
+    assert scores[1][1] > scores[1][0]
 
 
 def test_one_llm_call_per_source_each_without_that_source() -> None:
