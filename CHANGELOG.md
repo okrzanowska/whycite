@@ -6,7 +6,9 @@ All notable changes are listed here. The format follows
 
 ## [Unreleased]
 
-First public release, planned as 0.1.0.
+## [0.1.0] - 2026-12-17
+
+First public release.
 
 ### Added
 
@@ -20,3 +22,6 @@ First public release, planned as 0.1.0.
 - `CachedBackend`: in-memory or SQLite cache of LLM calls.
 - HTML report: `to_html()`, `show()` and automatic display in Jupyter.
 - `UnreliableAttributionWarning` when the model would not give the attributed answer itself.
+
+[Unreleased]: https://github.com/okrzanowska/whycite/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/okrzanowska/whycite/releases/tag/v0.1.0
