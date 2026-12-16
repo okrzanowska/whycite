@@ -1,0 +1,135 @@
+"""Core data models shared by backends, methods, scorers and visualizations."""
+
+from collections.abc import Mapping
+from dataclasses import dataclass, field
+from typing import Any
+
+
+@dataclass(frozen=True, slots=True)
+class Source:
+    """A retrieved piece of context (a chunk) that the LLM could use to answer.
+
+    Attributes:
+        id: Identifier unique within one attribution run, e.g. a chunk or document id.
+        text: The text passed to the LLM as context.
+        metadata: Optional extra information, e.g. the document title or URL.
+            Values should be JSON-serializable if you plan to call
+            `AttributionResult.to_dict()`.
+    """
+
+    id: str
+    text: str
+    metadata: Mapping[str, Any] = field(default_factory=dict)
+
+
+@dataclass(frozen=True, slots=True)
+class Sentence:
+    """A segment of the answer that receives its own attribution scores.
+
+    Character offsets let visualizations highlight the exact span in the answer,
+    even when the same sentence text appears more than once.
+
+    Attributes:
+        index: Position of the sentence in the answer, starting at 0.
+        text: The sentence text, equal to `answer[start:end]`.
+        start: Offset of the first character in the answer.
+        end: Offset one past the last character in the answer.
+    """
+
+    index: int
+    text: str
+    start: int
+    end: int
+
+
+@dataclass(frozen=True, slots=True)
+class AttributionResult:
+    """Attribution scores of every source for every answer sentence.
+
+    `scores[i][j]` is the influence of `sources[j]` on `sentences[i]`. Higher means
+    more influence; the scale depends on the method that produced the result.
+    Answer-level attribution is the special case of a single sentence that spans
+    the whole answer.
+
+    Attributes:
+        query: The user question.
+        answer: The LLM answer that was attributed.
+        sources: The retrieved sources, in the order the LLM saw them.
+        sentences: The answer segments that were scored.
+        scores: A matrix with one row per sentence and one column per source.
+        method: Name of the attribution method, e.g. ``"loo"``.
+
+    Raises:
+        ValueError: If source ids repeat, a sentence does not match its span in the
+            answer, or the score matrix shape does not match sentences x sources.
+    """
+
+    query: str
+    answer: str
+    sources: tuple[Source, ...]
+    sentences: tuple[Sentence, ...]
+    scores: tuple[tuple[float, ...], ...]
+    method: str
+
+    def __post_init__(self) -> None:
+        """Validate that sources, sentences and scores are consistent."""
+        ids = [source.id for source in self.sources]
+        if len(ids) != len(set(ids)):
+            raise ValueError(f"Source ids must be unique, got {ids}")
+
+        for position, sentence in enumerate(self.sentences):
+            if sentence.index != position:
+                raise ValueError(f"Sentence at position {position} has index {sentence.index}")
+            if self.answer[sentence.start : sentence.end] != sentence.text:
+                raise ValueError(
+                    f"Sentence {sentence.index} text does not match "
+                    f"answer[{sentence.start}:{sentence.end}]"
+                )
+
+        if len(self.scores) != len(self.sentences):
+            raise ValueError(
+                f"Expected {len(self.sentences)} score rows (one per sentence), "
+                f"got {len(self.scores)}"
+            )
+        for row_index, row in enumerate(self.scores):
+            if len(row) != len(self.sources):
+                raise ValueError(
+                    f"Score row {row_index} has {len(row)} values, "
+                    f"expected {len(self.sources)} (one per source)"
+                )
+
+    def top_sources(self, sentence_index: int, k: int = 3) -> list[tuple[Source, float]]:
+        """Return the `k` most influential sources for one sentence.
+
+        Args:
+            sentence_index: Index of the sentence in `sentences`.
+            k: Maximum number of sources to return.
+
+        Returns:
+            Pairs of (source, score), sorted from the highest score. Ties keep the
+            original source order.
+        """
+        row = self.scores[sentence_index]
+        ranked = sorted(zip(self.sources, row, strict=True), key=lambda pair: -pair[1])
+        return ranked[:k]
+
+    def to_dict(self) -> dict[str, Any]:
+        """Return a JSON-serializable representation of the result.
+
+        Returns:
+            A dictionary with plain lists, strings and numbers only, as long as
+            source metadata is JSON-serializable.
+        """
+        return {
+            "query": self.query,
+            "answer": self.answer,
+            "method": self.method,
+            "sources": [
+                {"id": s.id, "text": s.text, "metadata": dict(s.metadata)} for s in self.sources
+            ],
+            "sentences": [
+                {"index": s.index, "text": s.text, "start": s.start, "end": s.end}
+                for s in self.sentences
+            ],
+            "scores": [list(row) for row in self.scores],
+        }
