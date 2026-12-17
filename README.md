@@ -7,7 +7,7 @@
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 ![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)
 
-![whycite HTML report: two answer sentences highlighted green with their sources, a made-up sentence underlined in red](https://raw.githubusercontent.com/okrzanowska/whycite/main/docs/assets/report.png)
+![whycite HTML report: clicking each answer sentence highlights the sources that support it; the made-up sentence about Mars is underlined in red and no source supports it](https://raw.githubusercontent.com/okrzanowska/whycite/main/docs/assets/report.gif)
 
 *A real run with `llama3.2` (3B) on Ollama: the first two sentences come from sources [1] and [2], the third was made up and no source supports it.*
 
