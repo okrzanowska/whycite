@@ -6,6 +6,11 @@ All notable changes are listed here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- HTML report: score labels on strongly highlighted sources are now dark, so they stay readable
+  (WCAG AA contrast).
+
 ## [0.1.0] - 2026-12-17
 
 First public release.

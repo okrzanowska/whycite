@@ -50,10 +50,14 @@ _SCRIPT = """
       var scores = sentence.dataset.scores ? sentence.dataset.scores.split(",").map(Number) : [];
       sources.forEach(function (source, j) {
         var label = source.querySelector(".wc-score");
-        if (wasActive) { source.style.background = ""; label.textContent = ""; return; }
+        if (wasActive) {
+          source.style.background = ""; label.textContent = ""; label.style.color = ""; return;
+        }
         var value = scores[j];
         source.style.background = "rgba(__GREEN__, " + Math.max(0, Math.min(1, value)) + ")";
         label.textContent = (value >= 0 ? "+" : "") + value.toFixed(2);
+        // From 0.4 on the grey label falls below WCAG AA contrast on the green.
+        label.style.color = value >= 0.4 ? "#111" : "";
       });
       if (!wasActive) { sentence.classList.add("wc-active"); }
     });
