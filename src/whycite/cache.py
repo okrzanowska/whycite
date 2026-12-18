@@ -7,6 +7,7 @@ methods use it without knowing that a cache exists.
 import hashlib
 import json
 import sqlite3
+import threading
 from pathlib import Path
 from types import TracebackType
 
@@ -27,6 +28,12 @@ class CachedBackend:
     object. With a path they are stored in a SQLite file and reused across runs.
     Caching also freezes one sample when temperature is above 0, which makes
     attribution results reproducible.
+
+    It is safe to share between threads: cache reads and writes are guarded by
+    a lock, while the wrapped backend is called outside it, so calls for
+    different prompts still run in parallel. Two threads that miss the same
+    prompt at the same time may both call the backend; the second response
+    overwrites the first.
 
     Example:
         >>> from whycite.backends import FakeBackend
@@ -71,10 +78,12 @@ class CachedBackend:
         self.hits = 0
         self.misses = 0
         self._memory: dict[str, Generation] = {}
+        self._lock = threading.Lock()
         self._db: sqlite3.Connection | None = None
         if path is not None:
             Path(path).parent.mkdir(parents=True, exist_ok=True)
-            self._db = sqlite3.connect(path)
+            # Other threads may use the connection too; `_lock` makes sure only one at a time.
+            self._db = sqlite3.connect(path, check_same_thread=False)
             with self._db:
                 self._db.execute(
                     "CREATE TABLE IF NOT EXISTS generations (key TEXT PRIMARY KEY, value TEXT)"
@@ -88,13 +97,15 @@ class CachedBackend:
     def generate(self, prompt: str) -> Generation:
         """Return a cached response, or call the wrapped backend and store its response."""
         key = self._key(prompt)
-        cached = self._load(key)
-        if cached is not None:
-            self.hits += 1
-            return cached
-        self.misses += 1
-        generation = self.backend.generate(prompt)
-        self._store(key, generation)
+        with self._lock:
+            cached = self._load(key)
+            if cached is not None:
+                self.hits += 1
+                return cached
+            self.misses += 1
+        generation = self.backend.generate(prompt)  # outside the lock, so calls overlap
+        with self._lock:
+            self._store(key, generation)
         return generation
 
     def _load(self, key: str) -> Generation | None:
@@ -131,9 +142,10 @@ class CachedBackend:
 
     def close(self) -> None:
         """Close the SQLite file, if one is open."""
-        if self._db is not None:
-            self._db.close()
-            self._db = None
+        with self._lock:
+            if self._db is not None:
+                self._db.close()
+                self._db = None
 
     def __enter__(self) -> "CachedBackend":
         """Allow ``with CachedBackend(...) as backend:`` to close the file automatically."""

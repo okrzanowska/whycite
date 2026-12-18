@@ -1,3 +1,4 @@
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import pytest
@@ -117,3 +118,17 @@ def test_second_loo_run_makes_no_llm_calls() -> None:
 
     assert runs[0] == runs[1]
     assert len(fake.calls) == len(sources) + 1  # baseline + one per source, first run only
+
+
+def test_disk_cache_can_be_shared_between_threads(tmp_path: Path) -> None:
+    fake = FakeBackend(lambda prompt: prompt.upper())
+    prompts = [f"prompt {i}" for i in range(20)]
+    with CachedBackend(fake, path=tmp_path / "llm.sqlite", namespace="fake") as backend:
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            first = list(pool.map(lambda p: backend.generate(p).text, prompts))
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            second = list(pool.map(lambda p: backend.generate(p).text, prompts))
+
+    assert first == second == [p.upper() for p in prompts]
+    assert sorted(fake.calls) == sorted(prompts)  # second round came from the cache
+    assert (backend.hits, backend.misses) == (20, 20)

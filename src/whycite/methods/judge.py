@@ -26,7 +26,7 @@ from collections.abc import Sequence
 
 from whycite.backends.base import Backend
 from whycite.core.models import Generation, Sentence, Source
-from whycite.methods.base import registry
+from whycite.methods.base import generate_all, registry
 from whycite.scorers.base import Scorer
 
 # Chosen in a small test with llama3.2 (3B): wordings that mentioned the
@@ -100,7 +100,11 @@ class JudgeMethod:
     """
 
     def __init__(
-        self, template: str = DEFAULT_JUDGE_TEMPLATE, *, context_sentences: int = 0
+        self,
+        template: str = DEFAULT_JUDGE_TEMPLATE,
+        *,
+        context_sentences: int = 0,
+        max_workers: int = 1,
     ) -> None:
         """Create the method.
 
@@ -110,14 +114,19 @@ class JudgeMethod:
             context_sentences: How many previous answer sentences to show as
                 context. 0 (default) judges every sentence on its own, which
                 worked best with a 3B model; try 1 or 2 with larger models.
+            max_workers: How many LLM calls may run at the same time (see
+                `generate_all`). 1 (default) makes one call after another.
 
         Raises:
-            ValueError: If `context_sentences` is negative.
+            ValueError: If `context_sentences` is negative or `max_workers` < 1.
         """
         if context_sentences < 0:
             raise ValueError(f"context_sentences must be >= 0, got {context_sentences}")
+        if max_workers < 1:
+            raise ValueError(f"max_workers must be >= 1, got {max_workers}")
         self.template = template
         self.context_sentences = context_sentences
+        self.max_workers = max_workers
 
     def _context(self, sentences: Sequence[Sentence], index: int) -> str:
         """Return the context line for sentence `index`, or "" if there is none."""
@@ -141,16 +150,20 @@ class JudgeMethod:
             A sentences x sources matrix with values in [0, 1]. Answers that
             are neither yes nor no count as 0 and trigger one `UserWarning`.
         """
+        prompts = [
+            self.template.format(
+                source=source.text, sentence=sentence.text, context=self._context(sentences, index)
+            )
+            for index, sentence in enumerate(sentences)
+            for source in sources
+        ]
+        generations = generate_all(backend, prompts, self.max_workers)
         unclear = 0
         scores = []
-        for index, sentence in enumerate(sentences):
-            context = self._context(sentences, index)
+        for i in range(len(sentences)):
             row = []
-            for source in sources:
-                prompt = self.template.format(
-                    source=source.text, sentence=sentence.text, context=context
-                )
-                probability = yes_probability(backend.generate(prompt))
+            for j in range(len(sources)):
+                probability = yes_probability(generations[i * len(sources) + j])
                 if probability is None:
                     unclear += 1
                     probability = 0.0

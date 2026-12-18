@@ -151,3 +151,34 @@ def test_disk_cache_makes_the_second_run_free(tmp_path: Path) -> None:
 
     assert one.scores == two.scores
     assert (len(first.calls), len(second.calls)) == (1 + len(SOURCES), 0)
+
+
+@pytest.mark.filterwarnings("ignore:.*neither yes nor no")  # the fake LLM never says yes/no
+@pytest.mark.parametrize("method", ["loo", "judge", "embedding"])
+def test_max_workers_gives_the_same_result(method: str) -> None:
+    def run(max_workers: int) -> tuple[tuple[float, ...], ...]:
+        return attribute(
+            QUERY,
+            SOURCES,
+            answer=f"{DATE} {LENGTH} {MOON}",
+            llm=FakeBackend(fake_llm),
+            method=method,
+            embedder="fake",
+            max_workers=max_workers,
+        ).scores
+
+    assert run(4) == run(1)
+
+
+def test_max_workers_with_a_method_object_is_an_error() -> None:
+    from whycite.methods import JudgeMethod
+
+    with pytest.raises(ValueError, match="set it on the object"):
+        attribute(
+            QUERY, SOURCES, answer=DATE, llm=FakeBackend(), method=JudgeMethod(), max_workers=4
+        )
+
+
+def test_zero_workers_is_an_error() -> None:
+    with pytest.raises(ValueError, match="max_workers"):
+        attribute(QUERY, SOURCES, answer=DATE, llm=FakeBackend(), max_workers=0)
