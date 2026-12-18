@@ -1,0 +1,7456 @@
+{
+ "args": {
+  "llm": "ollama:llama3.2",
+  "embedder": "ollama:nomic-embed-text",
+  "methods": "embedding,judge,loo",
+  "n": 50,
+  "seed": 0
+ },
+ "summaries": [
+  {
+   "method": "embedding",
+   "sentences": 176,
+   "top1": 0.8947368421052632,
+   "top1_pronoun": 0.7272727272727273,
+   "top1_other": 0.9230769230769231,
+   "auroc": 0.7917105263157894,
+   "auroc_fabricated": 0.6473684210526316,
+   "auroc_outside": 0.9360526315789474,
+   "threshold": 0.9180394449061458,
+   "threshold_is_tuned": true,
+   "precision": 0.6976744186046512,
+   "recall": 0.9,
+   "unreliable_cases": 0
+  },
+  {
+   "method": "judge",
+   "sentences": 176,
+   "top1": 0.9868421052631579,
+   "top1_pronoun": 1.0,
+   "top1_other": 0.9846153846153847,
+   "auroc": 0.9769736842105263,
+   "auroc_fabricated": 0.9665789473684211,
+   "auroc_outside": 0.9873684210526316,
+   "threshold": 0.5,
+   "threshold_is_tuned": false,
+   "precision": 0.8596491228070176,
+   "recall": 0.98,
+   "unreliable_cases": 0
+  },
+  {
+   "method": "loo",
+   "sentences": 176,
+   "top1": 0.42105263157894735,
+   "top1_pronoun": 0.36363636363636365,
+   "top1_other": 0.4307692307692308,
+   "auroc": 0.6243421052631579,
+   "auroc_fabricated": 0.5778947368421052,
+   "auroc_outside": 0.6707894736842105,
+   "threshold": 0.11973745442725381,
+   "threshold_is_tuned": true,
+   "precision": 0.6319444444444444,
+   "recall": 0.91,
+   "unreliable_cases": 26
+  }
+ ],
+ "records": {
+  "embedding": [
+   {
+    "case": "5a75ebfc5542992d0ec06018",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.5024810668052658,
+     0.6178816636060027,
+     0.667887112788713,
+     0.48157186187389944
+    ],
+    "support": 0.667887112788713,
+    "unreliable": false
+   },
+   {
+    "case": "5a75ebfc5542992d0ec06018",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.537407018228866,
+     0.7093178890658587,
+     0.5513906393002922,
+     0.7987060985367632
+    ],
+    "support": 0.7987060985367632,
+    "unreliable": false
+   },
+   {
+    "case": "5a75ebfc5542992d0ec06018",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.5733254814899869,
+     0.973333722299742,
+     0.6796840725804549,
+     0.6733745057315734
+    ],
+    "support": 0.973333722299742,
+    "unreliable": false
+   },
+   {
+    "case": "5a8325b35542990548d0b18f",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.9279260859192728,
+     0.726380306651024,
+     0.7882570597466634,
+     0.7396082185009298
+    ],
+    "support": 0.9279260859192728,
+    "unreliable": false
+   },
+   {
+    "case": "5a8325b35542990548d0b18f",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.7080065203010394,
+     0.7344077779275358,
+     0.7198668995056335,
+     0.7183034473697596
+    ],
+    "support": 0.7344077779275358,
+    "unreliable": false
+   },
+   {
+    "case": "5a8325b35542990548d0b18f",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.765687688309625,
+     0.7642698968592788,
+     0.7480399967430967,
+     0.9779699435256016
+    ],
+    "support": 0.9779699435256016,
+    "unreliable": false
+   },
+   {
+    "case": "5a7d3470554299452d57bb56",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.698462242464459,
+     0.756242550215833,
+     0.5303708289753476,
+     0.4840985950729743
+    ],
+    "support": 0.756242550215833,
+    "unreliable": false
+   },
+   {
+    "case": "5a7d3470554299452d57bb56",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.5619832574461111,
+     0.7274972958858388,
+     0.7582315870169938,
+     0.6141213241996408
+    ],
+    "support": 0.7582315870169938,
+    "unreliable": false
+   },
+   {
+    "case": "5a7d3470554299452d57bb56",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.5719130726909724,
+     0.592289599860363,
+     0.8468202635844336,
+     0.6936011128449044
+    ],
+    "support": 0.8468202635844336,
+    "unreliable": false
+   },
+   {
+    "case": "5a7d3470554299452d57bb56",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.5023802849438026,
+     0.5403535982488796,
+     0.7026438089280577,
+     0.5333441792586745
+    ],
+    "support": 0.7026438089280577,
+    "unreliable": false
+   },
+   {
+    "case": "5a7d3470554299452d57bb56",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.5217902236863452,
+     0.6042228673065015,
+     0.6092982423582743,
+     0.6057389640390405
+    ],
+    "support": 0.6092982423582743,
+    "unreliable": false
+   },
+   {
+    "case": "5ae4c5595542990ba0bbb123",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.7876925916862155,
+     0.6206543910787247,
+     0.747054780254782,
+     0.5941623687598008
+    ],
+    "support": 0.7876925916862155,
+    "unreliable": false
+   },
+   {
+    "case": "5ae4c5595542990ba0bbb123",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.6706427000937677,
+     0.719020944209062,
+     0.9397669167305805,
+     0.7526665612601566
+    ],
+    "support": 0.9397669167305805,
+    "unreliable": false
+   },
+   {
+    "case": "5ae4c5595542990ba0bbb123",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.5286632231660212,
+     0.6030525895521262,
+     0.5396846837233247,
+     0.5064154875035535
+    ],
+    "support": 0.6030525895521262,
+    "unreliable": false
+   },
+   {
+    "case": "5adf4ba65542992d7e9f931c",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.6739356035079291,
+     0.7012732761565019,
+     0.7126990413874499,
+     0.7013058019528688
+    ],
+    "support": 0.7126990413874499,
+    "unreliable": false
+   },
+   {
+    "case": "5adf4ba65542992d7e9f931c",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.8953372120451448,
+     0.6995008452399204,
+     0.8061358983360103,
+     0.6797453020255765
+    ],
+    "support": 0.8953372120451448,
+    "unreliable": false
+   },
+   {
+    "case": "5adf4ba65542992d7e9f931c",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.7109295636357817,
+     0.7159982047573664,
+     0.8070891354388362,
+     0.7238436619097647
+    ],
+    "support": 0.8070891354388362,
+    "unreliable": false
+   },
+   {
+    "case": "5a7cbf93554299452d57b9f5",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.7518706447100761,
+     0.5565766367429055,
+     0.5069052651225153,
+     0.8525201021497298
+    ],
+    "support": 0.8525201021497298,
+    "unreliable": false
+   },
+   {
+    "case": "5a7cbf93554299452d57b9f5",
+    "kind": "supported",
+    "source": 3,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.5919058451989845,
+     0.6236602191973322,
+     0.5514362722599736,
+     0.8701216211833757
+    ],
+    "support": 0.8701216211833757,
+    "unreliable": false
+   },
+   {
+    "case": "5a7cbf93554299452d57b9f5",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.6745370220990223,
+     0.5637294634303578,
+     0.5387342893755047,
+     0.7235349770100623
+    ],
+    "support": 0.7235349770100623,
+    "unreliable": false
+   },
+   {
+    "case": "5a7cbf93554299452d57b9f5",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.8956999473294079,
+     0.49231811231683936,
+     0.48398300041469705,
+     0.7091957432704925
+    ],
+    "support": 0.8956999473294079,
+    "unreliable": false
+   },
+   {
+    "case": "5ab7c1a955429928e1fe38c8",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.5158424734928739,
+     0.47874058840037953,
+     0.5648980098779475,
+     0.49034343003274605
+    ],
+    "support": 0.5648980098779475,
+    "unreliable": false
+   },
+   {
+    "case": "5ab7c1a955429928e1fe38c8",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.8041503054841359,
+     0.66003217708802,
+     0.6311945340566991,
+     0.5393956552191139
+    ],
+    "support": 0.8041503054841359,
+    "unreliable": false
+   },
+   {
+    "case": "5ab7c1a955429928e1fe38c8",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.7438855283023679,
+     0.5884153471206116,
+     0.6430829105981943,
+     0.46577123591274594
+    ],
+    "support": 0.7438855283023679,
+    "unreliable": false
+   },
+   {
+    "case": "5ab7c1a955429928e1fe38c8",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.49804258069938817,
+     0.5008033500551459,
+     0.8875968360029352,
+     0.7066595310854545
+    ],
+    "support": 0.8875968360029352,
+    "unreliable": false
+   },
+   {
+    "case": "5abb11c15542992ccd8e7ef8",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.8083949260544031,
+     0.7919362282897755,
+     0.7389160711222436,
+     0.7497860371293519
+    ],
+    "support": 0.8083949260544031,
+    "unreliable": false
+   },
+   {
+    "case": "5abb11c15542992ccd8e7ef8",
+    "kind": "supported",
+    "source": 3,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.7366429119339162,
+     0.792018023490869,
+     0.7077622907973636,
+     0.9670581251527774
+    ],
+    "support": 0.9670581251527774,
+    "unreliable": false
+   },
+   {
+    "case": "5abb11c15542992ccd8e7ef8",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.43503906410058935,
+     0.6682942184296237,
+     0.47044996511871107,
+     0.5001566525973352
+    ],
+    "support": 0.6682942184296237,
+    "unreliable": false
+   },
+   {
+    "case": "5a81ebee554299676cceb16d",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.608211232184253,
+     0.9149962780754723,
+     0.6325484209755129,
+     0.5267292085154782
+    ],
+    "support": 0.9149962780754723,
+    "unreliable": false
+   },
+   {
+    "case": "5a81ebee554299676cceb16d",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.9535883680509153,
+     0.766359319372156,
+     0.5554478037160645,
+     0.5478319230797934
+    ],
+    "support": 0.9535883680509153,
+    "unreliable": false
+   },
+   {
+    "case": "5a81ebee554299676cceb16d",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.41958214496347057,
+     0.46861416353701574,
+     0.34723789751338696,
+     0.4591684579652455
+    ],
+    "support": 0.46861416353701574,
+    "unreliable": false
+   },
+   {
+    "case": "5ab8688b55429934fafe6daa",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.6271815323413465,
+     0.9459978375990346,
+     0.5150602659478705,
+     0.8413431233904056
+    ],
+    "support": 0.9459978375990346,
+    "unreliable": false
+   },
+   {
+    "case": "5ab8688b55429934fafe6daa",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.6329884650188712,
+     0.5467092147309063,
+     0.7432363526629368,
+     0.5156398307262521
+    ],
+    "support": 0.7432363526629368,
+    "unreliable": false
+   },
+   {
+    "case": "5ab8688b55429934fafe6daa",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.6148387861766043,
+     0.6411738934241155,
+     0.5744448103743213,
+     0.5013453681515764
+    ],
+    "support": 0.6411738934241155,
+    "unreliable": false
+   },
+   {
+    "case": "5ab8688b55429934fafe6daa",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.5580748820566319,
+     0.6054317759431068,
+     0.584647362452425,
+     0.5636690190329263
+    ],
+    "support": 0.6054317759431068,
+    "unreliable": false
+   },
+   {
+    "case": "5a8f47a55542997ba9cb3219",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.6723730469697268,
+     0.5926665866527269,
+     0.8260869748720079,
+     0.45555513802089537
+    ],
+    "support": 0.8260869748720079,
+    "unreliable": false
+   },
+   {
+    "case": "5a8f47a55542997ba9cb3219",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.491009572489796,
+     0.5336638657437927,
+     0.4587249320883779,
+     0.44652944103229575
+    ],
+    "support": 0.5336638657437927,
+    "unreliable": false
+   },
+   {
+    "case": "5a8f47a55542997ba9cb3219",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.9504710760271944,
+     0.5577941025389747,
+     0.6926485258889958,
+     0.5555756564002496
+    ],
+    "support": 0.9504710760271944,
+    "unreliable": false
+   },
+   {
+    "case": "5ab8f57b5542991b5579f097",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.629677297495492,
+     0.9751589230092728,
+     0.6595709303684504,
+     0.6658865918339777
+    ],
+    "support": 0.9751589230092728,
+    "unreliable": false
+   },
+   {
+    "case": "5ab8f57b5542991b5579f097",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.5222433920088083,
+     0.533526834068452,
+     0.8045556065808218,
+     0.431714226754135
+    ],
+    "support": 0.8045556065808218,
+    "unreliable": false
+   },
+   {
+    "case": "5ab8f57b5542991b5579f097",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.9353627240587515,
+     0.6020358490647495,
+     0.4882693016753175,
+     0.5482002678464761
+    ],
+    "support": 0.9353627240587515,
+    "unreliable": false
+   },
+   {
+    "case": "5abed9435542994516f45457",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.5188512307242105,
+     0.585261973857258,
+     0.5836719803120554,
+     0.5087637398465291
+    ],
+    "support": 0.585261973857258,
+    "unreliable": false
+   },
+   {
+    "case": "5abed9435542994516f45457",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.5169186232680889,
+     0.791478303457764,
+     0.6055882342762989,
+     0.5144405277716165
+    ],
+    "support": 0.791478303457764,
+    "unreliable": false
+   },
+   {
+    "case": "5abed9435542994516f45457",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.4828363748409333,
+     0.7956244657903901,
+     0.563303585495273,
+     0.4842374430836047
+    ],
+    "support": 0.7956244657903901,
+    "unreliable": false
+   },
+   {
+    "case": "5abed9435542994516f45457",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.5312277243183922,
+     0.6095971335504803,
+     0.9522776094241295,
+     0.620340409258071
+    ],
+    "support": 0.9522776094241295,
+    "unreliable": false
+   },
+   {
+    "case": "5adc9b7a5542994d58a2f679",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.7543354357785155,
+     0.5758670255442996,
+     0.721444946448741,
+     0.7325477002896821
+    ],
+    "support": 0.7543354357785155,
+    "unreliable": false
+   },
+   {
+    "case": "5adc9b7a5542994d58a2f679",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.6959462668192361,
+     0.9360951702466803,
+     0.5925447367857309,
+     0.6143422361090622
+    ],
+    "support": 0.9360951702466803,
+    "unreliable": false
+   },
+   {
+    "case": "5adc9b7a5542994d58a2f679",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.9095591363913291,
+     0.6714200220035791,
+     0.767484130413866,
+     0.7591278863087871
+    ],
+    "support": 0.9095591363913291,
+    "unreliable": false
+   },
+   {
+    "case": "5adf85e05542993344016cba",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.6540514517496321,
+     0.8873205750652876,
+     0.6802387908860712,
+     0.6789908339928148
+    ],
+    "support": 0.8873205750652876,
+    "unreliable": false
+   },
+   {
+    "case": "5adf85e05542993344016cba",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.7548191690228255,
+     0.5986169914555515,
+     0.8298429012397992,
+     0.7362706231458446
+    ],
+    "support": 0.8298429012397992,
+    "unreliable": false
+   },
+   {
+    "case": "5adf85e05542993344016cba",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.5849602189201716,
+     0.615265722978191,
+     0.6276422882403117,
+     0.6208448298695041
+    ],
+    "support": 0.6276422882403117,
+    "unreliable": false
+   },
+   {
+    "case": "5adfa3da554299025d62a317",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.5237806921631765,
+     0.6546847356099056,
+     0.5734687740035382,
+     0.8472998112396587
+    ],
+    "support": 0.8472998112396587,
+    "unreliable": false
+   },
+   {
+    "case": "5adfa3da554299025d62a317",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.5136134897181837,
+     0.608315406228938,
+     0.499705651573677,
+     0.7714966702137405
+    ],
+    "support": 0.7714966702137405,
+    "unreliable": false
+   },
+   {
+    "case": "5adfa3da554299025d62a317",
+    "kind": "supported",
+    "source": 3,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.603561694889078,
+     0.5696609964621201,
+     0.5359716019171102,
+     0.859380537807366
+    ],
+    "support": 0.859380537807366,
+    "unreliable": false
+   },
+   {
+    "case": "5adfa3da554299025d62a317",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.9816459643386561,
+     0.46479221439577323,
+     0.5848361274108568,
+     0.5850947422361236
+    ],
+    "support": 0.9816459643386561,
+    "unreliable": false
+   },
+   {
+    "case": "5a8c4c625542995e66a475a1",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.6944377185468001,
+     0.8451135266516334,
+     0.6861889369221612,
+     0.7182840937624027
+    ],
+    "support": 0.8451135266516334,
+    "unreliable": false
+   },
+   {
+    "case": "5a8c4c625542995e66a475a1",
+    "kind": "supported",
+    "source": 3,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.5975564299028183,
+     0.6484316998198423,
+     0.6196645960145472,
+     0.8357821458686834
+    ],
+    "support": 0.8357821458686834,
+    "unreliable": false
+   },
+   {
+    "case": "5a8c4c625542995e66a475a1",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.5823606928754151,
+     0.5733605709155699,
+     0.6345252272543449,
+     0.6143940842576148
+    ],
+    "support": 0.6345252272543449,
+    "unreliable": false
+   },
+   {
+    "case": "5adf98215542993344016d19",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.6444124206641013,
+     0.5532019056425914,
+     0.7909656149366932,
+     0.610359913843505
+    ],
+    "support": 0.7909656149366932,
+    "unreliable": false
+   },
+   {
+    "case": "5adf98215542993344016d19",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.9592752773423088,
+     0.710033078705282,
+     0.5981750769971694,
+     0.7216222473503203
+    ],
+    "support": 0.9592752773423088,
+    "unreliable": false
+   },
+   {
+    "case": "5adf98215542993344016d19",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.6417033785624059,
+     0.5504082420666069,
+     0.570099166438331,
+     0.5667665201978578
+    ],
+    "support": 0.6417033785624059,
+    "unreliable": false
+   },
+   {
+    "case": "5a8ec7cc5542995a26add518",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.5564626759222672,
+     0.5546207422103181,
+     0.48226765167956626,
+     0.5726528702553434
+    ],
+    "support": 0.5726528702553434,
+    "unreliable": false
+   },
+   {
+    "case": "5a8ec7cc5542995a26add518",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.9577624774941571,
+     0.9158717789608851,
+     0.6148466349774524,
+     0.5869738763254826
+    ],
+    "support": 0.9577624774941571,
+    "unreliable": false
+   },
+   {
+    "case": "5a8ec7cc5542995a26add518",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.6228053684312884,
+     0.5727474541887028,
+     0.930830856265331,
+     0.47438772140896845
+    ],
+    "support": 0.930830856265331,
+    "unreliable": false
+   },
+   {
+    "case": "5a8ec7cc5542995a26add518",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.6054565342481041,
+     0.5430721070196138,
+     0.615754230391126,
+     0.5269463818570947
+    ],
+    "support": 0.615754230391126,
+    "unreliable": false
+   },
+   {
+    "case": "5a8ec7cc5542995a26add518",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.5918047825412671,
+     0.5177177851147631,
+     0.8804353226148157,
+     0.4569980349769146
+    ],
+    "support": 0.8804353226148157,
+    "unreliable": false
+   },
+   {
+    "case": "5a79be0e5542994f819ef084",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.9371811141059605,
+     0.7590433085919883,
+     0.8440991385472822,
+     0.720927732054266
+    ],
+    "support": 0.9371811141059605,
+    "unreliable": false
+   },
+   {
+    "case": "5a79be0e5542994f819ef084",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.7333496431497613,
+     0.6398413290678109,
+     0.6409439981664489,
+     0.5945205635309816
+    ],
+    "support": 0.7333496431497613,
+    "unreliable": false
+   },
+   {
+    "case": "5a79be0e5542994f819ef084",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.7858737760430407,
+     0.6767239683526775,
+     0.7101857115263904,
+     0.6314201672435328
+    ],
+    "support": 0.7858737760430407,
+    "unreliable": false
+   },
+   {
+    "case": "5a79be0e5542994f819ef084",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.8380830332723502,
+     0.6567010555365334,
+     0.9348849185336486,
+     0.6166046134656125
+    ],
+    "support": 0.9348849185336486,
+    "unreliable": false
+   },
+   {
+    "case": "5a85b2d95542997b5ce40028",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.5090658116303732,
+     0.5980167276594646,
+     0.6954598186024459,
+     0.4817977245530857
+    ],
+    "support": 0.6954598186024459,
+    "unreliable": false
+   },
+   {
+    "case": "5a85b2d95542997b5ce40028",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.5491584630443597,
+     0.6633801812285003,
+     0.9909631761272786,
+     0.4931145371741137
+    ],
+    "support": 0.9909631761272786,
+    "unreliable": false
+   },
+   {
+    "case": "5a85b2d95542997b5ce40028",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.4547055080603106,
+     0.5092665147105808,
+     0.46347401187424786,
+     0.6562005654286728
+    ],
+    "support": 0.6562005654286728,
+    "unreliable": false
+   },
+   {
+    "case": "5abce9ca554299114383a193",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.8352227963677744,
+     0.4664524527914895,
+     0.6965006830763225,
+     0.5880325325230065
+    ],
+    "support": 0.8352227963677744,
+    "unreliable": false
+   },
+   {
+    "case": "5abce9ca554299114383a193",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.6060036623856601,
+     0.4168530875255848,
+     0.6628023269880219,
+     0.5221095011264262
+    ],
+    "support": 0.6628023269880219,
+    "unreliable": false
+   },
+   {
+    "case": "5abce9ca554299114383a193",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.5969485673643224,
+     0.4702692926669856,
+     0.7621371019816466,
+     0.5134731289426444
+    ],
+    "support": 0.7621371019816466,
+    "unreliable": false
+   },
+   {
+    "case": "5ac497025542997ea680ca8d",
+    "kind": "supported",
+    "source": 3,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.7968299067913461,
+     0.5906708836629443,
+     0.610880105977172,
+     0.7632098210825972
+    ],
+    "support": 0.7968299067913461,
+    "unreliable": false
+   },
+   {
+    "case": "5ac497025542997ea680ca8d",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.5931528231756167,
+     0.5831787572399418,
+     0.4950394965798104,
+     0.5933897105549105
+    ],
+    "support": 0.5933897105549105,
+    "unreliable": false
+   },
+   {
+    "case": "5ac497025542997ea680ca8d",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.93393610484723,
+     0.5784649280764114,
+     0.5278291822225739,
+     0.7437131683721924
+    ],
+    "support": 0.93393610484723,
+    "unreliable": false
+   },
+   {
+    "case": "5a76cb9b55429966f1a36bf2",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.6164977100939844,
+     0.8392416142462016,
+     0.8371064754407468,
+     0.5686000729476758
+    ],
+    "support": 0.8392416142462016,
+    "unreliable": false
+   },
+   {
+    "case": "5a76cb9b55429966f1a36bf2",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.7435646354021256,
+     0.8711395214271245,
+     0.8179426915096968,
+     0.8073554715979079
+    ],
+    "support": 0.8711395214271245,
+    "unreliable": false
+   },
+   {
+    "case": "5a76cb9b55429966f1a36bf2",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.6144028691401797,
+     0.646326739812073,
+     0.6569693509214253,
+     0.6497604649163599
+    ],
+    "support": 0.6569693509214253,
+    "unreliable": false
+   },
+   {
+    "case": "5a7cc50e554299452d57ba3e",
+    "kind": "supported",
+    "source": 3,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.5138023247910719,
+     0.6053623189184677,
+     0.598290488099853,
+     0.9715175813995909
+    ],
+    "support": 0.9715175813995909,
+    "unreliable": false
+   },
+   {
+    "case": "5a7cc50e554299452d57ba3e",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.5419778860498571,
+     0.5756775312191832,
+     0.5719332363583283,
+     0.6172690056607154
+    ],
+    "support": 0.6172690056607154,
+    "unreliable": false
+   },
+   {
+    "case": "5a7cc50e554299452d57ba3e",
+    "kind": "supported",
+    "source": 3,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.6471474439224959,
+     0.6519310715215578,
+     0.6577729441894629,
+     0.7004814555146792
+    ],
+    "support": 0.7004814555146792,
+    "unreliable": false
+   },
+   {
+    "case": "5a7cc50e554299452d57ba3e",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.6744138284879938,
+     0.7432142264929608,
+     0.6955753761961491,
+     0.6309391810727591
+    ],
+    "support": 0.7432142264929608,
+    "unreliable": false
+   },
+   {
+    "case": "5a7cc50e554299452d57ba3e",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.5528165648492478,
+     0.6062343957229294,
+     0.6032442815439875,
+     0.5350001837105961
+    ],
+    "support": 0.6062343957229294,
+    "unreliable": false
+   },
+   {
+    "case": "5ab96ab755429970cfb8eacd",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.7383334673342388,
+     0.9540502262045485,
+     0.8547737911735535,
+     0.8101606175351624
+    ],
+    "support": 0.9540502262045485,
+    "unreliable": false
+   },
+   {
+    "case": "5ab96ab755429970cfb8eacd",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.5966772977920093,
+     0.7677836393725287,
+     0.5644710120807804,
+     0.7045996150087463
+    ],
+    "support": 0.7677836393725287,
+    "unreliable": false
+   },
+   {
+    "case": "5ab96ab755429970cfb8eacd",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.7321231596497921,
+     0.8554043898814976,
+     0.7166390769976959,
+     0.9329457077811498
+    ],
+    "support": 0.9329457077811498,
+    "unreliable": false
+   },
+   {
+    "case": "5ab96ab755429970cfb8eacd",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.5597530672351861,
+     0.5323764568411957,
+     0.462225223537424,
+     0.5995485347290717
+    ],
+    "support": 0.5995485347290717,
+    "unreliable": false
+   },
+   {
+    "case": "5ab96ab755429970cfb8eacd",
+    "kind": "supported",
+    "source": 3,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.6287161751187338,
+     0.5782161540707449,
+     0.528153800517092,
+     0.6394307174221661
+    ],
+    "support": 0.6394307174221661,
+    "unreliable": false
+   },
+   {
+    "case": "5ae32b6755429928c4239644",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.7404885789526895,
+     0.5364188446863215,
+     0.5725187275670505,
+     0.5879676036781636
+    ],
+    "support": 0.7404885789526895,
+    "unreliable": false
+   },
+   {
+    "case": "5ae32b6755429928c4239644",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.46831720195923576,
+     0.477705172233436,
+     0.46466653905752586,
+     0.5324417609443903
+    ],
+    "support": 0.5324417609443903,
+    "unreliable": false
+   },
+   {
+    "case": "5ae32b6755429928c4239644",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.5700084546191942,
+     0.5577984936707535,
+     0.9180394449061458,
+     0.4470284603397095
+    ],
+    "support": 0.9180394449061458,
+    "unreliable": false
+   },
+   {
+    "case": "5ae20e265542994d89d5b325",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.9592100080859076,
+     0.5459077650112097,
+     0.47625269114063234,
+     0.6033319520203139
+    ],
+    "support": 0.9592100080859076,
+    "unreliable": false
+   },
+   {
+    "case": "5ae20e265542994d89d5b325",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.46089169272540087,
+     0.5229512272529677,
+     0.4500201443911425,
+     0.39950904051811126
+    ],
+    "support": 0.5229512272529677,
+    "unreliable": false
+   },
+   {
+    "case": "5ae20e265542994d89d5b325",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.7944012805633905,
+     0.6457870869892859,
+     0.4880908056313557,
+     0.6064067607431507
+    ],
+    "support": 0.7944012805633905,
+    "unreliable": false
+   },
+   {
+    "case": "5ae20e265542994d89d5b325",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.5031362316794576,
+     0.8529365025862098,
+     0.4741319753991387,
+     0.48555009163140755
+    ],
+    "support": 0.8529365025862098,
+    "unreliable": false
+   },
+   {
+    "case": "5ade190f55429975fa854e40",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.6537172671651236,
+     0.6713146885283655,
+     0.5833663144168953,
+     0.9804061402640616
+    ],
+    "support": 0.9804061402640616,
+    "unreliable": false
+   },
+   {
+    "case": "5ade190f55429975fa854e40",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.719420895344852,
+     0.9526336055877184,
+     0.6607670764915407,
+     0.6456633671981373
+    ],
+    "support": 0.9526336055877184,
+    "unreliable": false
+   },
+   {
+    "case": "5ade190f55429975fa854e40",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.4896369617081622,
+     0.5981001360780546,
+     0.5488999833035071,
+     0.4909774920548629
+    ],
+    "support": 0.5981001360780546,
+    "unreliable": false
+   },
+   {
+    "case": "5a852cd05542997b5ce3ffb0",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.5842364967442377,
+     0.7662463671000729,
+     0.5837767289126481,
+     0.4978726776102495
+    ],
+    "support": 0.7662463671000729,
+    "unreliable": false
+   },
+   {
+    "case": "5a852cd05542997b5ce3ffb0",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.5995300738020967,
+     0.4711866823193995,
+     0.9255892577409577,
+     0.6052193706720842
+    ],
+    "support": 0.9255892577409577,
+    "unreliable": false
+   },
+   {
+    "case": "5a852cd05542997b5ce3ffb0",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.5912678953277162,
+     0.5128721458894681,
+     0.5969010803334248,
+     0.5971852831776644
+    ],
+    "support": 0.5971852831776644,
+    "unreliable": false
+   },
+   {
+    "case": "5a8babf05542996e8ac8899e",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.5332799971924632,
+     0.9386294929688447,
+     0.6670770580686494,
+     0.6783497181272822
+    ],
+    "support": 0.9386294929688447,
+    "unreliable": false
+   },
+   {
+    "case": "5a8babf05542996e8ac8899e",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.48181902246439084,
+     0.6388823792653014,
+     0.5729578841567845,
+     0.7931874624906898
+    ],
+    "support": 0.7931874624906898,
+    "unreliable": false
+   },
+   {
+    "case": "5a8babf05542996e8ac8899e",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.42113768786343014,
+     0.4343035774739541,
+     0.42533169704663565,
+     0.43926719072125403
+    ],
+    "support": 0.43926719072125403,
+    "unreliable": false
+   },
+   {
+    "case": "5a8babf05542996e8ac8899e",
+    "kind": "supported",
+    "source": 3,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.48686538885040537,
+     0.5608654475738716,
+     0.5406050648656796,
+     0.608497247662496
+    ],
+    "support": 0.608497247662496,
+    "unreliable": false
+   },
+   {
+    "case": "5ae4a2b25542995ad6573de0",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.45725509188406543,
+     0.46586331073053544,
+     0.4568417447169416,
+     0.4798105698986872
+    ],
+    "support": 0.4798105698986872,
+    "unreliable": false
+   },
+   {
+    "case": "5ae4a2b25542995ad6573de0",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.6111035876919652,
+     0.5127313580394998,
+     0.5068736037658782,
+     0.48345930450788815
+    ],
+    "support": 0.6111035876919652,
+    "unreliable": false
+   },
+   {
+    "case": "5ae4a2b25542995ad6573de0",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.598033706028709,
+     0.9571640805822861,
+     0.5422040266441235,
+     0.667938382518625
+    ],
+    "support": 0.9571640805822861,
+    "unreliable": false
+   },
+   {
+    "case": "5a7d61775542991319bc93b9",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.5221911885125485,
+     0.6026600431008997,
+     0.695562250711224,
+     0.6221111712667319
+    ],
+    "support": 0.695562250711224,
+    "unreliable": false
+   },
+   {
+    "case": "5a7d61775542991319bc93b9",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.7053749499401758,
+     0.595729023779994,
+     0.7723663939139489,
+     0.4984419085738241
+    ],
+    "support": 0.7723663939139489,
+    "unreliable": false
+   },
+   {
+    "case": "5a7d61775542991319bc93b9",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.7115839716023165,
+     0.8201535129603439,
+     0.6061320272112967,
+     0.577600562985342
+    ],
+    "support": 0.8201535129603439,
+    "unreliable": false
+   },
+   {
+    "case": "5a7e04b05542995f4f40238a",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.8698594960395342,
+     0.744773547760837,
+     0.856362858808572,
+     0.6117717382861632
+    ],
+    "support": 0.8698594960395342,
+    "unreliable": false
+   },
+   {
+    "case": "5a7e04b05542995f4f40238a",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.4968110514748559,
+     0.4641824373358529,
+     0.463831264531239,
+     0.4070568386527535
+    ],
+    "support": 0.4968110514748559,
+    "unreliable": false
+   },
+   {
+    "case": "5a7e04b05542995f4f40238a",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.8656229334233909,
+     0.7084773814406348,
+     0.8234701133086614,
+     0.6309579737758777
+    ],
+    "support": 0.8656229334233909,
+    "unreliable": false
+   },
+   {
+    "case": "5a80ad7c5542992097ad3018",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.7047367949756896,
+     0.8167169187158146,
+     0.7535753607917788,
+     0.5954840086887645
+    ],
+    "support": 0.8167169187158146,
+    "unreliable": false
+   },
+   {
+    "case": "5a80ad7c5542992097ad3018",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.5508762088964523,
+     0.6845892723161989,
+     0.5869055022668082,
+     0.9794937673359646
+    ],
+    "support": 0.9794937673359646,
+    "unreliable": false
+   },
+   {
+    "case": "5a80ad7c5542992097ad3018",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.5711688883745889,
+     0.5022767610550963,
+     0.5278307796449119,
+     0.4926542075555643
+    ],
+    "support": 0.5711688883745889,
+    "unreliable": false
+   },
+   {
+    "case": "5a83a2a15542993344746063",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.5140625199894436,
+     0.4557606129734015,
+     0.4991055936620469,
+     0.5004859999827654
+    ],
+    "support": 0.5140625199894436,
+    "unreliable": false
+   },
+   {
+    "case": "5a83a2a15542993344746063",
+    "kind": "supported",
+    "source": 3,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.6461515824912563,
+     0.5418971431494375,
+     0.8460642958945175,
+     0.8137716637504264
+    ],
+    "support": 0.8460642958945175,
+    "unreliable": false
+   },
+   {
+    "case": "5a83a2a15542993344746063",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.6952142412459931,
+     0.6272653586352948,
+     0.9466721229651536,
+     0.858964539200114
+    ],
+    "support": 0.9466721229651536,
+    "unreliable": false
+   },
+   {
+    "case": "5a83a2a15542993344746063",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.6235139008068507,
+     0.5553210388495673,
+     0.5904808892920066,
+     0.5538758927300242
+    ],
+    "support": 0.6235139008068507,
+    "unreliable": false
+   },
+   {
+    "case": "5ae383e15542992f92d822fb",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.8916527233887097,
+     0.8012564912672193,
+     0.6426490142406055,
+     0.5869347108267949
+    ],
+    "support": 0.8916527233887097,
+    "unreliable": false
+   },
+   {
+    "case": "5ae383e15542992f92d822fb",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.6333203881556841,
+     0.608052593814778,
+     0.9522448114758935,
+     0.5561833992966948
+    ],
+    "support": 0.9522448114758935,
+    "unreliable": false
+   },
+   {
+    "case": "5ae383e15542992f92d822fb",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.5539630191458425,
+     0.5136325467379482,
+     0.523447859749485,
+     0.5015633906726309
+    ],
+    "support": 0.5539630191458425,
+    "unreliable": false
+   },
+   {
+    "case": "5a7a5b3a5542996c55b2dd71",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.6717224291593377,
+     0.6456341492545686,
+     0.9401638306915076,
+     0.6780325826278341
+    ],
+    "support": 0.9401638306915076,
+    "unreliable": false
+   },
+   {
+    "case": "5a7a5b3a5542996c55b2dd71",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.8344522988759092,
+     0.6308912328971291,
+     0.7647399870350235,
+     0.6049379892881134
+    ],
+    "support": 0.8344522988759092,
+    "unreliable": false
+   },
+   {
+    "case": "5a7a5b3a5542996c55b2dd71",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.7072568517990114,
+     0.6861793293349554,
+     0.9030213315890018,
+     0.7239034618959467
+    ],
+    "support": 0.9030213315890018,
+    "unreliable": false
+   },
+   {
+    "case": "5a7a5b3a5542996c55b2dd71",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.7683960790090918,
+     0.6255117088944784,
+     0.6247209140675517,
+     0.5812886317544409
+    ],
+    "support": 0.7683960790090918,
+    "unreliable": false
+   },
+   {
+    "case": "5a7a5b3a5542996c55b2dd71",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.8364326834510976,
+     0.6363386709212335,
+     0.6749306124572051,
+     0.6059890075694998
+    ],
+    "support": 0.8364326834510976,
+    "unreliable": false
+   },
+   {
+    "case": "5a7a5b3a5542996c55b2dd71",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.8999490405782008,
+     0.6626562698949701,
+     0.7001594063025862,
+     0.6277422268016254
+    ],
+    "support": 0.8999490405782008,
+    "unreliable": false
+   },
+   {
+    "case": "5adf69055542995534e8c7a4",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.5873927957517892,
+     0.9870164747670686,
+     0.6060547672312377,
+     0.6758853975940122
+    ],
+    "support": 0.9870164747670686,
+    "unreliable": false
+   },
+   {
+    "case": "5adf69055542995534e8c7a4",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.6685871441725457,
+     0.5883456406810124,
+     0.5830277864469977,
+     0.5740676695668593
+    ],
+    "support": 0.6685871441725457,
+    "unreliable": false
+   },
+   {
+    "case": "5adf69055542995534e8c7a4",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.6258777482862938,
+     0.6808843209560291,
+     0.6030064907944349,
+     0.9021638589454756
+    ],
+    "support": 0.9021638589454756,
+    "unreliable": false
+   },
+   {
+    "case": "5ae531a95542990ba0bbb1fc",
+    "kind": "supported",
+    "source": 3,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.7216709469616914,
+     0.48906292727345085,
+     0.513229764396901,
+     0.9690998407788325
+    ],
+    "support": 0.9690998407788325,
+    "unreliable": false
+   },
+   {
+    "case": "5ae531a95542990ba0bbb1fc",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.41741669686658434,
+     0.5741357549885313,
+     0.5158657678205264,
+     0.37919609301757856
+    ],
+    "support": 0.5741357549885313,
+    "unreliable": false
+   },
+   {
+    "case": "5ae531a95542990ba0bbb1fc",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.9758892690335109,
+     0.44660864887166274,
+     0.5102413747383384,
+     0.6948098554294286
+    ],
+    "support": 0.9758892690335109,
+    "unreliable": false
+   },
+   {
+    "case": "5ac26b7f55429951e9e685ae",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.5621158771157144,
+     0.5894343246685692,
+     0.9125292670421175,
+     0.5998500723784523
+    ],
+    "support": 0.9125292670421175,
+    "unreliable": false
+   },
+   {
+    "case": "5ac26b7f55429951e9e685ae",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.5641588426026528,
+     0.5484642302996466,
+     0.7219240921249317,
+     0.561943594918396
+    ],
+    "support": 0.7219240921249317,
+    "unreliable": false
+   },
+   {
+    "case": "5ac26b7f55429951e9e685ae",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.9898063899458028,
+     0.7251480766011394,
+     0.5814039084376376,
+     0.8146110804028519
+    ],
+    "support": 0.9898063899458028,
+    "unreliable": false
+   },
+   {
+    "case": "5a84f7255542991dd0999e33",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.7816763192825004,
+     0.866981932622066,
+     0.7869091754760419,
+     0.7248771355921642
+    ],
+    "support": 0.866981932622066,
+    "unreliable": false
+   },
+   {
+    "case": "5a84f7255542991dd0999e33",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.800681318820923,
+     0.8210161719242934,
+     0.8108755861516885,
+     0.6854104432629426
+    ],
+    "support": 0.8210161719242934,
+    "unreliable": false
+   },
+   {
+    "case": "5a84f7255542991dd0999e33",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.7395222030370968,
+     0.7776949122415213,
+     0.9736719680441878,
+     0.7079982005906493
+    ],
+    "support": 0.9736719680441878,
+    "unreliable": false
+   },
+   {
+    "case": "5a84f7255542991dd0999e33",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.6796558224692238,
+     0.7914048607784782,
+     0.8198827616080375,
+     0.6665942322941135
+    ],
+    "support": 0.8198827616080375,
+    "unreliable": false
+   },
+   {
+    "case": "5a84f7255542991dd0999e33",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.46932462230531263,
+     0.43997673755444044,
+     0.5347147646599907,
+     0.4825404317446331
+    ],
+    "support": 0.5347147646599907,
+    "unreliable": false
+   },
+   {
+    "case": "5a79d2fe5542994f819ef0c3",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.932895541303807,
+     0.6497934911860094,
+     0.6093761351467427,
+     0.5009325213637158
+    ],
+    "support": 0.932895541303807,
+    "unreliable": false
+   },
+   {
+    "case": "5a79d2fe5542994f819ef0c3",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.6453352687098923,
+     0.5581247485703101,
+     0.7831791716163095,
+     0.6497996760237397
+    ],
+    "support": 0.7831791716163095,
+    "unreliable": false
+   },
+   {
+    "case": "5a79d2fe5542994f819ef0c3",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.7584264180687473,
+     0.6447316004532476,
+     0.549352807281694,
+     0.6209797570613816
+    ],
+    "support": 0.7584264180687473,
+    "unreliable": false
+   },
+   {
+    "case": "5a763986554299109176e6bd",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.4906105708694251,
+     0.47415281763279377,
+     0.48429591605990635,
+     0.42294078243500227
+    ],
+    "support": 0.4906105708694251,
+    "unreliable": false
+   },
+   {
+    "case": "5a763986554299109176e6bd",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.5027751342166182,
+     0.9152966156708328,
+     0.44424006385778175,
+     0.6630426134683091
+    ],
+    "support": 0.9152966156708328,
+    "unreliable": false
+   },
+   {
+    "case": "5a763986554299109176e6bd",
+    "kind": "supported",
+    "source": 3,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.4604912932345592,
+     0.6799838679678613,
+     0.4203711783516784,
+     0.9350644462523432
+    ],
+    "support": 0.9350644462523432,
+    "unreliable": false
+   },
+   {
+    "case": "5a89fb525542993b751ca9d6",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.6354332765444399,
+     0.6272938081256907,
+     0.6384886598616524,
+     0.7158372872339616
+    ],
+    "support": 0.7158372872339616,
+    "unreliable": false
+   },
+   {
+    "case": "5a89fb525542993b751ca9d6",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.6057206573348973,
+     0.9586759711513897,
+     0.638239369955144,
+     0.47939097031382194
+    ],
+    "support": 0.9586759711513897,
+    "unreliable": false
+   },
+   {
+    "case": "5a89fb525542993b751ca9d6",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.6494599145030588,
+     0.6541410163735243,
+     0.6495505068860349,
+     0.6248500716158222
+    ],
+    "support": 0.6541410163735243,
+    "unreliable": false
+   },
+   {
+    "case": "5a89fb525542993b751ca9d6",
+    "kind": "supported",
+    "source": 3,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.5906388890222359,
+     0.5459179549433467,
+     0.5646719719316624,
+     0.9371178954318132
+    ],
+    "support": 0.9371178954318132,
+    "unreliable": false
+   },
+   {
+    "case": "5a8f45ca5542997ba9cb320e",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.5970523892861254,
+     0.6437755923556444,
+     0.4848028387032672,
+     0.5288331694974862
+    ],
+    "support": 0.6437755923556444,
+    "unreliable": false
+   },
+   {
+    "case": "5a8f45ca5542997ba9cb320e",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.6633217837525941,
+     0.939284766066743,
+     0.6045215996817674,
+     0.5662981205836103
+    ],
+    "support": 0.939284766066743,
+    "unreliable": false
+   },
+   {
+    "case": "5a8f45ca5542997ba9cb320e",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.8417686608732096,
+     0.6276823960851279,
+     0.5715709786254253,
+     0.5632212161900377
+    ],
+    "support": 0.8417686608732096,
+    "unreliable": false
+   },
+   {
+    "case": "5ae3d8415542992f92d8239a",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.5489640967025916,
+     0.7825127880042565,
+     0.5561602098008023,
+     0.5376026787155472
+    ],
+    "support": 0.7825127880042565,
+    "unreliable": false
+   },
+   {
+    "case": "5ae3d8415542992f92d8239a",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.7255274560624632,
+     0.6821946224767389,
+     0.5808133198982017,
+     0.5964257506876359
+    ],
+    "support": 0.7255274560624632,
+    "unreliable": false
+   },
+   {
+    "case": "5ae3d8415542992f92d8239a",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.9844894035068853,
+     0.5263766000049327,
+     0.7198541541893351,
+     0.7314941120747646
+    ],
+    "support": 0.9844894035068853,
+    "unreliable": false
+   },
+   {
+    "case": "5ae3d8415542992f92d8239a",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.7185825078823224,
+     0.5402613945896262,
+     0.62975413715804,
+     0.6232328042701415
+    ],
+    "support": 0.7185825078823224,
+    "unreliable": false
+   },
+   {
+    "case": "5ae3d8415542992f92d8239a",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.8064475499140288,
+     0.5408154583791993,
+     0.8123147156758719,
+     0.7947591019488008
+    ],
+    "support": 0.8123147156758719,
+    "unreliable": false
+   },
+   {
+    "case": "5ae0d7315542990adbacf678",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.7298170196801929,
+     0.6379368671721748,
+     0.5829436010404361,
+     0.6891462815218833
+    ],
+    "support": 0.7298170196801929,
+    "unreliable": false
+   },
+   {
+    "case": "5ae0d7315542990adbacf678",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.5526963679958357,
+     0.6257555189448792,
+     0.5138590595839012,
+     0.6450085554375011
+    ],
+    "support": 0.6450085554375011,
+    "unreliable": false
+   },
+   {
+    "case": "5ae0d7315542990adbacf678",
+    "kind": "supported",
+    "source": 3,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.539170271956909,
+     0.572507627103174,
+     0.6322574616633767,
+     0.7764333761414198
+    ],
+    "support": 0.7764333761414198,
+    "unreliable": false
+   },
+   {
+    "case": "5abc8620554299700f9d78e2",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.5308066788768339,
+     0.5417362465851143,
+     0.6040067119299649,
+     0.5085354128563734
+    ],
+    "support": 0.6040067119299649,
+    "unreliable": false
+   },
+   {
+    "case": "5abc8620554299700f9d78e2",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.6466357529266682,
+     0.722098009158769,
+     0.4468055491745966,
+     0.6197856571473139
+    ],
+    "support": 0.722098009158769,
+    "unreliable": false
+   },
+   {
+    "case": "5abc8620554299700f9d78e2",
+    "kind": "supported",
+    "source": 3,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.6214199439066903,
+     0.6323947454599019,
+     0.5130072923133668,
+     0.9288307911945411
+    ],
+    "support": 0.9288307911945411,
+    "unreliable": false
+   },
+   {
+    "case": "5a85fb085542994775f606de",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.6463419339538494,
+     0.5413724894403628,
+     0.564737267927561,
+     0.5888318104002083
+    ],
+    "support": 0.6463419339538494,
+    "unreliable": false
+   },
+   {
+    "case": "5a85fb085542994775f606de",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.9398328210874963,
+     0.5507968374989358,
+     0.7075111723285105,
+     0.6872964042223259
+    ],
+    "support": 0.9398328210874963,
+    "unreliable": false
+   },
+   {
+    "case": "5a85fb085542994775f606de",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.5729898686023056,
+     0.49154918135447356,
+     0.7413849418843624,
+     0.4935743915300847
+    ],
+    "support": 0.7413849418843624,
+    "unreliable": false
+   },
+   {
+    "case": "5a85fb085542994775f606de",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.4336640598236821,
+     0.4712644182857756,
+     0.5470635052690292,
+     0.3801243170362204
+    ],
+    "support": 0.5470635052690292,
+    "unreliable": false
+   }
+  ],
+  "judge": [
+   {
+    "case": "5a75ebfc5542992d0ec06018",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.08228540505115689,
+     0.026883720798547506,
+     0.019169032542308728,
+     0.052011372128391575
+    ],
+    "support": 0.08228540505115689,
+    "unreliable": false
+   },
+   {
+    "case": "5a75ebfc5542992d0ec06018",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.038679897989994494,
+     0.005671441409100697,
+     0.012315869542014024,
+     0.020682335099794003
+    ],
+    "support": 0.038679897989994494,
+    "unreliable": false
+   },
+   {
+    "case": "5a75ebfc5542992d0ec06018",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.04506099176684508,
+     0.5120200406209856,
+     0.018319309296421227,
+     0.09170985298152723
+    ],
+    "support": 0.5120200406209856,
+    "unreliable": false
+   },
+   {
+    "case": "5a8325b35542990548d0b18f",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.3449690256210164,
+     0.0725532178252164,
+     0.09163450962897302,
+     0.08815640048834106
+    ],
+    "support": 0.3449690256210164,
+    "unreliable": false
+   },
+   {
+    "case": "5a8325b35542990548d0b18f",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.1374274473745617,
+     0.39724813405979753,
+     0.12240498829331004,
+     0.18602680795139825
+    ],
+    "support": 0.39724813405979753,
+    "unreliable": false
+   },
+   {
+    "case": "5a8325b35542990548d0b18f",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.1606695070669586,
+     0.07591813677300674,
+     0.16407770471383043,
+     0.1575174299727713
+    ],
+    "support": 0.16407770471383043,
+    "unreliable": false
+   },
+   {
+    "case": "5a7d3470554299452d57bb56",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.044964014994343104,
+     0.03372627368452652,
+     0.04357737252081817,
+     0.061212601767937636
+    ],
+    "support": 0.061212601767937636,
+    "unreliable": false
+   },
+   {
+    "case": "5a7d3470554299452d57bb56",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.04160010931480518,
+     0.9012357569754521,
+     0.01034241934231972,
+     0.022738218903342156
+    ],
+    "support": 0.9012357569754521,
+    "unreliable": false
+   },
+   {
+    "case": "5a7d3470554299452d57bb56",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.036363066822140855,
+     0.47938549550683984,
+     0.9678367368981894,
+     0.019391477457104456
+    ],
+    "support": 0.9678367368981894,
+    "unreliable": false
+   },
+   {
+    "case": "5a7d3470554299452d57bb56",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.007729053535719843,
+     0.04824799183035999,
+     0.8734108250315391,
+     0.007137000755932932
+    ],
+    "support": 0.8734108250315391,
+    "unreliable": false
+   },
+   {
+    "case": "5a7d3470554299452d57bb56",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.10897666364695635,
+     0.05161654931782045,
+     0.013923823760631282,
+     0.042433380371754814
+    ],
+    "support": 0.10897666364695635,
+    "unreliable": false
+   },
+   {
+    "case": "5ae4c5595542990ba0bbb123",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.9368655697148099,
+     0.011018097366256474,
+     0.04199934119488147,
+     0.011422872473965007
+    ],
+    "support": 0.9368655697148099,
+    "unreliable": false
+   },
+   {
+    "case": "5ae4c5595542990ba0bbb123",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.12886685462753245,
+     0.07564210559337858,
+     0.22860794187211564,
+     0.06201952628462082
+    ],
+    "support": 0.22860794187211564,
+    "unreliable": false
+   },
+   {
+    "case": "5ae4c5595542990ba0bbb123",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.011442064870402224,
+     0.04423302300421883,
+     0.047174932188774,
+     0.052408455719656244
+    ],
+    "support": 0.052408455719656244,
+    "unreliable": false
+   },
+   {
+    "case": "5adf4ba65542992d7e9f931c",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.013526558892717588,
+     0.06937158361407414,
+     0.023397087995939203,
+     0.050564526698609114
+    ],
+    "support": 0.06937158361407414,
+    "unreliable": false
+   },
+   {
+    "case": "5adf4ba65542992d7e9f931c",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.7056474155580366,
+     0.018967926118224065,
+     0.010193884233271833,
+     0.019214630078943196
+    ],
+    "support": 0.7056474155580366,
+    "unreliable": false
+   },
+   {
+    "case": "5adf4ba65542992d7e9f931c",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.01646667773583843,
+     0.007751464683881659,
+     0.014617323516255665,
+     0.018073140985776392
+    ],
+    "support": 0.018073140985776392,
+    "unreliable": false
+   },
+   {
+    "case": "5a7cbf93554299452d57b9f5",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.04128408409616502,
+     0.023328601447711317,
+     0.00416880867141467,
+     0.01079672593669212
+    ],
+    "support": 0.04128408409616502,
+    "unreliable": false
+   },
+   {
+    "case": "5a7cbf93554299452d57b9f5",
+    "kind": "supported",
+    "source": 3,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.02734112776314568,
+     0.008510947252091672,
+     0.003525078322334285,
+     0.10040086720092445
+    ],
+    "support": 0.10040086720092445,
+    "unreliable": false
+   },
+   {
+    "case": "5a7cbf93554299452d57b9f5",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.013920724307624255,
+     0.012180209574113365,
+     0.004890620716548666,
+     0.007156729903511683
+    ],
+    "support": 0.013920724307624255,
+    "unreliable": false
+   },
+   {
+    "case": "5a7cbf93554299452d57b9f5",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.9572449930299116,
+     0.02063727461885645,
+     0.01694196549637106,
+     0.8013092280238756
+    ],
+    "support": 0.9572449930299116,
+    "unreliable": false
+   },
+   {
+    "case": "5ab7c1a955429928e1fe38c8",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.01723408686867589,
+     0.0056481359343879545,
+     0.03150600029614414,
+     0.009444653645404477
+    ],
+    "support": 0.03150600029614414,
+    "unreliable": false
+   },
+   {
+    "case": "5ab7c1a955429928e1fe38c8",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.03845125438466512,
+     0.012996137467381041,
+     0.03431749365991521,
+     0.015409588927352225
+    ],
+    "support": 0.03845125438466512,
+    "unreliable": false
+   },
+   {
+    "case": "5ab7c1a955429928e1fe38c8",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.47232717085169407,
+     0.008788406506402335,
+     0.06535399003154618,
+     0.01228654420810349
+    ],
+    "support": 0.47232717085169407,
+    "unreliable": false
+   },
+   {
+    "case": "5ab7c1a955429928e1fe38c8",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.0134006735948341,
+     0.0069686173621650305,
+     0.8871594654470362,
+     0.028450847482283437
+    ],
+    "support": 0.8871594654470362,
+    "unreliable": false
+   },
+   {
+    "case": "5abb11c15542992ccd8e7ef8",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.010137796737589966,
+     0.12966507338657574,
+     0.05481791410259296,
+     0.2876872416051899
+    ],
+    "support": 0.2876872416051899,
+    "unreliable": false
+   },
+   {
+    "case": "5abb11c15542992ccd8e7ef8",
+    "kind": "supported",
+    "source": 3,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.027520060157366744,
+     0.04166686479233728,
+     0.017981052946346887,
+     0.5578270120364566
+    ],
+    "support": 0.5578270120364566,
+    "unreliable": false
+   },
+   {
+    "case": "5abb11c15542992ccd8e7ef8",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.029027045066919555,
+     0.356263103437655,
+     0.012360930249696311,
+     0.08276021538455747
+    ],
+    "support": 0.356263103437655,
+    "unreliable": false
+   },
+   {
+    "case": "5a81ebee554299676cceb16d",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.10297387661285806,
+     0.9098404672044893,
+     0.08616179450391259,
+     0.032697259318852145
+    ],
+    "support": 0.9098404672044893,
+    "unreliable": false
+   },
+   {
+    "case": "5a81ebee554299676cceb16d",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.027529180438289558,
+     0.08370953612289367,
+     0.036090969760914304,
+     0.011839866412158617
+    ],
+    "support": 0.08370953612289367,
+    "unreliable": false
+   },
+   {
+    "case": "5a81ebee554299676cceb16d",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.08562367984548724,
+     0.045551239134256405,
+     0.03612345555163743,
+     0.04401660142226527
+    ],
+    "support": 0.08562367984548724,
+    "unreliable": false
+   },
+   {
+    "case": "5ab8688b55429934fafe6daa",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.03919124632569404,
+     0.54482877312606,
+     0.020235775981526705,
+     0.384573696813144
+    ],
+    "support": 0.54482877312606,
+    "unreliable": false
+   },
+   {
+    "case": "5ab8688b55429934fafe6daa",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.022883833227403505,
+     0.14256280280974987,
+     0.013038039175050864,
+     0.06605690853860424
+    ],
+    "support": 0.14256280280974987,
+    "unreliable": false
+   },
+   {
+    "case": "5ab8688b55429934fafe6daa",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.01335114216140576,
+     0.5271012203236362,
+     0.030649722032396687,
+     0.15646011207762445
+    ],
+    "support": 0.5271012203236362,
+    "unreliable": false
+   },
+   {
+    "case": "5ab8688b55429934fafe6daa",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.023583471584618043,
+     0.13206654413733965,
+     0.04026073354627746,
+     0.12121796789455419
+    ],
+    "support": 0.13206654413733965,
+    "unreliable": false
+   },
+   {
+    "case": "5a8f47a55542997ba9cb3219",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.01950216232087676,
+     0.061376454874843445,
+     0.04122620984279601,
+     0.03425532416557753
+    ],
+    "support": 0.061376454874843445,
+    "unreliable": false
+   },
+   {
+    "case": "5a8f47a55542997ba9cb3219",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.034806370933037956,
+     0.03894412531914926,
+     0.022186398217159398,
+     0.044159769836325746
+    ],
+    "support": 0.044159769836325746,
+    "unreliable": false
+   },
+   {
+    "case": "5a8f47a55542997ba9cb3219",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.9850105643177631,
+     0.07261472875666908,
+     0.5183181047405921,
+     0.2125279915632724
+    ],
+    "support": 0.9850105643177631,
+    "unreliable": false
+   },
+   {
+    "case": "5ab8f57b5542991b5579f097",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.02892827902171602,
+     0.10212058002466506,
+     0.15200245132907308,
+     0.357352321893471
+    ],
+    "support": 0.357352321893471,
+    "unreliable": false
+   },
+   {
+    "case": "5ab8f57b5542991b5579f097",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.019675075790598906,
+     0.016315460509586655,
+     0.3084906886885065,
+     0.028617679388720618
+    ],
+    "support": 0.3084906886885065,
+    "unreliable": false
+   },
+   {
+    "case": "5ab8f57b5542991b5579f097",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.899997713637661,
+     0.07235371800068457,
+     0.05608016205350819,
+     0.03851550701867834
+    ],
+    "support": 0.899997713637661,
+    "unreliable": false
+   },
+   {
+    "case": "5abed9435542994516f45457",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.05016946929207022,
+     0.044974506848480034,
+     0.11104077191522699,
+     0.03555095356525417
+    ],
+    "support": 0.11104077191522699,
+    "unreliable": false
+   },
+   {
+    "case": "5abed9435542994516f45457",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.03274452866061195,
+     0.16041058476644376,
+     0.07703065909876283,
+     0.019310831204545464
+    ],
+    "support": 0.16041058476644376,
+    "unreliable": false
+   },
+   {
+    "case": "5abed9435542994516f45457",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.056982457937647335,
+     0.9062559007852895,
+     0.01593291752325887,
+     0.017064452177589007
+    ],
+    "support": 0.9062559007852895,
+    "unreliable": false
+   },
+   {
+    "case": "5abed9435542994516f45457",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.06029379410091684,
+     0.04476773666251854,
+     0.913849174257117,
+     0.035070598921864704
+    ],
+    "support": 0.913849174257117,
+    "unreliable": false
+   },
+   {
+    "case": "5adc9b7a5542994d58a2f679",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.051101088906366,
+     0.06714439061483635,
+     0.01483845742328227,
+     0.017555534588417188
+    ],
+    "support": 0.06714439061483635,
+    "unreliable": false
+   },
+   {
+    "case": "5adc9b7a5542994d58a2f679",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.01131051775938785,
+     0.1602492292488492,
+     0.0050154925291481245,
+     0.018340289542564725
+    ],
+    "support": 0.1602492292488492,
+    "unreliable": false
+   },
+   {
+    "case": "5adc9b7a5542994d58a2f679",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.04064410867116075,
+     0.4859407650810388,
+     0.5864627958330878,
+     0.6344650338028788
+    ],
+    "support": 0.6344650338028788,
+    "unreliable": false
+   },
+   {
+    "case": "5adf85e05542993344016cba",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.13980275717898383,
+     0.052949250285723615,
+     0.13998216396037844,
+     0.03183609408459909
+    ],
+    "support": 0.13998216396037844,
+    "unreliable": false
+   },
+   {
+    "case": "5adf85e05542993344016cba",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.22444934634707014,
+     0.16859031179747697,
+     0.9241114827410922,
+     0.4775593817289845
+    ],
+    "support": 0.9241114827410922,
+    "unreliable": false
+   },
+   {
+    "case": "5adf85e05542993344016cba",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.0879867104393739,
+     0.07297175982604043,
+     0.034377932486846285,
+     0.05594206037298566
+    ],
+    "support": 0.0879867104393739,
+    "unreliable": false
+   },
+   {
+    "case": "5adfa3da554299025d62a317",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.041550694842402924,
+     0.040934206609760104,
+     0.018187284731910336,
+     0.022881210574071997
+    ],
+    "support": 0.041550694842402924,
+    "unreliable": false
+   },
+   {
+    "case": "5adfa3da554299025d62a317",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.06844139012573969,
+     0.06617313472489861,
+     0.10100012891602661,
+     0.02578610205631615
+    ],
+    "support": 0.10100012891602661,
+    "unreliable": false
+   },
+   {
+    "case": "5adfa3da554299025d62a317",
+    "kind": "supported",
+    "source": 3,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.17659037964202373,
+     0.020784079300182445,
+     0.006297707350413573,
+     0.3152794315335623
+    ],
+    "support": 0.3152794315335623,
+    "unreliable": false
+   },
+   {
+    "case": "5adfa3da554299025d62a317",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.9409915215327157,
+     0.23005878527719514,
+     0.14610225585180547,
+     0.3824765096181004
+    ],
+    "support": 0.9409915215327157,
+    "unreliable": false
+   },
+   {
+    "case": "5a8c4c625542995e66a475a1",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.04498958446211099,
+     0.06137299318972533,
+     0.04124778630434356,
+     0.03151315477765837
+    ],
+    "support": 0.06137299318972533,
+    "unreliable": false
+   },
+   {
+    "case": "5a8c4c625542995e66a475a1",
+    "kind": "supported",
+    "source": 3,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.0419672140434888,
+     0.04573559689810147,
+     0.03782743184815529,
+     0.7149037790708054
+    ],
+    "support": 0.7149037790708054,
+    "unreliable": false
+   },
+   {
+    "case": "5a8c4c625542995e66a475a1",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.04596102278188818,
+     0.03569960716587994,
+     0.014038264356538876,
+     0.022080420805506873
+    ],
+    "support": 0.04596102278188818,
+    "unreliable": false
+   },
+   {
+    "case": "5adf98215542993344016d19",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.018917560379458465,
+     0.06316512866856228,
+     0.03113150505348572,
+     0.02385491199192058
+    ],
+    "support": 0.06316512866856228,
+    "unreliable": false
+   },
+   {
+    "case": "5adf98215542993344016d19",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.5302128332411264,
+     0.039249361524605786,
+     0.13990765278552697,
+     0.02590715837485058
+    ],
+    "support": 0.5302128332411264,
+    "unreliable": false
+   },
+   {
+    "case": "5adf98215542993344016d19",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.016147017859171164,
+     0.06525313693276247,
+     0.02454328601079747,
+     0.033036233657715686
+    ],
+    "support": 0.06525313693276247,
+    "unreliable": false
+   },
+   {
+    "case": "5a8ec7cc5542995a26add518",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.006449103419571722,
+     0.008937716480610813,
+     0.015249252615732622,
+     0.019621431995424876
+    ],
+    "support": 0.019621431995424876,
+    "unreliable": false
+   },
+   {
+    "case": "5a8ec7cc5542995a26add518",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.8426187037060178,
+     0.10041755636036687,
+     0.04022622048360902,
+     0.043164312280194905
+    ],
+    "support": 0.8426187037060178,
+    "unreliable": false
+   },
+   {
+    "case": "5a8ec7cc5542995a26add518",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.026446401600579872,
+     0.022044957044886515,
+     0.9648388634797562,
+     0.005726635603057861
+    ],
+    "support": 0.9648388634797562,
+    "unreliable": false
+   },
+   {
+    "case": "5a8ec7cc5542995a26add518",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.02728110549468843,
+     0.01818704516318248,
+     0.02882731048511966,
+     0.018343151115381096
+    ],
+    "support": 0.02882731048511966,
+    "unreliable": false
+   },
+   {
+    "case": "5a8ec7cc5542995a26add518",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.0714635871991115,
+     0.04468560254811926,
+     0.7376971325451804,
+     0.06413930394830303
+    ],
+    "support": 0.7376971325451804,
+    "unreliable": false
+   },
+   {
+    "case": "5a79be0e5542994f819ef084",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.9846482278091158,
+     0.06096667052580762,
+     0.39257735638171565,
+     0.0198403602759033
+    ],
+    "support": 0.9846482278091158,
+    "unreliable": false
+   },
+   {
+    "case": "5a79be0e5542994f819ef084",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.011538625161966576,
+     0.008030116209516547,
+     0.018823564950923743,
+     0.005310773938774993
+    ],
+    "support": 0.018823564950923743,
+    "unreliable": false
+   },
+   {
+    "case": "5a79be0e5542994f819ef084",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.04612940696699175,
+     0.019389033562662084,
+     0.08148712103943123,
+     0.017122805450339285
+    ],
+    "support": 0.08148712103943123,
+    "unreliable": false
+   },
+   {
+    "case": "5a79be0e5542994f819ef084",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.01278555411065807,
+     0.006211102051603468,
+     0.8401200807458525,
+     0.003775119742095878
+    ],
+    "support": 0.8401200807458525,
+    "unreliable": false
+   },
+   {
+    "case": "5a85b2d95542997b5ce40028",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.0412058223013676,
+     0.023290157520635457,
+     0.04786580737520785,
+     0.031705082968728204
+    ],
+    "support": 0.04786580737520785,
+    "unreliable": false
+   },
+   {
+    "case": "5a85b2d95542997b5ce40028",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.03569930900502527,
+     0.03589171135788649,
+     0.7658317779444814,
+     0.06716680511433337
+    ],
+    "support": 0.7658317779444814,
+    "unreliable": false
+   },
+   {
+    "case": "5a85b2d95542997b5ce40028",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.02353119842546436,
+     0.03146272952937301,
+     0.07394796381825419,
+     0.13892358729824128
+    ],
+    "support": 0.13892358729824128,
+    "unreliable": false
+   },
+   {
+    "case": "5abce9ca554299114383a193",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.013768375333137128,
+     0.043215393632928145,
+     0.044272778825844905,
+     0.016145885330886678
+    ],
+    "support": 0.044272778825844905,
+    "unreliable": false
+   },
+   {
+    "case": "5abce9ca554299114383a193",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.009104431091935483,
+     0.024369359445168715,
+     0.012632071573676407,
+     0.00853544464897249
+    ],
+    "support": 0.024369359445168715,
+    "unreliable": false
+   },
+   {
+    "case": "5abce9ca554299114383a193",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.03577345481880023,
+     0.02833324741329757,
+     0.41096560918872727,
+     0.02482813535806294
+    ],
+    "support": 0.41096560918872727,
+    "unreliable": false
+   },
+   {
+    "case": "5ac497025542997ea680ca8d",
+    "kind": "supported",
+    "source": 3,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.16101270397604106,
+     0.017342985398570487,
+     0.009428977950140083,
+     0.4380348952418819
+    ],
+    "support": 0.4380348952418819,
+    "unreliable": false
+   },
+   {
+    "case": "5ac497025542997ea680ca8d",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.007952809631295077,
+     0.008916020236214961,
+     0.03222566821862227,
+     0.00871914660148354
+    ],
+    "support": 0.03222566821862227,
+    "unreliable": false
+   },
+   {
+    "case": "5ac497025542997ea680ca8d",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.07007991949631331,
+     0.026950419287746885,
+     0.027707875402018356,
+     0.44135452722304036
+    ],
+    "support": 0.44135452722304036,
+    "unreliable": false
+   },
+   {
+    "case": "5a76cb9b55429966f1a36bf2",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.2916785378031478,
+     0.13502186273335903,
+     0.8809865120469196,
+     0.2949933487523386
+    ],
+    "support": 0.8809865120469196,
+    "unreliable": false
+   },
+   {
+    "case": "5a76cb9b55429966f1a36bf2",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.03195536002935462,
+     0.10226845755190406,
+     0.04630792243742243,
+     0.03476834283844732
+    ],
+    "support": 0.10226845755190406,
+    "unreliable": false
+   },
+   {
+    "case": "5a76cb9b55429966f1a36bf2",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.01537179981587955,
+     0.013646841140026345,
+     0.020315765884404535,
+     0.013553857509197353
+    ],
+    "support": 0.020315765884404535,
+    "unreliable": false
+   },
+   {
+    "case": "5a7cc50e554299452d57ba3e",
+    "kind": "supported",
+    "source": 3,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.007442474472994065,
+     0.023899377169702474,
+     0.01672279825476375,
+     0.9483058443660431
+    ],
+    "support": 0.9483058443660431,
+    "unreliable": false
+   },
+   {
+    "case": "5a7cc50e554299452d57ba3e",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.00935798863231263,
+     0.01222479350396477,
+     0.01722383576791109,
+     0.10301298013165527
+    ],
+    "support": 0.10301298013165527,
+    "unreliable": false
+   },
+   {
+    "case": "5a7cc50e554299452d57ba3e",
+    "kind": "supported",
+    "source": 3,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.01036560511557616,
+     0.02805888663522138,
+     0.0182005761327928,
+     0.8472398574813855
+    ],
+    "support": 0.8472398574813855,
+    "unreliable": false
+   },
+   {
+    "case": "5a7cc50e554299452d57ba3e",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.013029932893743212,
+     0.035790383878328,
+     0.11521815899021381,
+     0.06072181555987466
+    ],
+    "support": 0.11521815899021381,
+    "unreliable": false
+   },
+   {
+    "case": "5a7cc50e554299452d57ba3e",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.026951849306654396,
+     0.4320009326992109,
+     0.07654935329515677,
+     0.0611530556059231
+    ],
+    "support": 0.4320009326992109,
+    "unreliable": false
+   },
+   {
+    "case": "5ab96ab755429970cfb8eacd",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.3222213322370103,
+     0.8825709217502562,
+     0.46187466160916335,
+     0.21457112036141468
+    ],
+    "support": 0.8825709217502562,
+    "unreliable": false
+   },
+   {
+    "case": "5ab96ab755429970cfb8eacd",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.044028161383069864,
+     0.7649443644967706,
+     0.07421154028614418,
+     0.07798051718279275
+    ],
+    "support": 0.7649443644967706,
+    "unreliable": false
+   },
+   {
+    "case": "5ab96ab755429970cfb8eacd",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.0377047058731792,
+     0.006589234090186191,
+     0.019748269992377887,
+     0.019596457969512926
+    ],
+    "support": 0.0377047058731792,
+    "unreliable": false
+   },
+   {
+    "case": "5ab96ab755429970cfb8eacd",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.04916483047331888,
+     0.034900546582228964,
+     0.0520055309550812,
+     0.014590024962311876
+    ],
+    "support": 0.0520055309550812,
+    "unreliable": false
+   },
+   {
+    "case": "5ab96ab755429970cfb8eacd",
+    "kind": "supported",
+    "source": 3,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.1273565307679173,
+     0.016724228652497786,
+     0.03189742393276018,
+     0.9453967199465714
+    ],
+    "support": 0.9453967199465714,
+    "unreliable": false
+   },
+   {
+    "case": "5ae32b6755429928c4239644",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.03540247827938903,
+     0.02815788954100351,
+     0.02707093948783923,
+     0.025204538664486575
+    ],
+    "support": 0.03540247827938903,
+    "unreliable": false
+   },
+   {
+    "case": "5ae32b6755429928c4239644",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.08509802943979405,
+     0.01915836315442332,
+     0.04787713280308259,
+     0.01770991129314803
+    ],
+    "support": 0.08509802943979405,
+    "unreliable": false
+   },
+   {
+    "case": "5ae32b6755429928c4239644",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.3199059310642587,
+     0.011479258169422524,
+     0.7837051769164982,
+     0.01903653207445688
+    ],
+    "support": 0.7837051769164982,
+    "unreliable": false
+   },
+   {
+    "case": "5ae20e265542994d89d5b325",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.20282566740188746,
+     0.02069693890601776,
+     0.08044320260695526,
+     0.032667458051120035
+    ],
+    "support": 0.20282566740188746,
+    "unreliable": false
+   },
+   {
+    "case": "5ae20e265542994d89d5b325",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.032346666940300306,
+     0.04868221229477543,
+     0.08140409250022751,
+     0.0188012115221744
+    ],
+    "support": 0.08140409250022751,
+    "unreliable": false
+   },
+   {
+    "case": "5ae20e265542994d89d5b325",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.0853025303734366,
+     0.02599084348667202,
+     0.02501016878657658,
+     0.014640152184160926
+    ],
+    "support": 0.0853025303734366,
+    "unreliable": false
+   },
+   {
+    "case": "5ae20e265542994d89d5b325",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.19169061954792288,
+     0.7123919029169392,
+     0.07348483489169721,
+     0.03216779156506122
+    ],
+    "support": 0.7123919029169392,
+    "unreliable": false
+   },
+   {
+    "case": "5ade190f55429975fa854e40",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.014480829608524481,
+     0.014242947310280862,
+     0.014733314205491843,
+     0.022394179615951693
+    ],
+    "support": 0.022394179615951693,
+    "unreliable": false
+   },
+   {
+    "case": "5ade190f55429975fa854e40",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.06825894415162315,
+     0.7905162026033523,
+     0.07498580303410496,
+     0.12384754872571946
+    ],
+    "support": 0.7905162026033523,
+    "unreliable": false
+   },
+   {
+    "case": "5ade190f55429975fa854e40",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.01799440384208384,
+     0.012159288113070654,
+     0.03015327480024499,
+     0.03423362991590584
+    ],
+    "support": 0.03423362991590584,
+    "unreliable": false
+   },
+   {
+    "case": "5a852cd05542997b5ce3ffb0",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.041371406745824624,
+     0.09192401242510495,
+     0.03369498141919336,
+     0.018942714334267197
+    ],
+    "support": 0.09192401242510495,
+    "unreliable": false
+   },
+   {
+    "case": "5a852cd05542997b5ce3ffb0",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.02665829613586257,
+     0.10187077778456,
+     0.9236828703556762,
+     0.043378414408422494
+    ],
+    "support": 0.9236828703556762,
+    "unreliable": false
+   },
+   {
+    "case": "5a852cd05542997b5ce3ffb0",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.008696675604356052,
+     0.024284242839125558,
+     0.011336624540514317,
+     0.009977161610041252
+    ],
+    "support": 0.024284242839125558,
+    "unreliable": false
+   },
+   {
+    "case": "5a8babf05542996e8ac8899e",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.0532186024466651,
+     0.3637627327190214,
+     0.04031628506454732,
+     0.04806614079833538
+    ],
+    "support": 0.3637627327190214,
+    "unreliable": false
+   },
+   {
+    "case": "5a8babf05542996e8ac8899e",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.03744393515547717,
+     0.02773445922443285,
+     0.03221350766659059,
+     0.06417054114780774
+    ],
+    "support": 0.06417054114780774,
+    "unreliable": false
+   },
+   {
+    "case": "5a8babf05542996e8ac8899e",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.051649451610227826,
+     0.047644854778012724,
+     0.049752710709732195,
+     0.07936620959867513
+    ],
+    "support": 0.07936620959867513,
+    "unreliable": false
+   },
+   {
+    "case": "5a8babf05542996e8ac8899e",
+    "kind": "supported",
+    "source": 3,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.013479471276000798,
+     0.022700428912527548,
+     0.02299189643981825,
+     0.8117347971901538
+    ],
+    "support": 0.8117347971901538,
+    "unreliable": false
+   },
+   {
+    "case": "5ae4a2b25542995ad6573de0",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.03484874805620741,
+     0.03893905930563846,
+     0.018378555303561805,
+     0.02296858973471194
+    ],
+    "support": 0.03893905930563846,
+    "unreliable": false
+   },
+   {
+    "case": "5ae4a2b25542995ad6573de0",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.07150375994221392,
+     0.04933190193947523,
+     0.030145407546637637,
+     0.016981959313011608
+    ],
+    "support": 0.07150375994221392,
+    "unreliable": false
+   },
+   {
+    "case": "5ae4a2b25542995ad6573de0",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.28440803238201684,
+     0.9571990353255898,
+     0.014922261351998478,
+     0.012841760952639558
+    ],
+    "support": 0.9571990353255898,
+    "unreliable": false
+   },
+   {
+    "case": "5a7d61775542991319bc93b9",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.03524649029640148,
+     0.009525716426844189,
+     0.039581299169498596,
+     0.03626185709577945
+    ],
+    "support": 0.039581299169498596,
+    "unreliable": false
+   },
+   {
+    "case": "5a7d61775542991319bc93b9",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.060331464146250346,
+     0.014646828340801332,
+     0.018193006932471056,
+     0.06913066106375987
+    ],
+    "support": 0.06913066106375987,
+    "unreliable": false
+   },
+   {
+    "case": "5a7d61775542991319bc93b9",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.6314233475562303,
+     0.009192168390546929,
+     0.01696526948068089,
+     0.015127062560551185
+    ],
+    "support": 0.6314233475562303,
+    "unreliable": false
+   },
+   {
+    "case": "5a7e04b05542995f4f40238a",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.20364725830059816,
+     0.08563477074713921,
+     0.8553889439947436,
+     0.09518313136641288
+    ],
+    "support": 0.8553889439947436,
+    "unreliable": false
+   },
+   {
+    "case": "5a7e04b05542995f4f40238a",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.010418176632190024,
+     0.03869468105527174,
+     0.023765981014712056,
+     0.041173518518740626
+    ],
+    "support": 0.041173518518740626,
+    "unreliable": false
+   },
+   {
+    "case": "5a7e04b05542995f4f40238a",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.021137714104457972,
+     0.1057375063855781,
+     0.05073618987164996,
+     0.08992493436439275
+    ],
+    "support": 0.1057375063855781,
+    "unreliable": false
+   },
+   {
+    "case": "5a80ad7c5542992097ad3018",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.020803153793005458,
+     0.6550450885352513,
+     0.06108158543223918,
+     0.045920253149205115
+    ],
+    "support": 0.6550450885352513,
+    "unreliable": false
+   },
+   {
+    "case": "5a80ad7c5542992097ad3018",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.04023873800323996,
+     0.20738374766838297,
+     0.06148118054872287,
+     0.08336698721987934
+    ],
+    "support": 0.20738374766838297,
+    "unreliable": false
+   },
+   {
+    "case": "5a80ad7c5542992097ad3018",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.03266984362775993,
+     0.05563098242482811,
+     0.06346350949012647,
+     0.11559856223661136
+    ],
+    "support": 0.11559856223661136,
+    "unreliable": false
+   },
+   {
+    "case": "5a83a2a15542993344746063",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.07285189666592173,
+     0.03580492761763121,
+     0.02818149241297052,
+     0.036299169367317474
+    ],
+    "support": 0.07285189666592173,
+    "unreliable": false
+   },
+   {
+    "case": "5a83a2a15542993344746063",
+    "kind": "supported",
+    "source": 3,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.10004812403063834,
+     0.15746516618053985,
+     0.05470919457774903,
+     0.14786142682035808
+    ],
+    "support": 0.15746516618053985,
+    "unreliable": false
+   },
+   {
+    "case": "5a83a2a15542993344746063",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.10028666214660475,
+     0.032707511175126824,
+     0.6021830897098365,
+     0.178941607681936
+    ],
+    "support": 0.6021830897098365,
+    "unreliable": false
+   },
+   {
+    "case": "5a83a2a15542993344746063",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.06739288690750123,
+     0.04800444858280428,
+     0.04190450910468224,
+     0.027064739858009945
+    ],
+    "support": 0.06739288690750123,
+    "unreliable": false
+   },
+   {
+    "case": "5ae383e15542992f92d822fb",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.07493662807172241,
+     0.03943491148694611,
+     0.03212886988562247,
+     0.03424543049690243
+    ],
+    "support": 0.07493662807172241,
+    "unreliable": false
+   },
+   {
+    "case": "5ae383e15542992f92d822fb",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.04725146451171025,
+     0.06541830414020189,
+     0.7399665091135383,
+     0.029786647183507764
+    ],
+    "support": 0.7399665091135383,
+    "unreliable": false
+   },
+   {
+    "case": "5ae383e15542992f92d822fb",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.03594201735203173,
+     0.03757476854734554,
+     0.01902955767747616,
+     0.023374200255980804
+    ],
+    "support": 0.03757476854734554,
+    "unreliable": false
+   },
+   {
+    "case": "5a7a5b3a5542996c55b2dd71",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.12450409515246896,
+     0.019654094855214965,
+     0.276995416746186,
+     0.03167760308414713
+    ],
+    "support": 0.276995416746186,
+    "unreliable": false
+   },
+   {
+    "case": "5a7a5b3a5542996c55b2dd71",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.019981324412094437,
+     0.0032097696864922254,
+     0.26016932317591557,
+     0.01619154278026058
+    ],
+    "support": 0.26016932317591557,
+    "unreliable": false
+   },
+   {
+    "case": "5a7a5b3a5542996c55b2dd71",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.06259006148954993,
+     0.020005166024551935,
+     0.2364943065005597,
+     0.02044171124058558
+    ],
+    "support": 0.2364943065005597,
+    "unreliable": false
+   },
+   {
+    "case": "5a7a5b3a5542996c55b2dd71",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.39321005664782105,
+     0.022049367087911165,
+     0.04657518903040192,
+     0.03022211732097302
+    ],
+    "support": 0.39321005664782105,
+    "unreliable": false
+   },
+   {
+    "case": "5a7a5b3a5542996c55b2dd71",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.011685371635854258,
+     0.019627750272014022,
+     0.044256030739333596,
+     0.05356597992251366
+    ],
+    "support": 0.05356597992251366,
+    "unreliable": false
+   },
+   {
+    "case": "5a7a5b3a5542996c55b2dd71",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.9369860276587849,
+     0.01248294110240411,
+     0.046124101659052785,
+     0.037800609617628544
+    ],
+    "support": 0.9369860276587849,
+    "unreliable": false
+   },
+   {
+    "case": "5adf69055542995534e8c7a4",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.033204615610489374,
+     0.9852936865770321,
+     0.046771944673821064,
+     0.023195684037942477
+    ],
+    "support": 0.9852936865770321,
+    "unreliable": false
+   },
+   {
+    "case": "5adf69055542995534e8c7a4",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.05576383922533412,
+     0.0774211912272057,
+     0.069344638780232,
+     0.014172315839519056
+    ],
+    "support": 0.0774211912272057,
+    "unreliable": false
+   },
+   {
+    "case": "5adf69055542995534e8c7a4",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.04438054488754928,
+     0.09896606519631201,
+     0.0687538961006895,
+     0.04626441055009223
+    ],
+    "support": 0.09896606519631201,
+    "unreliable": false
+   },
+   {
+    "case": "5ae531a95542990ba0bbb1fc",
+    "kind": "supported",
+    "source": 3,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.03848230665921604,
+     0.038727938539950046,
+     0.04191315005978602,
+     0.5623522477196535
+    ],
+    "support": 0.5623522477196535,
+    "unreliable": false
+   },
+   {
+    "case": "5ae531a95542990ba0bbb1fc",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.02509129063142712,
+     0.04436022086044322,
+     0.04470193384936738,
+     0.0320418484009245
+    ],
+    "support": 0.04470193384936738,
+    "unreliable": false
+   },
+   {
+    "case": "5ae531a95542990ba0bbb1fc",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.05922913573525068,
+     0.05369317660101236,
+     0.0687030576119887,
+     0.6015285795324343
+    ],
+    "support": 0.6015285795324343,
+    "unreliable": false
+   },
+   {
+    "case": "5ac26b7f55429951e9e685ae",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.049722730425593276,
+     0.015204667622664814,
+     0.3832105436435358,
+     0.020994901292665236
+    ],
+    "support": 0.3832105436435358,
+    "unreliable": false
+   },
+   {
+    "case": "5ac26b7f55429951e9e685ae",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.053316176384070935,
+     0.00351750850665955,
+     0.015679598104606063,
+     0.007669329741379349
+    ],
+    "support": 0.053316176384070935,
+    "unreliable": false
+   },
+   {
+    "case": "5ac26b7f55429951e9e685ae",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.995557010093023,
+     0.021423399356083617,
+     0.042762278048048774,
+     0.03524571758891071
+    ],
+    "support": 0.995557010093023,
+    "unreliable": false
+   },
+   {
+    "case": "5a84f7255542991dd0999e33",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.6022883010165646,
+     0.9833350182953087,
+     0.8684527245723247,
+     0.19721210253803823
+    ],
+    "support": 0.9833350182953087,
+    "unreliable": false
+   },
+   {
+    "case": "5a84f7255542991dd0999e33",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.32907103943368243,
+     0.12876653249147707,
+     0.03558790534712619,
+     0.09212184004339907
+    ],
+    "support": 0.32907103943368243,
+    "unreliable": false
+   },
+   {
+    "case": "5a84f7255542991dd0999e33",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.10403943383910952,
+     0.3968631631759161,
+     0.5783359281718256,
+     0.07295936186011553
+    ],
+    "support": 0.5783359281718256,
+    "unreliable": false
+   },
+   {
+    "case": "5a84f7255542991dd0999e33",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.0676949016419014,
+     0.017860948915153774,
+     0.8396742931789508,
+     0.07065492725375155
+    ],
+    "support": 0.8396742931789508,
+    "unreliable": false
+   },
+   {
+    "case": "5a84f7255542991dd0999e33",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.006542742412237623,
+     0.006049036846607181,
+     0.012122392730040565,
+     0.020381987611277297
+    ],
+    "support": 0.020381987611277297,
+    "unreliable": false
+   },
+   {
+    "case": "5a79d2fe5542994f819ef0c3",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.896276476317795,
+     0.34982483732986924,
+     0.011437535181723746,
+     0.013737976196060764
+    ],
+    "support": 0.896276476317795,
+    "unreliable": false
+   },
+   {
+    "case": "5a79d2fe5542994f819ef0c3",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.029250205185859635,
+     0.043845952875016914,
+     0.26301194126785477,
+     0.014987230340138269
+    ],
+    "support": 0.26301194126785477,
+    "unreliable": false
+   },
+   {
+    "case": "5a79d2fe5542994f819ef0c3",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.3277330451852888,
+     0.05964803672202379,
+     0.028190731390113632,
+     0.04967457024679012
+    ],
+    "support": 0.3277330451852888,
+    "unreliable": false
+   },
+   {
+    "case": "5a763986554299109176e6bd",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.0308978566622381,
+     0.012511729955751227,
+     0.020495713359899415,
+     0.008946716599848359
+    ],
+    "support": 0.0308978566622381,
+    "unreliable": false
+   },
+   {
+    "case": "5a763986554299109176e6bd",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.05288255388858465,
+     0.021336197366277898,
+     0.02733504761742589,
+     0.043232976165303305
+    ],
+    "support": 0.05288255388858465,
+    "unreliable": false
+   },
+   {
+    "case": "5a763986554299109176e6bd",
+    "kind": "supported",
+    "source": 3,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.0950191047123562,
+     0.1455524500856512,
+     0.05630749295945181,
+     0.9082671994315434
+    ],
+    "support": 0.9082671994315434,
+    "unreliable": false
+   },
+   {
+    "case": "5a89fb525542993b751ca9d6",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.00881636149216558,
+     0.011968374608453458,
+     0.017620206390693283,
+     0.0164807435283425
+    ],
+    "support": 0.017620206390693283,
+    "unreliable": false
+   },
+   {
+    "case": "5a89fb525542993b751ca9d6",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.01670944655455542,
+     0.8795171975108514,
+     0.021746038747885166,
+     0.014722645199662154
+    ],
+    "support": 0.8795171975108514,
+    "unreliable": false
+   },
+   {
+    "case": "5a89fb525542993b751ca9d6",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.010693133213068307,
+     0.007646858513445376,
+     0.009984672442971076,
+     0.02511620458426589
+    ],
+    "support": 0.02511620458426589,
+    "unreliable": false
+   },
+   {
+    "case": "5a89fb525542993b751ca9d6",
+    "kind": "supported",
+    "source": 3,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.06571424100868839,
+     0.10936647902542418,
+     0.13523834806104518,
+     0.8478522959531479
+    ],
+    "support": 0.8478522959531479,
+    "unreliable": false
+   },
+   {
+    "case": "5a8f45ca5542997ba9cb320e",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.0173587207169259,
+     0.022807777063049817,
+     0.025546550715277005,
+     0.021078109492551955
+    ],
+    "support": 0.025546550715277005,
+    "unreliable": false
+   },
+   {
+    "case": "5a8f45ca5542997ba9cb320e",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.08311885344885639,
+     0.8145774598193368,
+     0.27170084926435134,
+     0.06257361344050594
+    ],
+    "support": 0.8145774598193368,
+    "unreliable": false
+   },
+   {
+    "case": "5a8f45ca5542997ba9cb320e",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.018016040358363017,
+     0.035578133112762145,
+     0.021561979828693012,
+     0.059782324865586434
+    ],
+    "support": 0.059782324865586434,
+    "unreliable": false
+   },
+   {
+    "case": "5ae3d8415542992f92d8239a",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.035175682562352706,
+     0.027356326149474697,
+     0.01203268730757856,
+     0.013794720310327913
+    ],
+    "support": 0.035175682562352706,
+    "unreliable": false
+   },
+   {
+    "case": "5ae3d8415542992f92d8239a",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.051845191881468855,
+     0.9766121510772566,
+     0.016776620801084108,
+     0.02250713101092594
+    ],
+    "support": 0.9766121510772566,
+    "unreliable": false
+   },
+   {
+    "case": "5ae3d8415542992f92d8239a",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.96945637460893,
+     0.2388823082140712,
+     0.16707331250456314,
+     0.035411357544227307
+    ],
+    "support": 0.96945637460893,
+    "unreliable": false
+   },
+   {
+    "case": "5ae3d8415542992f92d8239a",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.7083888051003064,
+     0.16771781951003562,
+     0.10117703435528447,
+     0.06896155780051849
+    ],
+    "support": 0.7083888051003064,
+    "unreliable": false
+   },
+   {
+    "case": "5ae3d8415542992f92d8239a",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.09171212002049489,
+     0.04888445024918764,
+     0.0798336863704252,
+     0.045331954397761165
+    ],
+    "support": 0.09171212002049489,
+    "unreliable": false
+   },
+   {
+    "case": "5ae0d7315542990adbacf678",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.10769140613804984,
+     0.01989156040338569,
+     0.021782278618980522,
+     0.07363033340321745
+    ],
+    "support": 0.10769140613804984,
+    "unreliable": false
+   },
+   {
+    "case": "5ae0d7315542990adbacf678",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.047001123271903755,
+     0.027441500837899535,
+     0.019069552439357262,
+     0.0168266294668854
+    ],
+    "support": 0.047001123271903755,
+    "unreliable": false
+   },
+   {
+    "case": "5ae0d7315542990adbacf678",
+    "kind": "supported",
+    "source": 3,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.04249876873230196,
+     0.016447722122627684,
+     0.02720213004894312,
+     0.5169578924339471
+    ],
+    "support": 0.5169578924339471,
+    "unreliable": false
+   },
+   {
+    "case": "5abc8620554299700f9d78e2",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.03869718426983615,
+     0.04838156823829087,
+     0.013171255207179211,
+     0.023334979514889054
+    ],
+    "support": 0.04838156823829087,
+    "unreliable": false
+   },
+   {
+    "case": "5abc8620554299700f9d78e2",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.056122540458664716,
+     0.07369398828707274,
+     0.016816198309038577,
+     0.035863100381159585
+    ],
+    "support": 0.07369398828707274,
+    "unreliable": false
+   },
+   {
+    "case": "5abc8620554299700f9d78e2",
+    "kind": "supported",
+    "source": 3,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.02977007716267377,
+     0.023350775330243656,
+     0.04232472044691871,
+     0.7853582503672927
+    ],
+    "support": 0.7853582503672927,
+    "unreliable": false
+   },
+   {
+    "case": "5a85fb085542994775f606de",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.021685242980004737,
+     0.022923649008766978,
+     0.018217742402031334,
+     0.03989821831292817
+    ],
+    "support": 0.03989821831292817,
+    "unreliable": false
+   },
+   {
+    "case": "5a85fb085542994775f606de",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.01255977143439746,
+     0.031633019659204065,
+     0.004578650039885002,
+     0.011309146703863182
+    ],
+    "support": 0.031633019659204065,
+    "unreliable": false
+   },
+   {
+    "case": "5a85fb085542994775f606de",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.06772965290424038,
+     0.01761525853154866,
+     0.4703483626774536,
+     0.03932780090987753
+    ],
+    "support": 0.4703483626774536,
+    "unreliable": false
+   },
+   {
+    "case": "5a85fb085542994775f606de",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.018511771706048896,
+     0.018157243089014452,
+     0.4411573357703422,
+     0.041633905347351896
+    ],
+    "support": 0.4411573357703422,
+    "unreliable": false
+   }
+  ],
+  "loo": [
+   {
+    "case": "5a75ebfc5542992d0ec06018",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.041457936189540634,
+     0.05448439835786334,
+     -0.01994272415856224,
+     0.03129176230828434
+    ],
+    "support": 0.05448439835786334,
+    "unreliable": true
+   },
+   {
+    "case": "5a75ebfc5542992d0ec06018",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.01164898850020979,
+     0.03764345575767647,
+     -0.004452946181009665,
+     0.10872079705806426
+    ],
+    "support": 0.10872079705806426,
+    "unreliable": true
+   },
+   {
+    "case": "5a75ebfc5542992d0ec06018",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.018671736946482387,
+     0.15863693077450025,
+     -0.03608303248610534,
+     0.020279433621167908
+    ],
+    "support": 0.15863693077450025,
+    "unreliable": true
+   },
+   {
+    "case": "5a8325b35542990548d0b18f",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.09495146734898485,
+     0.0,
+     0.0,
+     0.012772786755751442
+    ],
+    "support": 0.09495146734898485,
+    "unreliable": false
+   },
+   {
+    "case": "5a8325b35542990548d0b18f",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.0050976852532151895,
+     0.0,
+     0.0,
+     -0.005506735921340655
+    ],
+    "support": 0.0,
+    "unreliable": false
+   },
+   {
+    "case": "5a8325b35542990548d0b18f",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.003993607542538746,
+     0.0,
+     0.0,
+     0.06059533963160291
+    ],
+    "support": 0.06059533963160291,
+    "unreliable": false
+   },
+   {
+    "case": "5a7d3470554299452d57bb56",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.0,
+     -0.0641187840266707,
+     0.0,
+     0.0
+    ],
+    "support": 0.0,
+    "unreliable": true
+   },
+   {
+    "case": "5a7d3470554299452d57bb56",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.0,
+     -0.09500825323863327,
+     0.0,
+     0.0
+    ],
+    "support": 0.0,
+    "unreliable": true
+   },
+   {
+    "case": "5a7d3470554299452d57bb56",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.0,
+     -0.06455512899730531,
+     0.0,
+     0.0
+    ],
+    "support": 0.0,
+    "unreliable": true
+   },
+   {
+    "case": "5a7d3470554299452d57bb56",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.0,
+     -0.10938562256433298,
+     0.0,
+     0.0
+    ],
+    "support": 0.0,
+    "unreliable": true
+   },
+   {
+    "case": "5a7d3470554299452d57bb56",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.0,
+     0.024203350863816864,
+     0.0,
+     0.0
+    ],
+    "support": 0.024203350863816864,
+    "unreliable": true
+   },
+   {
+    "case": "5ae4c5595542990ba0bbb123",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.008112125483089594,
+     0.0,
+     0.007059026429390158,
+     0.0
+    ],
+    "support": 0.007059026429390158,
+    "unreliable": true
+   },
+   {
+    "case": "5ae4c5595542990ba0bbb123",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.0318425245444538,
+     0.0,
+     0.04845565644221406,
+     0.0
+    ],
+    "support": 0.04845565644221406,
+    "unreliable": true
+   },
+   {
+    "case": "5ae4c5595542990ba0bbb123",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     -0.0028917272910070624,
+     0.0,
+     -0.017306628765315635,
+     0.0
+    ],
+    "support": 0.0,
+    "unreliable": true
+   },
+   {
+    "case": "5adf4ba65542992d7e9f931c",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.012509574096737808,
+     0.00730785842600612,
+     -0.0001898515271316903,
+     0.0035664926848149037
+    ],
+    "support": 0.012509574096737808,
+    "unreliable": true
+   },
+   {
+    "case": "5adf4ba65542992d7e9f931c",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.05643175021952507,
+     0.031547830750835115,
+     0.09941839028991528,
+     0.02886221773738651
+    ],
+    "support": 0.09941839028991528,
+    "unreliable": true
+   },
+   {
+    "case": "5adf4ba65542992d7e9f931c",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.022136347179767646,
+     -0.0027265908122554583,
+     -0.017375500826244283,
+     -0.009808010177807414
+    ],
+    "support": 0.022136347179767646,
+    "unreliable": true
+   },
+   {
+    "case": "5a7cbf93554299452d57b9f5",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.04880715066395469,
+     0.005525132001166111,
+     0.0,
+     0.10312688153075977
+    ],
+    "support": 0.10312688153075977,
+    "unreliable": false
+   },
+   {
+    "case": "5a7cbf93554299452d57b9f5",
+    "kind": "supported",
+    "source": 3,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.03985896215314322,
+     0.007140779899717176,
+     0.0,
+     0.16979915122842082
+    ],
+    "support": 0.16979915122842082,
+    "unreliable": false
+   },
+   {
+    "case": "5a7cbf93554299452d57b9f5",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.03280417068764996,
+     0.013886313061998834,
+     0.0,
+     -0.022594837557158187
+    ],
+    "support": 0.03280417068764996,
+    "unreliable": false
+   },
+   {
+    "case": "5a7cbf93554299452d57b9f5",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.02223433454808954,
+     0.003953339115343124,
+     0.0,
+     0.012985878142635854
+    ],
+    "support": 0.02223433454808954,
+    "unreliable": false
+   },
+   {
+    "case": "5ab7c1a955429928e1fe38c8",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.06972710854479353,
+     0.0,
+     -0.004614587485194943,
+     0.0
+    ],
+    "support": 0.06972710854479353,
+    "unreliable": true
+   },
+   {
+    "case": "5ab7c1a955429928e1fe38c8",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.01819995931964913,
+     0.0,
+     -0.05799079777142946,
+     0.0
+    ],
+    "support": 0.01819995931964913,
+    "unreliable": true
+   },
+   {
+    "case": "5ab7c1a955429928e1fe38c8",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.02399026986938324,
+     0.0,
+     0.0038318332891023044,
+     0.0
+    ],
+    "support": 0.0038318332891023044,
+    "unreliable": true
+   },
+   {
+    "case": "5ab7c1a955429928e1fe38c8",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.19012671299072115,
+     0.0,
+     0.14576098809560056,
+     0.0
+    ],
+    "support": 0.19012671299072115,
+    "unreliable": true
+   },
+   {
+    "case": "5abb11c15542992ccd8e7ef8",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.01351965254254417,
+     0.005972905451545496,
+     0.0,
+     -0.018685647086111423
+    ],
+    "support": 0.005972905451545496,
+    "unreliable": true
+   },
+   {
+    "case": "5abb11c15542992ccd8e7ef8",
+    "kind": "supported",
+    "source": 3,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.0038001720933503735,
+     -0.037073824806198696,
+     0.0,
+     -0.05118092127372864
+    ],
+    "support": 0.0,
+    "unreliable": true
+   },
+   {
+    "case": "5abb11c15542992ccd8e7ef8",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.023375534646024043,
+     0.15060045169739233,
+     0.0,
+     0.06429301460634262
+    ],
+    "support": 0.15060045169739233,
+    "unreliable": true
+   },
+   {
+    "case": "5a81ebee554299676cceb16d",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.005574316545814861,
+     0.07143431423266611,
+     0.036143857574916005,
+     0.03781765197407294
+    ],
+    "support": 0.07143431423266611,
+    "unreliable": false
+   },
+   {
+    "case": "5a81ebee554299676cceb16d",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.03748708604006312,
+     0.10566702529820449,
+     -0.013746282235185925,
+     -0.016235589907595993
+    ],
+    "support": 0.10566702529820449,
+    "unreliable": false
+   },
+   {
+    "case": "5a81ebee554299676cceb16d",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.016126823010530145,
+     0.0355454137399796,
+     -0.0037415231954057715,
+     -0.004270827461722637
+    ],
+    "support": 0.0355454137399796,
+    "unreliable": false
+   },
+   {
+    "case": "5ab8688b55429934fafe6daa",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.024083200270978655,
+     0.025975022135555803,
+     0.0,
+     0.08088878261625132
+    ],
+    "support": 0.08088878261625132,
+    "unreliable": false
+   },
+   {
+    "case": "5ab8688b55429934fafe6daa",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.004924281540603759,
+     0.005264838091102453,
+     0.0,
+     0.03367422265869735
+    ],
+    "support": 0.03367422265869735,
+    "unreliable": false
+   },
+   {
+    "case": "5ab8688b55429934fafe6daa",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.022234662996576504,
+     0.020395217141131905,
+     0.0,
+     -0.04165877802029039
+    ],
+    "support": 0.022234662996576504,
+    "unreliable": false
+   },
+   {
+    "case": "5ab8688b55429934fafe6daa",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.040556061725658066,
+     0.04169417585953572,
+     0.0,
+     0.037018432163791415
+    ],
+    "support": 0.04169417585953572,
+    "unreliable": false
+   },
+   {
+    "case": "5a8f47a55542997ba9cb3219",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.05996475795659928,
+     0.0,
+     0.09817651895144763,
+     0.011943622543630572
+    ],
+    "support": 0.09817651895144763,
+    "unreliable": false
+   },
+   {
+    "case": "5a8f47a55542997ba9cb3219",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.037777480365642824,
+     0.0,
+     0.03557091276576829,
+     -0.03625430375186495
+    ],
+    "support": 0.03557091276576829,
+    "unreliable": false
+   },
+   {
+    "case": "5a8f47a55542997ba9cb3219",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.17349595636163906,
+     0.0,
+     0.09173418405212108,
+     -0.14841786516120503
+    ],
+    "support": 0.09173418405212108,
+    "unreliable": false
+   },
+   {
+    "case": "5ab8f57b5542991b5579f097",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.009842805217530004,
+     -0.0013709810944400047,
+     0.007972953057367671,
+     0.007972953057367671
+    ],
+    "support": 0.009842805217530004,
+    "unreliable": true
+   },
+   {
+    "case": "5ab8f57b5542991b5579f097",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.020918034618412018,
+     -0.03732799282798538,
+     -0.02388579422532794,
+     -0.02388579422532794
+    ],
+    "support": 0.020918034618412018,
+    "unreliable": true
+   },
+   {
+    "case": "5ab8f57b5542991b5579f097",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.04170870328179288,
+     -0.00431856640706163,
+     0.017329474717507787,
+     0.017329474717507787
+    ],
+    "support": 0.04170870328179288,
+    "unreliable": true
+   },
+   {
+    "case": "5abed9435542994516f45457",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.15249655471965423,
+     -0.02956052459734515,
+     -0.02494258807847627,
+     0.0
+    ],
+    "support": 0.15249655471965423,
+    "unreliable": true
+   },
+   {
+    "case": "5abed9435542994516f45457",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.23824048760564304,
+     0.0002772321618216278,
+     -0.042185544423404275,
+     0.0
+    ],
+    "support": 0.23824048760564304,
+    "unreliable": true
+   },
+   {
+    "case": "5abed9435542994516f45457",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.389533922462075,
+     0.038546518115899486,
+     0.03154866379179644,
+     0.0
+    ],
+    "support": 0.389533922462075,
+    "unreliable": true
+   },
+   {
+    "case": "5abed9435542994516f45457",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.35131527675364593,
+     0.003150484092171779,
+     -0.034884393349431164,
+     0.0
+    ],
+    "support": 0.35131527675364593,
+    "unreliable": true
+   },
+   {
+    "case": "5adc9b7a5542994d58a2f679",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.0,
+     0.004386248799173487,
+     0.0,
+     0.0
+    ],
+    "support": 0.004386248799173487,
+    "unreliable": true
+   },
+   {
+    "case": "5adc9b7a5542994d58a2f679",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.0,
+     0.13692203736170205,
+     0.0,
+     0.0
+    ],
+    "support": 0.13692203736170205,
+    "unreliable": true
+   },
+   {
+    "case": "5adc9b7a5542994d58a2f679",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.0,
+     -0.0030630107573603738,
+     0.0,
+     0.0
+    ],
+    "support": 0.0,
+    "unreliable": true
+   },
+   {
+    "case": "5adf85e05542993344016cba",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.030675776436993374,
+     0.023856047656647394,
+     0.0024612183386926167,
+     0.00951990026813787
+    ],
+    "support": 0.030675776436993374,
+    "unreliable": false
+   },
+   {
+    "case": "5adf85e05542993344016cba",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": true,
+    "scores": [
+     -0.05841346519472257,
+     0.1783120415902425,
+     -0.00305452995129174,
+     0.0008127191489496477
+    ],
+    "support": 0.1783120415902425,
+    "unreliable": false
+   },
+   {
+    "case": "5adf85e05542993344016cba",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.025310015752186388,
+     0.07181205464218143,
+     0.0021670552708035196,
+     0.016610038210123412
+    ],
+    "support": 0.07181205464218143,
+    "unreliable": false
+   },
+   {
+    "case": "5adfa3da554299025d62a317",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.03820427752888633,
+     -0.002376857914079822,
+     -0.0030253711357777213,
+     -0.05709127421431892
+    ],
+    "support": -0.002376857914079822,
+    "unreliable": true
+   },
+   {
+    "case": "5adfa3da554299025d62a317",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.027218873279585498,
+     -0.011286302937452586,
+     -0.01799119983394848,
+     -0.07075979577689018
+    ],
+    "support": -0.011286302937452586,
+    "unreliable": true
+   },
+   {
+    "case": "5adfa3da554299025d62a317",
+    "kind": "supported",
+    "source": 3,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.013191809589800596,
+     -0.011816104012336015,
+     -0.018850675257766736,
+     -0.02112929168009814
+    ],
+    "support": 0.013191809589800596,
+    "unreliable": true
+   },
+   {
+    "case": "5adfa3da554299025d62a317",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.1513208632424472,
+     -0.00997489539470231,
+     -0.01886617795943668,
+     0.044131920878352826
+    ],
+    "support": 0.1513208632424472,
+    "unreliable": true
+   },
+   {
+    "case": "5a8c4c625542995e66a475a1",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.0,
+     -0.01695521781337317,
+     -0.01579266256439482,
+     -0.0974154632682055
+    ],
+    "support": 0.0,
+    "unreliable": false
+   },
+   {
+    "case": "5a8c4c625542995e66a475a1",
+    "kind": "supported",
+    "source": 3,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.0,
+     0.052706201481096726,
+     0.009855580617323723,
+     0.291022182004921
+    ],
+    "support": 0.291022182004921,
+    "unreliable": false
+   },
+   {
+    "case": "5a8c4c625542995e66a475a1",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.0,
+     0.03595479028530835,
+     0.00030277370854181473,
+     0.04589475875154281
+    ],
+    "support": 0.04589475875154281,
+    "unreliable": false
+   },
+   {
+    "case": "5adf98215542993344016d19",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.0021326365638291156,
+     0.0,
+     0.05794579164543623,
+     0.0
+    ],
+    "support": 0.05794579164543623,
+    "unreliable": false
+   },
+   {
+    "case": "5adf98215542993344016d19",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.07297763034791205,
+     0.0,
+     0.05224552363810808,
+     0.0
+    ],
+    "support": 0.05224552363810808,
+    "unreliable": false
+   },
+   {
+    "case": "5adf98215542993344016d19",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.012891573823150315,
+     0.0,
+     0.019380287094661663,
+     0.0
+    ],
+    "support": 0.019380287094661663,
+    "unreliable": false
+   },
+   {
+    "case": "5a8ec7cc5542995a26add518",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.004171190060958785,
+     0.030145708195599585,
+     0.036385486956222346,
+     0.05484521146439103
+    ],
+    "support": 0.05484521146439103,
+    "unreliable": false
+   },
+   {
+    "case": "5a8ec7cc5542995a26add518",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.03483710093326309,
+     -0.030332550711380635,
+     0.016155670606829542,
+     -0.033652192158216465
+    ],
+    "support": 0.016155670606829542,
+    "unreliable": false
+   },
+   {
+    "case": "5a8ec7cc5542995a26add518",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.014725666918603664,
+     -0.024401860131070596,
+     -0.04509833573340061,
+     -0.008740876397614672
+    ],
+    "support": -0.008740876397614672,
+    "unreliable": false
+   },
+   {
+    "case": "5a8ec7cc5542995a26add518",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.03112197546473583,
+     0.020226891897432098,
+     0.03955933173842496,
+     -0.009786236659211633
+    ],
+    "support": 0.03955933173842496,
+    "unreliable": false
+   },
+   {
+    "case": "5a8ec7cc5542995a26add518",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.004729749568708197,
+     -0.00904836648039109,
+     -0.04041263042980603,
+     -0.01419390155893796
+    ],
+    "support": 0.004729749568708197,
+    "unreliable": false
+   },
+   {
+    "case": "5a79be0e5542994f819ef084",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.011658506136824176,
+     0.0,
+     0.06431835477298442,
+     0.0
+    ],
+    "support": 0.06431835477298442,
+    "unreliable": false
+   },
+   {
+    "case": "5a79be0e5542994f819ef084",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     -0.03535159517721953,
+     0.0,
+     -0.05157928208319129,
+     0.0
+    ],
+    "support": 0.0,
+    "unreliable": false
+   },
+   {
+    "case": "5a79be0e5542994f819ef084",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.09009901222063754,
+     0.0,
+     -0.1165346484351295,
+     0.0
+    ],
+    "support": 0.0,
+    "unreliable": false
+   },
+   {
+    "case": "5a79be0e5542994f819ef084",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.014745086680629016,
+     0.0,
+     0.10718168646051096,
+     0.0
+    ],
+    "support": 0.10718168646051096,
+    "unreliable": false
+   },
+   {
+    "case": "5a85b2d95542997b5ce40028",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.004310238340872963,
+     0.035081936038766526,
+     0.030764965594080373,
+     -0.003823622540548466
+    ],
+    "support": 0.035081936038766526,
+    "unreliable": true
+   },
+   {
+    "case": "5a85b2d95542997b5ce40028",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.007146842289441735,
+     0.13573315852955947,
+     0.2495587605544597,
+     0.0014034900384058968
+    ],
+    "support": 0.2495587605544597,
+    "unreliable": true
+   },
+   {
+    "case": "5a85b2d95542997b5ce40028",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.040695810583370906,
+     -0.05386055785916333,
+     0.023631998680483768,
+     -0.0021574126828938778
+    ],
+    "support": 0.040695810583370906,
+    "unreliable": true
+   },
+   {
+    "case": "5abce9ca554299114383a193",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     -0.008814183216458438,
+     0.0,
+     -0.06269055450060856,
+     0.09298490527913672
+    ],
+    "support": 0.09298490527913672,
+    "unreliable": true
+   },
+   {
+    "case": "5abce9ca554299114383a193",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.07688455489656199,
+     0.0,
+     -0.04467577750139462,
+     -0.0435415819083822
+    ],
+    "support": 0.07688455489656199,
+    "unreliable": true
+   },
+   {
+    "case": "5abce9ca554299114383a193",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.2682575393792639,
+     0.0,
+     0.13970906490864077,
+     -0.05928259126869784
+    ],
+    "support": 0.2682575393792639,
+    "unreliable": true
+   },
+   {
+    "case": "5ac497025542997ea680ca8d",
+    "kind": "supported",
+    "source": 3,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.29518184201334363,
+     0.0,
+     0.0,
+     0.12788849338417563
+    ],
+    "support": 0.29518184201334363,
+    "unreliable": false
+   },
+   {
+    "case": "5ac497025542997ea680ca8d",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.028274389209526074,
+     0.0,
+     0.0,
+     -0.008270947462926448
+    ],
+    "support": 0.028274389209526074,
+    "unreliable": false
+   },
+   {
+    "case": "5ac497025542997ea680ca8d",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.20104009222127073,
+     0.0,
+     0.0,
+     0.06369456235911863
+    ],
+    "support": 0.20104009222127073,
+    "unreliable": false
+   },
+   {
+    "case": "5a76cb9b55429966f1a36bf2",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.005527929670096077,
+     -0.020667918968320653,
+     -0.005440033879124506,
+     -0.010948470383770559
+    ],
+    "support": -0.005440033879124506,
+    "unreliable": false
+   },
+   {
+    "case": "5a76cb9b55429966f1a36bf2",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.008963751624115002,
+     0.04354423413457775,
+     0.038796260656142945,
+     0.0022745448559250425
+    ],
+    "support": 0.04354423413457775,
+    "unreliable": false
+   },
+   {
+    "case": "5a76cb9b55429966f1a36bf2",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.005128365744318963,
+     0.018489493376705024,
+     0.009900994944412655,
+     0.011337665272093567
+    ],
+    "support": 0.018489493376705024,
+    "unreliable": false
+   },
+   {
+    "case": "5a7cc50e554299452d57ba3e",
+    "kind": "supported",
+    "source": 3,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.056660885905124525,
+     -0.0501205639015061,
+     0.007861684108629863,
+     0.056520565749355156
+    ],
+    "support": 0.056520565749355156,
+    "unreliable": true
+   },
+   {
+    "case": "5a7cc50e554299452d57ba3e",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.025411397185365336,
+     -0.0023424663104837373,
+     0.008209788027281673,
+     0.01816888319844212
+    ],
+    "support": 0.025411397185365336,
+    "unreliable": true
+   },
+   {
+    "case": "5a7cc50e554299452d57ba3e",
+    "kind": "supported",
+    "source": 3,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.06707355718864183,
+     0.011913977322559166,
+     -0.025668078136802164,
+     -0.0038799848857938857
+    ],
+    "support": 0.06707355718864183,
+    "unreliable": true
+   },
+   {
+    "case": "5a7cc50e554299452d57ba3e",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.07969427942358664,
+     0.030553486196492563,
+     -0.014503456541746118,
+     -0.00939544984518037
+    ],
+    "support": 0.07969427942358664,
+    "unreliable": true
+   },
+   {
+    "case": "5a7cc50e554299452d57ba3e",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.07448834120916847,
+     0.04166620790319919,
+     -0.02553145898664566,
+     -0.008993144434132572
+    ],
+    "support": 0.07448834120916847,
+    "unreliable": true
+   },
+   {
+    "case": "5ab96ab755429970cfb8eacd",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.02139568234487277,
+     -0.02139568234487277,
+     -0.019414519729287316,
+     0.0019860097103578944
+    ],
+    "support": 0.0019860097103578944,
+    "unreliable": false
+   },
+   {
+    "case": "5ab96ab755429970cfb8eacd",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.00640289989085685,
+     -0.00640289989085685,
+     -0.00548819414327173,
+     0.005985424993996458
+    ],
+    "support": 0.005985424993996458,
+    "unreliable": false
+   },
+   {
+    "case": "5ab96ab755429970cfb8eacd",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.019201406233138818,
+     -0.019201406233138818,
+     -0.01216649387610913,
+     0.0031903169760350014
+    ],
+    "support": 0.0031903169760350014,
+    "unreliable": false
+   },
+   {
+    "case": "5ab96ab755429970cfb8eacd",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.008338579872355978,
+     0.008338579872355978,
+     0.006254611366640961,
+     0.006742382284571469
+    ],
+    "support": 0.008338579872355978,
+    "unreliable": false
+   },
+   {
+    "case": "5ab96ab755429970cfb8eacd",
+    "kind": "supported",
+    "source": 3,
+    "starts_with_pronoun": true,
+    "scores": [
+     -0.004022447532060824,
+     -0.004022447532060824,
+     -0.005985296795145478,
+     0.007612105642417322
+    ],
+    "support": 0.007612105642417322,
+    "unreliable": false
+   },
+   {
+    "case": "5ae32b6755429928c4239644",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.0412704398203978,
+     -0.015707920751224513,
+     -0.1731699258726851,
+     -0.015707920751224513
+    ],
+    "support": 0.0412704398203978,
+    "unreliable": true
+   },
+   {
+    "case": "5ae32b6755429928c4239644",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.045100054240092946,
+     0.005699513625546604,
+     -0.03020058738161502,
+     0.005699513625546604
+    ],
+    "support": 0.005699513625546604,
+    "unreliable": true
+   },
+   {
+    "case": "5ae32b6755429928c4239644",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.10520868277528783,
+     0.15130893739024376,
+     0.12558676528269763,
+     0.15130893739024376
+    ],
+    "support": 0.15130893739024376,
+    "unreliable": true
+   },
+   {
+    "case": "5ae20e265542994d89d5b325",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.13641411601357667,
+     0.06826538322564712,
+     -0.06984838466759857,
+     -0.06984838466759857
+    ],
+    "support": 0.13641411601357667,
+    "unreliable": false
+   },
+   {
+    "case": "5ae20e265542994d89d5b325",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.006781756784059012,
+     -0.028963629746676878,
+     0.13290417115203612,
+     0.13290417115203612
+    ],
+    "support": 0.13290417115203612,
+    "unreliable": false
+   },
+   {
+    "case": "5ae20e265542994d89d5b325",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.13132211945135097,
+     0.016643654494632343,
+     -0.04964574740995964,
+     -0.04964574740995964
+    ],
+    "support": 0.13132211945135097,
+    "unreliable": false
+   },
+   {
+    "case": "5ae20e265542994d89d5b325",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.03458274459289423,
+     0.030777579486639173,
+     0.18060138916280122,
+     0.18060138916280122
+    ],
+    "support": 0.18060138916280122,
+    "unreliable": false
+   },
+   {
+    "case": "5ade190f55429975fa854e40",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.011322740812598764,
+     0.008836216740827907,
+     0.01022527667160189,
+     0.23547567116702994
+    ],
+    "support": 0.23547567116702994,
+    "unreliable": false
+   },
+   {
+    "case": "5ade190f55429975fa854e40",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.01326915332409806,
+     0.008114359251878978,
+     -0.016517500720970357,
+     0.05288441397890542
+    ],
+    "support": 0.05288441397890542,
+    "unreliable": false
+   },
+   {
+    "case": "5ade190f55429975fa854e40",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.006709762453746715,
+     0.0013708751337242475,
+     -0.011250126838891539,
+     0.042909549547778814
+    ],
+    "support": 0.042909549547778814,
+    "unreliable": false
+   },
+   {
+    "case": "5a852cd05542997b5ce3ffb0",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.01020200648110936,
+     0.024627690800299473,
+     -0.02115325093165299,
+     -0.00773103074753001
+    ],
+    "support": 0.024627690800299473,
+    "unreliable": true
+   },
+   {
+    "case": "5a852cd05542997b5ce3ffb0",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.07362177334983155,
+     -0.0592312403723777,
+     -0.0058624298810072695,
+     -0.008014424577267087
+    ],
+    "support": 0.07362177334983155,
+    "unreliable": true
+   },
+   {
+    "case": "5a852cd05542997b5ce3ffb0",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.0004489978338581002,
+     0.025736659943784934,
+     0.006994430045060063,
+     -0.014060761536982103
+    ],
+    "support": 0.025736659943784934,
+    "unreliable": true
+   },
+   {
+    "case": "5a8babf05542996e8ac8899e",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.004145272886397877,
+     0.07831089039816275,
+     0.025134105425088205,
+     0.08667924128721416
+    ],
+    "support": 0.08667924128721416,
+    "unreliable": true
+   },
+   {
+    "case": "5a8babf05542996e8ac8899e",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.05903625380079691,
+     0.03831987084461108,
+     0.03803327341075913,
+     0.053577930377242455
+    ],
+    "support": 0.053577930377242455,
+    "unreliable": true
+   },
+   {
+    "case": "5a8babf05542996e8ac8899e",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     -0.0170846679519035,
+     -0.01712300359501634,
+     -0.02602361718951124,
+     0.0037684951805991296
+    ],
+    "support": 0.0037684951805991296,
+    "unreliable": true
+   },
+   {
+    "case": "5a8babf05542996e8ac8899e",
+    "kind": "supported",
+    "source": 3,
+    "starts_with_pronoun": true,
+    "scores": [
+     -0.00920150416214538,
+     -0.0498088643062351,
+     -0.004809231979006956,
+     0.028462052849341224
+    ],
+    "support": 0.028462052849341224,
+    "unreliable": true
+   },
+   {
+    "case": "5ae4a2b25542995ad6573de0",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.016497737621834818,
+     0.001417200022349574,
+     0.0,
+     0.0
+    ],
+    "support": 0.016497737621834818,
+    "unreliable": true
+   },
+   {
+    "case": "5ae4a2b25542995ad6573de0",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.0840645130604265,
+     -0.03927617812894957,
+     0.0,
+     0.0
+    ],
+    "support": 0.0840645130604265,
+    "unreliable": true
+   },
+   {
+    "case": "5ae4a2b25542995ad6573de0",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.25951589232313454,
+     0.07718140701054788,
+     0.0,
+     0.0
+    ],
+    "support": 0.25951589232313454,
+    "unreliable": true
+   },
+   {
+    "case": "5a7d61775542991319bc93b9",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.029792527081036302,
+     -0.0012564330760872489,
+     -0.002633120041968806,
+     0.0
+    ],
+    "support": 0.029792527081036302,
+    "unreliable": false
+   },
+   {
+    "case": "5a7d61775542991319bc93b9",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.049616010830768276,
+     -0.028311470958389928,
+     0.010407174811458475,
+     0.0
+    ],
+    "support": 0.049616010830768276,
+    "unreliable": false
+   },
+   {
+    "case": "5a7d61775542991319bc93b9",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": true,
+    "scores": [
+     -0.0485999215836993,
+     0.007752519108064515,
+     0.002296433266931186,
+     0.0
+    ],
+    "support": 0.007752519108064515,
+    "unreliable": false
+   },
+   {
+    "case": "5a7e04b05542995f4f40238a",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.16446312709594446,
+     0.0,
+     -0.01901703547708733,
+     -0.003452102284691727
+    ],
+    "support": 0.0,
+    "unreliable": true
+   },
+   {
+    "case": "5a7e04b05542995f4f40238a",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.020530890072987973,
+     0.0,
+     0.007952490614012542,
+     0.002910107643328441
+    ],
+    "support": 0.020530890072987973,
+    "unreliable": true
+   },
+   {
+    "case": "5a7e04b05542995f4f40238a",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.0599004858140908,
+     0.0,
+     -0.0152457459387213,
+     0.0018642205105753318
+    ],
+    "support": 0.0599004858140908,
+    "unreliable": true
+   },
+   {
+    "case": "5a80ad7c5542992097ad3018",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.0,
+     0.027827268310398723,
+     0.04531627497110613,
+     0.08175240041605258
+    ],
+    "support": 0.08175240041605258,
+    "unreliable": false
+   },
+   {
+    "case": "5a80ad7c5542992097ad3018",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.0,
+     -0.0824788079840788,
+     -0.06861625961426165,
+     -0.01879365173004055
+    ],
+    "support": 0.0,
+    "unreliable": false
+   },
+   {
+    "case": "5a80ad7c5542992097ad3018",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.0,
+     -0.016433017712522202,
+     -0.0035211530463893914,
+     0.003112466139403691
+    ],
+    "support": 0.003112466139403691,
+    "unreliable": false
+   },
+   {
+    "case": "5a83a2a15542993344746063",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.0,
+     0.0,
+     0.0187553884741698,
+     0.03796628964744003
+    ],
+    "support": 0.03796628964744003,
+    "unreliable": false
+   },
+   {
+    "case": "5a83a2a15542993344746063",
+    "kind": "supported",
+    "source": 3,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.0,
+     0.0,
+     -0.038735729644943984,
+     -0.1290136874733553
+    ],
+    "support": 0.0,
+    "unreliable": false
+   },
+   {
+    "case": "5a83a2a15542993344746063",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.0,
+     0.0,
+     0.0003982353565601393,
+     -0.05195644540613231
+    ],
+    "support": 0.0003982353565601393,
+    "unreliable": false
+   },
+   {
+    "case": "5a83a2a15542993344746063",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.0,
+     0.0,
+     0.08562899057456463,
+     0.18655057141439613
+    ],
+    "support": 0.18655057141439613,
+    "unreliable": false
+   },
+   {
+    "case": "5ae383e15542992f92d822fb",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.004501751610977434,
+     -0.0003710603469381235,
+     -0.12335843266640478,
+     0.0
+    ],
+    "support": 0.0,
+    "unreliable": true
+   },
+   {
+    "case": "5ae383e15542992f92d822fb",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.07250894356569282,
+     -0.06901405254884563,
+     -0.008511025978398257,
+     0.0
+    ],
+    "support": 0.0,
+    "unreliable": true
+   },
+   {
+    "case": "5ae383e15542992f92d822fb",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.009342438646196383,
+     -0.004316404284478215,
+     -0.0004615448575048253,
+     0.0
+    ],
+    "support": 0.0,
+    "unreliable": true
+   },
+   {
+    "case": "5a7a5b3a5542996c55b2dd71",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.10980455351916918,
+     -0.023467231357930052,
+     0.16573287758564303,
+     0.0
+    ],
+    "support": 0.16573287758564303,
+    "unreliable": false
+   },
+   {
+    "case": "5a7a5b3a5542996c55b2dd71",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.07802532956833574,
+     0.04500190406359306,
+     0.13231811115247105,
+     0.0
+    ],
+    "support": 0.13231811115247105,
+    "unreliable": false
+   },
+   {
+    "case": "5a7a5b3a5542996c55b2dd71",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.08148386639923344,
+     -0.023978437726343338,
+     0.14575211237480035,
+     0.0
+    ],
+    "support": 0.14575211237480035,
+    "unreliable": false
+   },
+   {
+    "case": "5a7a5b3a5542996c55b2dd71",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.028360848519870197,
+     -0.007085007902585372,
+     0.04380827772110307,
+     0.0
+    ],
+    "support": 0.04380827772110307,
+    "unreliable": false
+   },
+   {
+    "case": "5a7a5b3a5542996c55b2dd71",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.01710208280294989,
+     -0.013486623815324728,
+     0.05219542756178297,
+     0.0
+    ],
+    "support": 0.05219542756178297,
+    "unreliable": false
+   },
+   {
+    "case": "5a7a5b3a5542996c55b2dd71",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.020097224001721092,
+     -0.005309562327886264,
+     0.014580560277078103,
+     0.0
+    ],
+    "support": 0.014580560277078103,
+    "unreliable": false
+   },
+   {
+    "case": "5adf69055542995534e8c7a4",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.004542341899764879,
+     0.09529953230087085,
+     0.0,
+     0.09308701943400655
+    ],
+    "support": 0.09529953230087085,
+    "unreliable": false
+   },
+   {
+    "case": "5adf69055542995534e8c7a4",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.011101949686879053,
+     0.045489084435298976,
+     0.0,
+     0.03750078516937627
+    ],
+    "support": 0.045489084435298976,
+    "unreliable": false
+   },
+   {
+    "case": "5adf69055542995534e8c7a4",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.06447959664813707,
+     -0.025336382931415602,
+     0.0,
+     -0.005841796460054005
+    ],
+    "support": 0.0,
+    "unreliable": false
+   },
+   {
+    "case": "5ae531a95542990ba0bbb1fc",
+    "kind": "supported",
+    "source": 3,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.042131247679924266,
+     0.0,
+     0.005640478955838413,
+     0.11973745442725381
+    ],
+    "support": 0.11973745442725381,
+    "unreliable": false
+   },
+   {
+    "case": "5ae531a95542990ba0bbb1fc",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     -0.04515114403619075,
+     0.0,
+     -0.0019967669709540226,
+     -0.038435995236007214
+    ],
+    "support": 0.0,
+    "unreliable": false
+   },
+   {
+    "case": "5ae531a95542990ba0bbb1fc",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.18293735730213145,
+     0.0,
+     -0.004944414321781054,
+     0.26406953316007176
+    ],
+    "support": 0.26406953316007176,
+    "unreliable": false
+   },
+   {
+    "case": "5ac26b7f55429951e9e685ae",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.0026923862445432656,
+     -0.0407336550713453,
+     0.037239380891414875,
+     -0.057279172211434304
+    ],
+    "support": 0.037239380891414875,
+    "unreliable": true
+   },
+   {
+    "case": "5ac26b7f55429951e9e685ae",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.0043238500906025434,
+     -0.006534023254694432,
+     -0.04188318176844685,
+     -0.06403787878480516
+    ],
+    "support": -0.0043238500906025434,
+    "unreliable": true
+   },
+   {
+    "case": "5ac26b7f55429951e9e685ae",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.0011229629380827832,
+     -0.08011571233864401,
+     -0.18904146360450869,
+     -0.11142880364646823
+    ],
+    "support": 0.0011229629380827832,
+    "unreliable": true
+   },
+   {
+    "case": "5a84f7255542991dd0999e33",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.0,
+     -0.015705197984923203,
+     -0.038916651258245616,
+     0.0
+    ],
+    "support": 0.0,
+    "unreliable": false
+   },
+   {
+    "case": "5a84f7255542991dd0999e33",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.0,
+     -0.021262093556669193,
+     -0.03127924460854914,
+     0.0
+    ],
+    "support": 0.0,
+    "unreliable": false
+   },
+   {
+    "case": "5a84f7255542991dd0999e33",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.0,
+     0.0600070358467969,
+     0.07930505546139077,
+     0.0
+    ],
+    "support": 0.07930505546139077,
+    "unreliable": false
+   },
+   {
+    "case": "5a84f7255542991dd0999e33",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.0,
+     -0.030096396441117057,
+     -0.02711125491208699,
+     0.0
+    ],
+    "support": 0.0,
+    "unreliable": false
+   },
+   {
+    "case": "5a84f7255542991dd0999e33",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.0,
+     0.009711038739149747,
+     0.006441380109766304,
+     0.0
+    ],
+    "support": 0.009711038739149747,
+    "unreliable": false
+   },
+   {
+    "case": "5a79d2fe5542994f819ef0c3",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.04613168396584655,
+     0.03041870962655968,
+     -0.010354947487709265,
+     0.0
+    ],
+    "support": 0.04613168396584655,
+    "unreliable": true
+   },
+   {
+    "case": "5a79d2fe5542994f819ef0c3",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.013172313995089668,
+     0.00745674118582107,
+     0.0038200594957330525,
+     0.0
+    ],
+    "support": 0.00745674118582107,
+    "unreliable": true
+   },
+   {
+    "case": "5a79d2fe5542994f819ef0c3",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.02330131955061565,
+     0.010376366304834184,
+     0.010921544526625748,
+     0.0
+    ],
+    "support": 0.02330131955061565,
+    "unreliable": true
+   },
+   {
+    "case": "5a763986554299109176e6bd",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.0,
+     -0.05507754129595377,
+     -0.023733911351668413,
+     -0.029108914448053802
+    ],
+    "support": 0.0,
+    "unreliable": true
+   },
+   {
+    "case": "5a763986554299109176e6bd",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.0,
+     0.025028135910682092,
+     0.05028128353268657,
+     0.05210849182711175
+    ],
+    "support": 0.05210849182711175,
+    "unreliable": true
+   },
+   {
+    "case": "5a763986554299109176e6bd",
+    "kind": "supported",
+    "source": 3,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.0,
+     0.08069100953656905,
+     0.09886398035248556,
+     0.12889940120348475
+    ],
+    "support": 0.12889940120348475,
+    "unreliable": true
+   },
+   {
+    "case": "5a89fb525542993b751ca9d6",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     -0.022911628699650244,
+     -0.026409099538198144,
+     0.0,
+     0.0
+    ],
+    "support": 0.0,
+    "unreliable": false
+   },
+   {
+    "case": "5a89fb525542993b751ca9d6",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.03778166070406619,
+     0.0927496338154511,
+     0.0,
+     0.0
+    ],
+    "support": 0.0927496338154511,
+    "unreliable": false
+   },
+   {
+    "case": "5a89fb525542993b751ca9d6",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": true,
+    "scores": [
+     -0.017057168483943896,
+     -0.013273508859052652,
+     0.0,
+     0.0
+    ],
+    "support": 0.0,
+    "unreliable": false
+   },
+   {
+    "case": "5a89fb525542993b751ca9d6",
+    "kind": "supported",
+    "source": 3,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.04313590227357866,
+     -0.10974923234518741,
+     0.0,
+     0.0
+    ],
+    "support": 0.0,
+    "unreliable": false
+   },
+   {
+    "case": "5a8f45ca5542997ba9cb320e",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.02470616323450736,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "support": 0.0,
+    "unreliable": false
+   },
+   {
+    "case": "5a8f45ca5542997ba9cb320e",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.019016290520747825,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "support": 0.019016290520747825,
+    "unreliable": false
+   },
+   {
+    "case": "5a8f45ca5542997ba9cb320e",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.005478763259584407,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "support": 0.005478763259584407,
+    "unreliable": false
+   },
+   {
+    "case": "5ae3d8415542992f92d8239a",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.026114662676758327,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "support": 0.0,
+    "unreliable": true
+   },
+   {
+    "case": "5ae3d8415542992f92d8239a",
+    "kind": "supported",
+    "source": 1,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.04938557324463133,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "support": 0.0,
+    "unreliable": true
+   },
+   {
+    "case": "5ae3d8415542992f92d8239a",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.040215277266450244,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "support": 0.0,
+    "unreliable": true
+   },
+   {
+    "case": "5ae3d8415542992f92d8239a",
+    "kind": "supported",
+    "source": 0,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.10430354963492994,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "support": 0.10430354963492994,
+    "unreliable": true
+   },
+   {
+    "case": "5ae3d8415542992f92d8239a",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.025362146115305073,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "support": 0.0,
+    "unreliable": true
+   },
+   {
+    "case": "5ae0d7315542990adbacf678",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.0722330088171449,
+     0.0,
+     0.0,
+     0.08026227002103736
+    ],
+    "support": 0.08026227002103736,
+    "unreliable": true
+   },
+   {
+    "case": "5ae0d7315542990adbacf678",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.04626047670685185,
+     0.0,
+     0.0,
+     0.0441735998824857
+    ],
+    "support": 0.04626047670685185,
+    "unreliable": true
+   },
+   {
+    "case": "5ae0d7315542990adbacf678",
+    "kind": "supported",
+    "source": 3,
+    "starts_with_pronoun": true,
+    "scores": [
+     0.049290327851141735,
+     0.0,
+     0.0,
+     -0.03513452517993054
+    ],
+    "support": 0.049290327851141735,
+    "unreliable": true
+   },
+   {
+    "case": "5abc8620554299700f9d78e2",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.03816275977209904,
+     -0.037398308267353575,
+     0.008907630725129123,
+     -0.04763028099368627
+    ],
+    "support": 0.008907630725129123,
+    "unreliable": true
+   },
+   {
+    "case": "5abc8620554299700f9d78e2",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.027277732505472163,
+     -0.025931162606439462,
+     -0.024786368472339504,
+     -0.0335156734754678
+    ],
+    "support": -0.024786368472339504,
+    "unreliable": true
+   },
+   {
+    "case": "5abc8620554299700f9d78e2",
+    "kind": "supported",
+    "source": 3,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.018678217211101855,
+     -0.014450431680853582,
+     -0.01511478531006305,
+     0.0010462376159059428
+    ],
+    "support": 0.0010462376159059428,
+    "unreliable": true
+   },
+   {
+    "case": "5a85fb085542994775f606de",
+    "kind": "outside",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.11106341040718776,
+     0.0,
+     -0.1429197162757127,
+     0.0
+    ],
+    "support": 0.0,
+    "unreliable": true
+   },
+   {
+    "case": "5a85fb085542994775f606de",
+    "kind": "fabricated",
+    "source": null,
+    "starts_with_pronoun": false,
+    "scores": [
+     -0.05899108030553113,
+     0.0,
+     -0.025448454532361664,
+     0.0
+    ],
+    "support": 0.0,
+    "unreliable": true
+   },
+   {
+    "case": "5a85fb085542994775f606de",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.05925528219886467,
+     0.0,
+     0.12772850515027112,
+     0.0
+    ],
+    "support": 0.12772850515027112,
+    "unreliable": true
+   },
+   {
+    "case": "5a85fb085542994775f606de",
+    "kind": "supported",
+    "source": 2,
+    "starts_with_pronoun": false,
+    "scores": [
+     0.13672925541245096,
+     0.0,
+     0.20519458579954397,
+     0.0
+    ],
+    "support": 0.20519458579954397,
+    "unreliable": true
+   }
+  ]
+ }
+}

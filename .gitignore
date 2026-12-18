@@ -32,3 +32,6 @@ htmlcov/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Benchmark data (downloaded, CC BY-SA 4.0) and LLM call caches
+benchmarks/.data/

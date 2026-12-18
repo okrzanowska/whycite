@@ -6,6 +6,11 @@ All notable changes are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `benchmarks/`: a reproducible benchmark on HotpotQA (top-1 source accuracy, AUROC and
+  precision/recall of `unsupported()` for every method). Not part of the package.
+
 ### Fixed
 
 - HTML report: score labels on strongly highlighted sources are now dark, so they stay readable
