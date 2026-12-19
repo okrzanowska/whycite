@@ -6,6 +6,8 @@ All notable changes are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-20
+
 ### Added
 
 - `examples/quickstart.ipynb`: a Colab notebook that runs the quickstart with a free Ollama model
@@ -51,5 +53,6 @@ First public release.
 - HTML report: `to_html()`, `show()` and automatic display in Jupyter.
 - `UnreliableAttributionWarning` when the model would not give the attributed answer itself.
 
-[Unreleased]: https://github.com/okrzanowska/whycite/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/okrzanowska/whycite/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/okrzanowska/whycite/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/okrzanowska/whycite/releases/tag/v0.1.0

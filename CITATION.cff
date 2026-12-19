@@ -5,8 +5,8 @@ type: software
 authors:
   - given-names: Oliwia
     family-names: Krzanowska
-version: 0.1.0
-date-released: 2026-12-17
+version: 0.2.0
+date-released: 2026-12-20
 license: MIT
 repository-code: https://github.com/okrzanowska/whycite
 url: https://pypi.org/project/whycite/

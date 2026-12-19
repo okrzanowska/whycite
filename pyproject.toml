@@ -1,6 +1,6 @@
 [project]
 name = "whycite"
-version = "0.1.0"
+version = "0.2.0"
 description = "Source attribution for RAG: see which retrieved sources actually influenced an LLM answer."
 readme = "README.md"
 license = "MIT"
