@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: If you use whycite in your work, please cite it as below.
+title: "whycite: source attribution for retrieval-augmented generation"
+type: software
+authors:
+  - given-names: Oliwia
+    family-names: Krzanowska
+version: 0.1.0
+date-released: 2026-12-17
+license: MIT
+repository-code: https://github.com/okrzanowska/whycite
+url: https://pypi.org/project/whycite/
+abstract: >-
+  whycite shows which retrieved sources an LLM answer really relies on and which
+  answer sentences no source supports. It scores every answer sentence against
+  every source with black-box methods that work with models behind an API:
+  leave-one-out influence, an LLM judge, and an embedding baseline.
+keywords:
+  - retrieval-augmented generation
+  - RAG
+  - LLM
+  - attribution
+  - explainability
+  - hallucination detection
