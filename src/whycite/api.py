@@ -23,6 +23,8 @@ T = TypeVar("T")
 
 # Plugins that are built from another plugin: their factory needs `embedder=`.
 _NEEDS_EMBEDDER = {"embedding", "embedding_similarity"}
+# Methods that call the LLM many times and accept `max_workers=`.
+_PARALLEL_METHODS = {"judge", "loo"}
 
 
 class _MissingBackend:
@@ -76,6 +78,7 @@ def attribute(
     embedder: str | Embedder | None = None,
     segmenter: str | Segmenter = "sentences",
     cache: str | Path | None = None,
+    max_workers: int = 1,
 ) -> AttributionResult:
     """Find out which sources influenced each sentence of an LLM answer.
 
@@ -100,12 +103,24 @@ def attribute(
         segmenter: ``"sentences"`` (default) or ``"whole"`` for one score row
             for the whole answer, or a `Segmenter` object.
         cache: Path of a SQLite file that caches LLM calls across runs.
+        max_workers: How many LLM calls ``"judge"`` and ``"loo"`` may run at
+            the same time, in threads. Helps most with API backends, which
+            spend their time waiting for the network; with a local Ollama
+            server, 4 workers made ``"judge"`` about 3x faster. Scores can
+            move slightly (up to 0.02 in that test) because the server batches
+            requests. 1 (default) makes one call after another. A custom
+            `llm` object must then be thread-safe. Other methods ignore it,
+            including custom ones registered under their own name. For a
+            `Method` object, set it on the object instead, e.g.
+            ``JudgeMethod(max_workers=4)``.
 
     Returns:
         Scores of every source for every answer sentence.
 
     Raises:
-        ValueError: If a needed `llm` or `embedder` is missing, or a name is unknown.
+        ValueError: If a needed `llm` or `embedder` is missing, a name is
+            unknown, `max_workers` is less than 1, or `max_workers` is given
+            together with a `Method` object.
         BackendError: If an LLM call fails.
 
     Example:
@@ -119,6 +134,13 @@ def attribute(
         >>> result.top_sources(0, k=1)[0][0].text
         'The eclipse was in April 2024.'
     """
+    if max_workers < 1:
+        raise ValueError(f"max_workers must be >= 1, got {max_workers}")
+    if max_workers != 1 and not isinstance(method, str):
+        raise ValueError(
+            "max_workers= only applies to methods given by name; for a Method object "
+            "set it on the object, e.g. JudgeMethod(max_workers=4)"
+        )
     source_objects = _to_sources(sources)
 
     def get_embedder() -> Embedder:
@@ -149,7 +171,13 @@ def attribute(
     if answer is None and llm is None:
         raise ValueError("No answer given: pass answer=, or llm= to generate one")
 
-    method_object = build(method, methods) if isinstance(method, str) else method
+    method_object: Method
+    if isinstance(method, str) and method.partition(":")[0] in _PARALLEL_METHODS:
+        method_object = _from_spec(method, methods, max_workers=max_workers)
+    elif isinstance(method, str):
+        method_object = build(method, methods)  # e.g. "embedding": no LLM calls to spread
+    else:
+        method_object = method
     segmenter_object = (
         _from_spec(segmenter, segmenters) if isinstance(segmenter, str) else segmenter
     )

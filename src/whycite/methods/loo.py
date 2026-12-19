@@ -15,7 +15,7 @@ from collections.abc import Sequence
 from whycite.backends.base import Backend
 from whycite.core.models import Generation, Sentence, Source
 from whycite.core.prompt import DEFAULT_TEMPLATE, build_prompt
-from whycite.methods.base import registry
+from whycite.methods.base import generate_all, registry
 from whycite.scorers.base import Scorer
 
 DEFAULT_MIN_AGREEMENT = 0.8
@@ -53,6 +53,7 @@ class LeaveOneOutMethod:
         template: str = DEFAULT_TEMPLATE,
         *,
         min_agreement: float | None = DEFAULT_MIN_AGREEMENT,
+        max_workers: int = 1,
     ) -> None:
         """Create the method.
 
@@ -67,9 +68,17 @@ class LeaveOneOutMethod:
                 in a small test answers that matched scored 0.89-0.97 and an
                 answer the model refused to give scored 0.69. Other scorers
                 have other scales. ``None`` turns the check off.
+            max_workers: How many LLM calls may run at the same time (see
+                `generate_all`). 1 (default) makes one call after another.
+
+        Raises:
+            ValueError: If `max_workers` is less than 1.
         """
+        if max_workers < 1:
+            raise ValueError(f"max_workers must be >= 1, got {max_workers}")
         self.template = template
         self.min_agreement = min_agreement
+        self.max_workers = max_workers
 
     def attribute(
         self,
@@ -99,6 +108,8 @@ class LeaveOneOutMethod:
         if not sentences:
             return scores
         sentence_generations = [Generation(text=sentence.text) for sentence in sentences]
+        # The answer with all sources comes first, alone: scoring it checks the scorer
+        # (e.g. a missing embedder) before any of the per-source calls are paid for.
         with_all = backend.generate(build_prompt(query, sources, self.template))
         if self.min_agreement is not None:
             agreement = scorer.compare(Generation(text=answer), with_all)
@@ -113,9 +124,13 @@ class LeaveOneOutMethod:
                     stacklevel=2,
                 )
         baselines = [scorer.compare(sentence, with_all) for sentence in sentence_generations]
-        for j in range(len(sources)):
-            remaining = [source for k, source in enumerate(sources) if k != j]
-            perturbed = backend.generate(build_prompt(query, remaining, self.template))
+        # One prompt without each source; these calls are independent of each other.
+        prompts = [
+            build_prompt(query, [s for k, s in enumerate(sources) if k != j], self.template)
+            for j in range(len(sources))
+        ]
+        without = generate_all(backend, prompts, self.max_workers)
+        for j, perturbed in enumerate(without):
             for i, sentence in enumerate(sentence_generations):
                 scores[i][j] = baselines[i] - scorer.compare(sentence, perturbed)
         return scores

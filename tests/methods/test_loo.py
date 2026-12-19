@@ -168,3 +168,33 @@ def test_no_warning_when_backend_gives_the_answer() -> None:
 @pytest.mark.filterwarnings("error::UserWarning")
 def test_min_agreement_none_turns_the_check_off() -> None:
     run(FakeBackend(default="The sources do not say."), LeaveOneOutMethod(min_agreement=None))
+
+
+def test_parallel_calls_give_the_same_scores() -> None:
+    parallel = run(FakeBackend(fake_llm), LeaveOneOutMethod(max_workers=4))
+    assert parallel == run(FakeBackend(fake_llm))
+
+
+def test_zero_workers_is_rejected() -> None:
+    with pytest.raises(ValueError, match="max_workers"):
+        LeaveOneOutMethod(max_workers=0)
+
+
+def test_scorer_error_stops_before_the_per_source_calls() -> None:
+    """Regression (PR #14 review): a broken scorer must not cost one call per source."""
+
+    class BrokenScorer:
+        def compare(self, original: Generation, perturbed: Generation) -> float:
+            raise ValueError("no embedder")
+
+    backend = FakeBackend(fake_llm)
+    with pytest.raises(ValueError, match="no embedder"):
+        LeaveOneOutMethod(max_workers=4).attribute(
+            query=QUERY,
+            sources=SOURCES,
+            answer=ANSWER,
+            sentences=SENTENCES,
+            backend=backend,
+            scorer=BrokenScorer(),
+        )
+    assert backend.calls == [build_prompt(QUERY, SOURCES)]  # only the baseline call

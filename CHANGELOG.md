@@ -8,6 +8,11 @@ All notable changes are listed here. The format follows
 
 ### Added
 
+- `max_workers=` in `attribute()`, `JudgeMethod` and `LeaveOneOutMethod`: run independent LLM
+  calls in parallel threads (about 3x faster for `judge` with a local Ollama server and 4
+  workers). The default, 1, keeps calls sequential. `CachedBackend` can now be shared between
+  threads.
+- `benchmarks/run.py --max-workers`.
 - `benchmarks/`: a reproducible benchmark on HotpotQA (top-1 source accuracy, AUROC and
   precision/recall of `unsupported()` for every method). Not part of the package.
 

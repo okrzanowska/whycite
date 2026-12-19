@@ -49,6 +49,7 @@ def run_method(
                 method=method,
                 embedder=args.embedder,
                 cache=args.cache,
+                max_workers=args.max_workers,
             )
         unreliable = any(issubclass(w.category, UnreliableAttributionWarning) for w in caught)
         for truth, sentence in zip(case.sentences, result.sentences, strict=True):
@@ -158,6 +159,7 @@ def main() -> None:
     parser.add_argument("--methods", default="embedding,judge,loo")
     parser.add_argument("-n", type=int, default=50, help="number of cases")
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--max-workers", type=int, default=1, help="parallel LLM calls")
     parser.add_argument("--cache", default=str(HERE / ".data" / "cache.sqlite"))
     args = parser.parse_args()
 

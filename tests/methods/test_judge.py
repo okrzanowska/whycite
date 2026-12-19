@@ -31,8 +31,10 @@ class LogprobBackend:
         return Generation(text="No.", token_logprobs=(math.log(0.8), -0.1), tokens=("No", "."))
 
 
-def run(backend: object, sentences: list[Sentence]) -> list[list[float]]:
-    return JudgeMethod().attribute(
+def run(
+    backend: object, sentences: list[Sentence], method: JudgeMethod | None = None
+) -> list[list[float]]:
+    return (method or JudgeMethod()).attribute(
         query="When was the eclipse?",
         sources=SOURCES,
         answer=" ".join(s.text for s in sentences),
@@ -122,3 +124,15 @@ def test_registered_and_usable_through_attribute() -> None:
     )
     assert result.method == "judge"
     assert [s.text for s in result.unsupported(threshold=0.5)] == [MOON]
+
+
+def test_parallel_calls_give_the_same_scores() -> None:
+    sentences = [Sentence(0, DATE, 0, 30), Sentence(1, MOON, 31, 60)]
+    sequential = run(LogprobBackend(), sentences)
+    parallel = run(LogprobBackend(), sentences, JudgeMethod(max_workers=4))
+    assert parallel == sequential
+
+
+def test_zero_workers_is_rejected() -> None:
+    with pytest.raises(ValueError, match="max_workers"):
+        JudgeMethod(max_workers=0)
