@@ -6,6 +6,7 @@
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 ![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/okrzanowska/whycite/blob/main/examples/quickstart.ipynb)
 
 ![whycite HTML report: clicking each answer sentence highlights the sources that support it; the made-up sentence about Mars is underlined in red and no source supports it](https://raw.githubusercontent.com/okrzanowska/whycite/main/docs/assets/report.gif)
 
@@ -35,6 +36,9 @@ whycite has no runtime dependencies. For a local, free model install [Ollama](ht
 and pull a model: `ollama pull llama3.2`.
 
 ## Quickstart
+
+No setup? [Run this example in Colab](https://colab.research.google.com/github/okrzanowska/whycite/blob/main/examples/quickstart.ipynb)
+with a free model, or with your OpenAI key.
 
 ```python
 from whycite import attribute
