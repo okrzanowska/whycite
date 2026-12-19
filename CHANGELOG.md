@@ -8,6 +8,8 @@ All notable changes are listed here. The format follows
 
 ### Added
 
+- `examples/quickstart.ipynb`: a Colab notebook that runs the quickstart with a free Ollama model
+  or an OpenAI key, with an "Open in Colab" badge in the README.
 - `max_workers=` in `attribute()`, `JudgeMethod` and `LeaveOneOutMethod`: run independent LLM
   calls in parallel threads (about 3x faster for `judge` with a local Ollama server and 4
   workers). The default, 1, keeps calls sequential. `CachedBackend` can now be shared between
