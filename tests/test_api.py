@@ -44,6 +44,7 @@ def test_three_line_usage_finds_true_sources_and_hallucination() -> None:
         SOURCES,
         answer=f"{DATE} {LENGTH} {MOON}",
         llm=FakeBackend(fake_llm),
+        method="loo",
         embedder="fake",
     )
 
@@ -55,9 +56,28 @@ def test_three_line_usage_finds_true_sources_and_hallucination() -> None:
     assert result.method == "loo"
 
 
+def fake_judge(prompt: str) -> str:
+    """Says yes when the source and the claim share a fact."""
+    source = prompt.split("Source: ")[1].split("\n")[0]
+    claim = prompt.split("Claim: ")[1].split("\n")[0]
+    facts = ("April 2024", "four minutes")
+    return "Yes" if any(f in source and f in claim for f in facts) else "No"
+
+
+def test_default_method_is_judge_and_needs_no_embedder() -> None:
+    result = attribute(
+        QUERY, SOURCES, answer=f"{DATE} {LENGTH} {MOON}", llm=FakeBackend(fake_judge)
+    )
+
+    assert result.method == "judge"
+    assert result.top_sources(0, k=1)[0][0].id == "1"
+    assert result.top_sources(1, k=1)[0][0].id == "2"
+    assert [s.text for s in result.unsupported(threshold=0.5)] == [MOON]
+
+
 def test_missing_answer_is_generated_and_reused_as_loo_baseline() -> None:
     backend = FakeBackend(fake_llm)
-    result = attribute(QUERY, SOURCES, llm=backend, embedder="fake")
+    result = attribute(QUERY, SOURCES, llm=backend, method="loo", embedder="fake")
 
     assert result.answer == f"{DATE} {LENGTH}"
     sources = [Source(id=str(i), text=t) for i, t in enumerate(SOURCES, start=1)]
@@ -84,6 +104,7 @@ def test_whole_segmenter_gives_one_row() -> None:
         SOURCES,
         answer=f"{DATE} {LENGTH}",
         llm=FakeBackend(fake_llm),
+        method="loo",
         embedder="fake",
         segmenter="whole",
     )
@@ -96,7 +117,9 @@ def test_scorer_object_is_used_instead_of_a_name() -> None:
             return 1.0
 
     backend = FakeBackend(fake_llm)
-    result = attribute(QUERY, SOURCES, answer=DATE, llm=backend, scorer=ConstantScorer())
+    result = attribute(
+        QUERY, SOURCES, answer=DATE, llm=backend, method="loo", scorer=ConstantScorer()
+    )
     assert result.scores == ((0.0, 0.0, 0.0),)
 
 
@@ -108,7 +131,9 @@ def test_spec_splits_on_first_colon_only() -> None:
         return FakeBackend(fake_llm)
 
     backends.register("spec-test", factory)
-    attribute(QUERY, SOURCES, answer=DATE, llm="spec-test:llama3.2:3b", embedder="fake")
+    attribute(
+        QUERY, SOURCES, answer=DATE, llm="spec-test:llama3.2:3b", method="loo", embedder="fake"
+    )
     assert captured == {"model": "llama3.2:3b"}
 
 
@@ -121,16 +146,17 @@ def test_no_answer_and_no_llm_is_an_error() -> None:
         attribute(QUERY, SOURCES, embedder="fake")
 
 
-def test_loo_without_llm_explains_what_to_pass() -> None:
+@pytest.mark.parametrize("method", ["judge", "loo"])
+def test_method_without_llm_explains_what_to_pass(method: str) -> None:
     with pytest.raises(BackendError, match="pass llm="):
-        attribute(QUERY, SOURCES, answer=DATE, embedder="fake")
+        attribute(QUERY, SOURCES, answer=DATE, method=method, embedder="fake")
 
 
 def test_missing_embedder_explains_what_to_pass() -> None:
     with pytest.raises(ValueError, match="pass embedder="):
         attribute(QUERY, SOURCES, answer=DATE, method="embedding")
     with pytest.raises(ValueError, match="pass embedder="):
-        attribute(QUERY, SOURCES, answer=DATE, llm=FakeBackend(fake_llm))
+        attribute(QUERY, SOURCES, answer=DATE, llm=FakeBackend(fake_llm), method="loo")
 
 
 def test_unknown_method_lists_available_ones() -> None:
@@ -144,12 +170,20 @@ def test_disk_cache_makes_the_second_run_free(tmp_path: Path) -> None:
     path = tmp_path / "llm.sqlite"
     first, second = FakeBackend(fake_llm), FakeBackend(fake_llm)
 
-    one = attribute(QUERY, SOURCES, answer=DATE, llm=CachedFake(first), embedder="fake", cache=path)
-    two = attribute(
-        QUERY, SOURCES, answer=DATE, llm=CachedFake(second), embedder="fake", cache=path
-    )
+    def run(backend: FakeBackend) -> tuple[tuple[float, ...], ...]:
+        return attribute(
+            QUERY,
+            SOURCES,
+            answer=DATE,
+            llm=CachedFake(backend),
+            method="loo",
+            embedder="fake",
+            cache=path,
+        ).scores
 
-    assert one.scores == two.scores
+    one, two = run(first), run(second)
+
+    assert one == two
     assert (len(first.calls), len(second.calls)) == (1 + len(SOURCES), 0)
 
 

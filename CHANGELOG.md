@@ -22,6 +22,13 @@ All notable changes are listed here. The format follows
 - `benchmarks/`: a reproducible benchmark on HotpotQA (top-1 source accuracy, AUROC and
   precision/recall of `unsupported()` for every method). Not part of the package.
 
+### Changed
+
+- The default method of `attribute()` is now `"judge"` instead of `"loo"`. In the HotpotQA
+  benchmark it ranked the right source first for 0.99 of supported sentences (`loo`: 0.42) and
+  separated supported from unsupported sentences with an AUROC of 0.98 (`loo`: 0.62). It also
+  needs no embedder. Pass `method="loo"` to keep the old behaviour.
+
 ### Fixed
 
 - HTML report: score labels on strongly highlighted sources are now dark, so they stay readable

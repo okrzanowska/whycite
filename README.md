@@ -23,8 +23,9 @@ questions for every sentence of an answer:
 It works **black-box with models behind an API** (any OpenAI-compatible server, Ollama, or your
 own backend), not only with open weights on a GPU, and the core has **no dependencies**.
 
-> **Status: alpha (0.1).** The API may still change. Scores were checked on a handful of examples
-> with one small model; see [Limitations](#limitations) before relying on thresholds.
+> **Status: alpha (0.1).** The API may still change. Scores were measured on a
+> [50-question benchmark](#what-we-measured) with one small model; see
+> [Limitations](#limitations) before relying on thresholds.
 
 ## Install
 
@@ -78,8 +79,8 @@ llm = OpenAIBackend("my-model", base_url="http://localhost:8000/v1")  # vLLM, LM
 
 | `method=` | Question it answers | LLM calls | Needs |
 |---|---|---|---|
-| `"judge"` | Does the source **state** the sentence? Score = P(yes) in [0, 1]. Best for finding hallucinations. | sentences × sources, 1–3 tokens each | `llm` (logprobs give graded scores, otherwise 0/1) |
-| `"loo"` (default) | Does the model say it **because of** the source? Influence ≈ similarity with all sources − without one. | sources + 1 full answers | `llm`, `embedder` |
+| `"judge"` (default) | Does the source **state** the sentence? Score = P(yes) in [0, 1]. Best for finding hallucinations. | sentences × sources, 1–3 tokens each | `llm` (logprobs give graded scores, otherwise 0/1) |
+| `"loo"` | Does the model say it **because of** the source? Influence ≈ similarity with all sources − without one. | sources + 1 full answers | `llm`, `embedder` |
 | `"embedding"` | Which source is most **similar**? A cheap baseline. | none | `embedder` |
 
 Similarity is not influence: in the example above the embedding baseline gives the made-up Mars
