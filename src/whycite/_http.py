@@ -39,7 +39,9 @@ def _retry_delay(attempt: int, retry_after: str | None) -> float:
         else:
             if seconds >= 0:
                 return min(seconds, MAX_RETRY_AFTER)
-    return min(INITIAL_RETRY_DELAY * 2**attempt, MAX_RETRY_DELAY)
+    # 2**32 is far past the cap already; bounding the exponent keeps a huge
+    # attempt number from overflowing the float before `min` applies.
+    return min(INITIAL_RETRY_DELAY * 2 ** min(attempt, 32), MAX_RETRY_DELAY)
 
 
 def post_json(

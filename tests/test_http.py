@@ -137,6 +137,7 @@ def test_negative_retries_are_rejected() -> None:
         (1, None, 1.0),
         (3, None, 4.0),
         (10, None, MAX_RETRY_DELAY),  # the exponential backoff is capped
+        (5000, None, MAX_RETRY_DELAY),  # no OverflowError for a huge attempt number
         (0, "2.5", 2.5),
         (0, "0", 0.0),
         (0, "100000", MAX_RETRY_AFTER),  # a very long Retry-After is capped
