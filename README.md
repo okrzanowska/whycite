@@ -23,7 +23,7 @@ questions for every sentence of an answer:
 It works **black-box with models behind an API** (any OpenAI-compatible server, Ollama, or your
 own backend), not only with open weights on a GPU, and the core has **no dependencies**.
 
-> **Status: alpha (0.1).** The API may still change. Scores were measured on a
+> **Status: alpha (0.2).** The API may still change. Scores were measured on a
 > [50-question benchmark](#what-we-measured) with one small model; see
 > [Limitations](#limitations) before relying on thresholds.
 
