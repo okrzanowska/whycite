@@ -108,12 +108,9 @@ class LeaveOneOutMethod:
         if not sentences:
             return scores
         sentence_generations = [Generation(text=sentence.text) for sentence in sentences]
-        # One prompt with all sources, then one without each source; all independent.
-        prompts = [build_prompt(query, sources, self.template)] + [
-            build_prompt(query, [s for k, s in enumerate(sources) if k != j], self.template)
-            for j in range(len(sources))
-        ]
-        with_all, *without = generate_all(backend, prompts, self.max_workers)
+        # The answer with all sources comes first, alone: scoring it checks the scorer
+        # (e.g. a missing embedder) before any of the per-source calls are paid for.
+        with_all = backend.generate(build_prompt(query, sources, self.template))
         if self.min_agreement is not None:
             agreement = scorer.compare(Generation(text=answer), with_all)
             if agreement < self.min_agreement:
@@ -127,6 +124,12 @@ class LeaveOneOutMethod:
                     stacklevel=2,
                 )
         baselines = [scorer.compare(sentence, with_all) for sentence in sentence_generations]
+        # One prompt without each source; these calls are independent of each other.
+        prompts = [
+            build_prompt(query, [s for k, s in enumerate(sources) if k != j], self.template)
+            for j in range(len(sources))
+        ]
+        without = generate_all(backend, prompts, self.max_workers)
         for j, perturbed in enumerate(without):
             for i, sentence in enumerate(sentence_generations):
                 scores[i][j] = baselines[i] - scorer.compare(sentence, perturbed)

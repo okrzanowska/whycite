@@ -141,7 +141,11 @@ class CachedBackend:
             )
 
     def close(self) -> None:
-        """Close the SQLite file, if one is open."""
+        """Close the SQLite file, if one is open.
+
+        Call it after all calls have finished: a response that arrives after
+        closing is kept in memory only, not in the file.
+        """
         with self._lock:
             if self._db is not None:
                 self._db.close()

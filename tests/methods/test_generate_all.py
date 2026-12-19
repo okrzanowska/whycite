@@ -39,14 +39,27 @@ def test_one_worker_calls_in_order_without_overlap() -> None:
     assert backend.calls == ["a", "b", "c"]
 
 
-def test_several_workers_overlap_calls() -> None:
-    backend = SlowBackend(delay=0.05)
-    start = time.perf_counter()
-    generate_all(backend, [f"p{i}" for i in range(8)], max_workers=4)
-    elapsed = time.perf_counter() - start
+class BarrierBackend(SlowBackend):
+    """Each call waits until `parties` calls are running at once, or fails after 5 s."""
 
-    assert backend.max_running == 4
-    assert elapsed < 8 * 0.05  # sequential would take at least 0.4 s
+    def __init__(self, parties: int) -> None:
+        super().__init__(delay=0)
+        self.barrier = threading.Barrier(parties, timeout=5)
+
+    def generate(self, prompt: str) -> Generation:
+        with self._lock:
+            self.running += 1
+            self.max_running = max(self.max_running, self.running)
+        self.barrier.wait()  # raises BrokenBarrierError if the calls do not overlap
+        with self._lock:
+            self.running -= 1
+        return Generation(text=prompt)
+
+
+def test_several_workers_overlap_calls() -> None:
+    backend = BarrierBackend(parties=4)
+    generate_all(backend, [f"p{i}" for i in range(8)], max_workers=4)
+    assert backend.max_running == 4  # never more calls at once than workers
 
 
 def test_zero_workers_is_rejected() -> None:

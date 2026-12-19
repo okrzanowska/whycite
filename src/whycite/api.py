@@ -108,7 +108,9 @@ def attribute(
             spend their time waiting for the network; with a local Ollama
             server, 4 workers made ``"judge"`` about 3x faster. Scores can
             move slightly (up to 0.02 in that test) because the server batches
-            requests. 1 (default) makes one call after another. For a
+            requests. 1 (default) makes one call after another. A custom
+            `llm` object must then be thread-safe. Other methods ignore it,
+            including custom ones registered under their own name. For a
             `Method` object, set it on the object instead, e.g.
             ``JudgeMethod(max_workers=4)``.
 

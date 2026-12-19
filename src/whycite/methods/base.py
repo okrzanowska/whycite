@@ -57,8 +57,11 @@ def generate_all(
     a deterministic backend. A server that batches simultaneous requests can
     round slightly differently: with Ollama and llama3.2 the answers were the
     same, but yes/no probabilities moved by up to 0.02.
-    The backend must be safe to call from several threads, like the built-in
-    HTTP backends and `CachedBackend`.
+    With more than one worker the backend is called from several threads at
+    once, so it must be thread-safe. The built-in Ollama and OpenAI backends
+    are; `CachedBackend` is too, as long as the backend it wraps is. If a call
+    fails, calls that have not started yet are cancelled, but calls already
+    running (at most ``max_workers - 1``) still finish.
 
     Args:
         backend: The LLM to call.
