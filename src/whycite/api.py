@@ -73,7 +73,7 @@ def attribute(
     *,
     answer: str | None = None,
     llm: str | Backend | None = None,
-    method: str | Method = "loo",
+    method: str | Method = "judge",
     scorer: str | Scorer = "embedding_similarity",
     embedder: str | Embedder | None = None,
     segmenter: str | Segmenter = "sentences",
@@ -91,15 +91,18 @@ def attribute(
         llm: Backend as ``"name:model"`` (e.g. ``"ollama:llama3.2"``) or an
             object. Needed to generate the answer and by the ``"loo"`` and
             ``"judge"`` methods.
-        method: ``"loo"`` (default, black-box influence: does the model say it
-            because of the source?), ``"judge"`` (support: does the source
-            state it? best for finding hallucinations, P(yes) in [0, 1]) or
-            ``"embedding"`` (cheap similarity baseline), or a `Method` object.
-        scorer: How leave-one-out compares answers; ``"embedding_similarity"``
+        method: ``"judge"`` (default; support: does the source state it?
+            best for finding hallucinations, P(yes) in [0, 1]), ``"loo"``
+            (black-box influence: does the model say it because of the
+            source?) or ``"embedding"`` (cheap similarity baseline), or a
+            `Method` object. The default was ``"loo"`` before version 0.2.0;
+            ``"judge"`` did much better in the HotpotQA benchmark.
+        scorer: How ``"loo"`` compares answers; ``"embedding_similarity"``
             by default.
         embedder: Embedder as ``"name:model"`` (e.g.
             ``"ollama:nomic-embed-text"``) or an object. Needed by the
-            ``"embedding"`` method and the ``"embedding_similarity"`` scorer.
+            ``"embedding"`` method and by ``"loo"`` with the default
+            ``"embedding_similarity"`` scorer; ``"judge"`` needs none.
         segmenter: ``"sentences"`` (default) or ``"whole"`` for one score row
             for the whole answer, or a `Segmenter` object.
         cache: Path of a SQLite file that caches LLM calls across runs.
@@ -128,8 +131,8 @@ def attribute(
         >>> result = attribute(
         ...     "When was the eclipse?",
         ...     sources=["The eclipse was in April 2024.", "Cats sleep a lot."],
-        ...     llm=FakeBackend({"April 2024": "It was in April 2024."}, default="No idea."),
-        ...     embedder="fake",
+        ...     answer="It was in April 2024.",
+        ...     llm=FakeBackend({"Source: The eclipse": "Yes"}, default="No"),
         ... )
         >>> result.top_sources(0, k=1)[0][0].text
         'The eclipse was in April 2024.'
