@@ -89,15 +89,25 @@ Every call can be cached in a SQLite file with `cache="whycite.sqlite"`, so a se
 
 ### What we measured
 
-Four questions with known true sources, each answer with one injected false sentence,
-`llama3.2` (3B) on a laptop CPU:
+A [benchmark](benchmarks/) on 50 [HotpotQA](https://hotpotqa.github.io/) questions with known true
+sources. Across the 50 answers there are 76 supported sentences, 50 fabricated ones (a swapped
+name or year) and 50 true facts that no given source contains. Model: `llama3.2` (3B) through
+Ollama, embedder `nomic-embed-text`.
 
-| | true sentences ≥ 0.5 | false sentences < 0.5 | right source ranked first |
+| `method=` | right source ranked first | AUROC: supported vs unsupported | `unsupported()` precision / recall |
 |---|---|---|---|
-| `judge` | 5 / 8 | 4 / 4 | 7 / 8 |
-| `loo` + `nomic-embed-text` | true and false scores overlap (0.06–0.17 vs ≤ 0.07) | | 8 / 8 |
+| `"judge"` | 0.99 | 0.98 | 0.86 / 0.98 at 0.5 |
+| `"embedding"` | 0.89 | 0.79 (only 0.65 vs fabricated) | 0.70 / 0.90 at 0.92\* |
+| `"loo"` | 0.42 | 0.62 | 0.63 / 0.91 at 0.12\* |
 
-This is a sanity check, not a benchmark. A proper benchmark is on the roadmap.
+AUROC 0.5 means the score cannot tell supported and unsupported sentences apart, 1.0 means it
+always can. \* Threshold tuned on the same data, so these numbers are optimistic.
+
+Read these numbers with the caveats: supported sentences are copied word for word from their
+source (no paraphrases), the answers are fixed rather than generated (a weak test for `loo`, which
+warned in 26 of 50 cases), fabrications are made by rules, and 50 questions give rough numbers.
+Details and per-kind results:
+[`benchmarks/results/ollama_llama3.2.md`](benchmarks/results/ollama_llama3.2.md).
 
 ## Limitations
 
@@ -123,7 +133,7 @@ This is a sanity check, not a benchmark. A proper benchmark is on the roadmap.
 ## Roadmap
 
 LangChain / LlamaIndex callbacks, Anthropic and Hugging Face backends, Shapley sampling,
-a benchmark with known ground-truth sources, a terminal view. Contributions welcome:
+paraphrased sentences in the benchmark, a terminal view. Contributions welcome:
 see [CONTRIBUTING.md](CONTRIBUTING.md) and issues labelled `good first issue`.
 
 ## References
@@ -138,6 +148,9 @@ whycite implements existing methods; please cite the original work.
   Generation Models*, 2021, [arXiv:2112.12870](https://arxiv.org/abs/2112.12870); automatic checks of
   this kind are compared in O. Honovich et al., *TRUE: Re-evaluating Factual Consistency
   Evaluation*, NAACL 2022, [arXiv:2204.04991](https://arxiv.org/abs/2204.04991).
+- Benchmark data: Z. Yang et al., *HotpotQA: A Dataset for Diverse, Explainable Multi-hop Question
+  Answering*, EMNLP 2018, [arXiv:1809.09600](https://arxiv.org/abs/1809.09600)
+  ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).
 
 ## Development
 
