@@ -8,6 +8,7 @@ Besides OpenAI it works with any server that implements ``POST
 API reference: https://developers.openai.com/api/reference/resources/chat
 """
 
+import functools
 import json
 import os
 import urllib.parse
@@ -30,10 +31,21 @@ class OpenAIError(BackendError):
 
 
 def _post_json(
-    url: str, payload: dict[str, Any], timeout: float, headers: Mapping[str, str]
+    url: str,
+    payload: dict[str, Any],
+    timeout: float,
+    headers: Mapping[str, str],
+    *,
+    retries: int = 0,
 ) -> dict[str, Any]:
     return post_json(
-        url, payload, timeout, headers=headers, service="OpenAI API", error=OpenAIError
+        url,
+        payload,
+        timeout,
+        headers=headers,
+        service="OpenAI API",
+        error=OpenAIError,
+        retries=retries,
     )
 
 
@@ -66,6 +78,7 @@ class OpenAIBackend:
         logprobs: bool = True,
         max_completion_tokens: int | None = None,
         timeout: float = 60.0,
+        max_retries: int = 2,
         post_json: PostJSONWithHeaders | None = None,
     ) -> None:
         """Create an OpenAI-compatible backend.
@@ -84,16 +97,23 @@ class OpenAIBackend:
                 compatibility docs list logprobs as unsupported.
             max_completion_tokens: Upper limit of generated tokens, or ``None``.
             timeout: Seconds to wait for a response.
+            max_retries: How many times to repeat a request after a rate limit
+                (HTTP 429) or a temporary server error (500, 502, 503, 504),
+                with growing waits and honouring ``Retry-After``. The default
+                of 2 is the one the official OpenAI SDK uses; 0 turns retries
+                off. Not used when `post_json` is given.
             post_json: Function that sends the HTTP request. Tests pass a fake
                 here; by default a standard-library implementation is used.
 
         Raises:
-            ValueError: If `base_url` is not http(s), or no API key is found
-                for the official OpenAI API.
+            ValueError: If `base_url` is not http(s), `max_retries` is
+                negative, or no API key is found for the official OpenAI API.
         """
         parsed = urllib.parse.urlparse(base_url)
         if parsed.scheme not in ("http", "https"):
             raise ValueError(f"base_url must start with http:// or https://, got {base_url!r}")
+        if max_retries < 0:
+            raise ValueError(f"max_retries must be 0 or more, got {max_retries}")
         if api_key is None:
             api_key = os.environ.get(API_KEY_ENV) or None
         if api_key is None and parsed.hostname == "api.openai.com":
@@ -107,8 +127,11 @@ class OpenAIBackend:
         self.logprobs = logprobs
         self.max_completion_tokens = max_completion_tokens
         self.timeout = timeout
+        self.max_retries = max_retries
         self._api_key = api_key
-        self._post_json = post_json if post_json is not None else _post_json
+        if post_json is None:
+            post_json = functools.partial(_post_json, retries=max_retries)
+        self._post_json = post_json
 
     def __repr__(self) -> str:
         """Show the settings, but never the API key."""
