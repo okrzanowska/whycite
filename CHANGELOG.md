@@ -15,6 +15,10 @@ All notable changes are listed here. The format follows
   workers). The default, 1, keeps calls sequential. `CachedBackend` can now be shared between
   threads.
 - `benchmarks/run.py --max-workers`.
+- `OpenAIBackend(max_retries=2)`: requests that fail with HTTP 429, 500, 502, 503 or 504 are
+  repeated with exponential backoff (0.5 s doubling up to 8 s), honouring a `Retry-After` header
+  of up to 60 s. Other errors, such as 400 or 401, are not retried. `max_retries=0` turns
+  retries off.
 - `benchmarks/`: a reproducible benchmark on HotpotQA (top-1 source accuracy, AUROC and
   precision/recall of `unsupported()` for every method). Not part of the package.
 
